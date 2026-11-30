@@ -22,93 +22,258 @@
 <p><strong>Assigned to:</strong> TSM 098 and TSM 099</p>
 <p class="solution-instructions">Double-click or double-tap the space beneath a problem to show or hide its solution. With a keyboard, focus that space and press Enter or Space.</p>
 <h2 id="overview-3">Overview</h2>
-<p>This topic solves systems algebraically by substitution or
-elimination and recognizes systems with one, no, or infinitely many
-solutions.</p>
+<p>Solve systems by substitution and elimination, choose a useful method, and recognize systems with one, no, or infinitely many solutions. For one solution, give an ordered pair and check it in both original equations.</p>
 <h2 id="key-definitions-3">Key definitions</h2>
-<p>Substitution: replace a variable with an equivalent expression.
-Elimination: add or subtract equations so one variable cancels.
-Infinitely many solutions: both equations describe the same line. No
-solution: the equations describe distinct parallel lines.</p>
-<h2>Elimination and substitution</h2>
-<p>Elimination combines equations to remove one variable. Multiply one or both entire equations when needed to obtain opposite coefficients. Substitution replaces an isolated variable with an equal expression from the other equation. Check the final ordered pair in both original equations.</p>
+<p><strong>Substitution:</strong> replace a variable with an equal expression from another equation. <strong>Elimination:</strong> add equivalent equations so one variable cancels. <strong>No solution:</strong> the equations describe distinct parallel lines. <strong>Infinitely many solutions:</strong> both equations describe the same line.</p>
+<h2 id="substitution">Solve by substitution</h2>
+<p>Use substitution for Problems 1–4. First use an equation with a variable already isolated; then practice isolating a variable in one or two steps. Replace that variable in the other equation, solve, and substitute back to find the remaining variable.</p>
 <section class="worked-example">
-<div class="problem-row">
-<div class="problem-statement">
-<p>Solve the system by elimination. Give the solution as an ordered pair and check it in both equations.</p>
-<p><span class="math display">\[\begin{cases}2x+3y=13\\4x-3y=5\end{cases}\]</span></p>
-</div>
-
-</div>
+<div class="problem-row"><div class="problem-statement">
+<p>Solve by substitution. Give an ordered pair and check both equations.</p>
+<p><span class="math display">\[\begin{cases}y=2x+1\\3x+y=16\end{cases}\]</span></p>
+</div></div>
 <div class="solution-panel" data-solution-panel style="color: #ffffff; background-color: #ffffff;">
-<p>The y-coefficients are opposites. Add the equations to obtain <span class="math inline">\(6x=18\)</span>, while retaining the first equation.</p>
-<p><span class="math display">\[\begin{cases}2x+3y=13\\6x=18\end{cases}\]</span></p>
-<p>Divide the second equation by 6, then substitute its value of x into the first.</p>
-<p><span class="math display">\[\begin{cases}6+3y=13\\x=3\end{cases}\]</span></p>
-<p>Subtract 6 and divide by 3 in the first equation.</p>
-<p><span class="math display">\[\begin{cases}x=3\\y=\frac73\end{cases}\]</span></p>
-<p>The solution is <span class="math inline">\((3,\frac73)\)</span>. Check both original equations (<span class="math inline">\(2(3)+3(\frac73)=13\)</span> and <span class="math inline">\(4(3)-3(\frac73)=5\)</span>).</p>
-</div>
-</section>
-<section class="worked-example">
-<div class="problem-row">
-<div class="problem-statement">
-<p>Solve by substitution and check in both equations: <span class="math inline">\(y=2x+1\)</span> and <span class="math inline">\(3x+y=16\)</span>.</p>
-</div>
-</div>
-<div class="solution-panel" data-solution-panel style="color: #ffffff; background-color: #ffffff;">
-<p>Replace y in the second equation with <span class="math inline">\(2x+1\)</span>, retaining the equation that defines y.</p>
+<p>The first equation already gives y. Replace y in the second equation with \(2x+1\), keeping the first equation.</p>
 <p><span class="math display">\[\begin{cases}y=2x+1\\3x+(2x+1)=16\end{cases}\]</span></p>
-<p>Combine like terms and subtract 1.</p>
+<p>Combine like terms and subtract 1 in the second equation.</p>
 <p><span class="math display">\[\begin{cases}y=2x+1\\5x=15\end{cases}\]</span></p>
-<p>Divide by 5, then use the resulting x-value to find y.</p>
+<p>Divide by 5 to get \(x=3\). Substitute into the first equation: \(y=2(3)+1=7\).</p>
 <p><span class="math display">\[\begin{cases}x=3\\y=7\end{cases}\]</span></p>
-<p>The solution is <span class="math inline">\((3,7)\)</span>. Both original equations check (<span class="math inline">\(7=2(3)+1\)</span> and <span class="math inline">\(3(3)+7=16\)</span>).</p>
+<p>The solution is \((3,7)\). Check: \(7=2(3)+1\) and \(3(3)+7=16\).</p>
 </div>
 </section>
-<h2>Special systems</h2><p>A false statement after elimination or substitution means there is no solution. An identity means the two equations describe the same line and there are infinitely many solutions.</p>
-
 <section class="worked-example">
 <div class="problem-row"><div class="problem-statement">
-<p>Solve and check the system: <span class="math inline">\(x+y=9\)</span> and <span class="math inline">\(x-y=1\)</span>.</p>
+<p>Solve by substitution. Give an ordered pair and check both equations.</p>
+<p><span class="math display">\[\begin{cases}x=2y-3\\3x+2y=15\end{cases}\]</span></p>
 </div></div>
 <div class="solution-panel" data-solution-panel style="color: #ffffff; background-color: #ffffff;">
-<p>Add the equations to eliminate y, and retain the first equation.</p>
+<p>This time x is already isolated. Replace x in the second equation with the entire expression \(2y-3\).</p>
+<p><span class="math display">\[\begin{cases}x=2y-3\\3(2y-3)+2y=15\end{cases}\]</span></p>
+<p>Distribute 3, combine like terms, and add 9: \(6y-9+2y=15\) gives \(8y=24\).</p>
+<p><span class="math display">\[\begin{cases}x=2y-3\\8y=24\end{cases}\]</span></p>
+<p>Divide by 8 to get \(y=3\). Then \(x=2(3)-3=3\).</p>
+<p><span class="math display">\[\begin{cases}x=3\\y=3\end{cases}\]</span></p>
+<p>The solution is \((3,3)\). Check: \(3=2(3)-3\) and \(3(3)+2(3)=15\).</p>
+</div>
+</section>
+<section class="worked-example">
+<div class="problem-row"><div class="problem-statement">
+<p>Solve by substitution, first isolating y. Give an ordered pair and check both equations.</p>
+<p><span class="math display">\[\begin{cases}2x+y=11\\3x-2y=6\end{cases}\]</span></p>
+</div></div>
+<div class="solution-panel" data-solution-panel style="color: #ffffff; background-color: #ffffff;">
+<p>Subtract \(2x\) from both sides of the first equation. This isolates y in one step.</p>
+<p><span class="math display">\[\begin{cases}y=11-2x\\3x-2y=6\end{cases}\]</span></p>
+<p>Substitute the expression for y into the second equation.</p>
+<p><span class="math display">\[\begin{cases}y=11-2x\\3x-2(11-2x)=6\end{cases}\]</span></p>
+<p>Distribute the negative factor: \(3x-22+4x=6\). Combine terms and add 22 to get \(7x=28\).</p>
+<p><span class="math display">\[\begin{cases}y=11-2x\\7x=28\end{cases}\]</span></p>
+<p>Divide by 7 to get \(x=4\). Then \(y=11-2(4)=3\).</p>
+<p><span class="math display">\[\begin{cases}x=4\\y=3\end{cases}\]</span></p>
+<p>The solution is \((4,3)\). Check: \(2(4)+3=11\) and \(3(4)-2(3)=6\).</p>
+</div>
+</section>
+<section class="worked-example">
+<div class="problem-row"><div class="problem-statement">
+<p>Solve by substitution, first isolating y. Give an ordered pair and check both equations.</p>
+<p><span class="math display">\[\begin{cases}2y-4x=6\\5x+3y=31\end{cases}\]</span></p>
+</div></div>
+<div class="solution-panel" data-solution-panel style="color: #ffffff; background-color: #ffffff;">
+<p>Add \(4x\) to both sides of the first equation to get \(2y=4x+6\). Divide every term by 2. These two steps isolate y.</p>
+<p><span class="math display">\[\begin{cases}y=2x+3\\5x+3y=31\end{cases}\]</span></p>
+<p>Substitute into the second equation.</p>
+<p><span class="math display">\[\begin{cases}y=2x+3\\5x+3(2x+3)=31\end{cases}\]</span></p>
+<p>Distribute 3 and combine terms: \(11x+9=31\). Subtract 9.</p>
+<p><span class="math display">\[\begin{cases}y=2x+3\\11x=22\end{cases}\]</span></p>
+<p>Divide by 11 to get \(x=2\). Then \(y=2(2)+3=7\).</p>
+<p><span class="math display">\[\begin{cases}x=2\\y=7\end{cases}\]</span></p>
+<p>The solution is \((2,7)\). Check: \(2(7)-4(2)=6\) and \(5(2)+3(7)=31\).</p>
+</div>
+</section>
+<h2 id="elimination">Solve by elimination</h2>
+<p>Use elimination for Problems 5–8. Opposite coefficients cancel when the equations are added. If necessary, multiply one or both entire equations to create opposite coefficients; multiply every term on both sides. Keep an equation to use when finding the remaining variable.</p>
+<h3>Add with no adjustment</h3>
+<section class="worked-example">
+<div class="problem-row"><div class="problem-statement">
+<p>Solve by elimination. Give an ordered pair and check both equations.</p>
+<p><span class="math display">\[\begin{cases}x+y=9\\x-y=1\end{cases}\]</span></p>
+</div></div>
+<div class="solution-panel" data-solution-panel style="color: #ffffff; background-color: #ffffff;">
+<p>The y-coefficients are already opposites. Add the equations to get \(2x=10\), retaining the first equation.</p>
 <p><span class="math display">\[\begin{cases}x+y=9\\2x=10\end{cases}\]</span></p>
-<p>Divide the second equation by 2 and substitute into the first.</p>
-<p><span class="math display">\[\begin{cases}x=5\\5+y=9\end{cases}\]</span></p>
+<p>Divide by 2 to get \(x=5\). Substitute into the first equation: \(5+y=9\), so \(y=4\).</p>
 <p><span class="math display">\[\begin{cases}x=5\\y=4\end{cases}\]</span></p>
-<p>The solution is <span class="math inline">\((5,4)\)</span>. Check both equations (<span class="math inline">\(5+4=9\)</span> and <span class="math inline">\(5-4=1\)</span>).</p>
+<p>The solution is \((5,4)\). Check: \(5+4=9\) and \(5-4=1\).</p>
 </div>
 </section>
-
 <section class="worked-example">
 <div class="problem-row"><div class="problem-statement">
-<p>Solve and check the system: <span class="math inline">\(y=3x-4\)</span> and <span class="math inline">\(2x+y=11\)</span>.</p>
+<p>Solve by elimination. Give an ordered pair and check both equations.</p>
+<p><span class="math display">\[\begin{cases}2x+3y=13\\4x-3y=5\end{cases}\]</span></p>
 </div></div>
 <div class="solution-panel" data-solution-panel style="color: #ffffff; background-color: #ffffff;">
-<p>Substitute the expression for y into the second equation while retaining the first.</p>
-<p><span class="math display">\[\begin{cases}y=3x-4\\2x+3x-4=11\end{cases}\]</span></p>
-<p><span class="math display">\[\begin{cases}y=3x-4\\5x=15\end{cases}\]</span></p>
-<p>Divide by 5 and substitute the x-value into the first equation.</p>
-<p><span class="math display">\[\begin{cases}x=3\\y=5\end{cases}\]</span></p>
-<p>The solution is <span class="math inline">\((3,5)\)</span>. Check both equations (<span class="math inline">\(5=3(3)-4\)</span> and <span class="math inline">\(2(3)+5=11\)</span>).</p>
+<p>The y-coefficients are already opposites. Add the equations to get \(6x=18\), retaining the first equation.</p>
+<p><span class="math display">\[\begin{cases}2x+3y=13\\6x=18\end{cases}\]</span></p>
+<p>Divide by 6 to get \(x=3\), then substitute into the first equation.</p>
+<p><span class="math display">\[\begin{cases}6+3y=13\\x=3\end{cases}\]</span></p>
+<p>Subtract 6 to get \(3y=7\), then divide by 3.</p>
+<p><span class="math display">\[\begin{cases}x=3\\y=\frac{7}{3}\end{cases}\]</span></p>
+<p>The solution is \((3,\frac{7}{3})\). Check: \(2(3)+3(\frac{7}{3})=13\) and \(4(3)-3(\frac{7}{3})=5\).</p>
 </div>
 </section>
-
+<h3>Adjust one equation</h3>
 <section class="worked-example">
 <div class="problem-row"><div class="problem-statement">
-<p>Solve and check the system: <span class="math inline">\(2x+3y=8\)</span> and <span class="math inline">\(5x-2y=1\)</span>.</p>
+<p>Solve by elimination. Give an ordered pair and check both equations.</p>
+<p><span class="math display">\[\begin{cases}2x+y=8\\3x+2y=13\end{cases}\]</span></p>
 </div></div>
 <div class="solution-panel" data-solution-panel style="color: #ffffff; background-color: #ffffff;">
-<p>Multiply the first equation by 2 and the second by 3 to obtain opposite y-coefficients.</p>
+<p>The y-coefficients have the same sign. Multiply every term of the first equation by \(-2\), leaving the second equation unchanged.</p>
+<p><span class="math display">\[\begin{cases}-4x-2y=-16\\3x+2y=13\end{cases}\]</span></p>
+<p>Add to get \(-x=-3\). Keep the original first equation for finding y.</p>
+<p><span class="math display">\[\begin{cases}2x+y=8\\-x=-3\end{cases}\]</span></p>
+<p>Divide by \(-1\) to get \(x=3\). Then \(2(3)+y=8\), so \(y=2\).</p>
+<p><span class="math display">\[\begin{cases}x=3\\y=2\end{cases}\]</span></p>
+<p>The solution is \((3,2)\). Check: \(2(3)+2=8\) and \(3(3)+2(2)=13\).</p>
+</div>
+</section>
+<h3>Adjust both equations</h3>
+<section class="worked-example">
+<div class="problem-row"><div class="problem-statement">
+<p>Solve by elimination. Give an ordered pair and check both equations.</p>
+<p><span class="math display">\[\begin{cases}2x+3y=8\\5x-2y=1\end{cases}\]</span></p>
+</div></div>
+<div class="solution-panel" data-solution-panel style="color: #ffffff; background-color: #ffffff;">
+<p>The y-coefficients have opposite signs but different sizes. Multiply the first entire equation by 2 and the second by 3.</p>
 <p><span class="math display">\[\begin{cases}4x+6y=16\\15x-6y=3\end{cases}\]</span></p>
-<p>Add the equations and retain the first.</p>
+<p>Add to get \(19x=19\), retaining the first adjusted equation.</p>
 <p><span class="math display">\[\begin{cases}4x+6y=16\\19x=19\end{cases}\]</span></p>
-<p>Divide the second equation by 19, then substitute into the first.</p>
-<p><span class="math display">\[\begin{cases}4+6y=16\\x=1\end{cases}\]</span></p>
+<p>Divide by 19 to get \(x=1\). Then \(4(1)+6y=16\), so \(6y=12\) and \(y=2\).</p>
 <p><span class="math display">\[\begin{cases}x=1\\y=2\end{cases}\]</span></p>
-<p>The solution is <span class="math inline">\((1,2)\)</span>. Check both original equations (<span class="math inline">\(2(1)+3(2)=8\)</span> and <span class="math inline">\(5(1)-2(2)=1\)</span>).</p>
+<p>The solution is \((1,2)\). Check: \(2(1)+3(2)=8\) and \(5(1)-2(2)=1\).</p>
+</div>
+</section>
+<h2 id="choose-a-method">Choose substitution or elimination</h2>
+<p>For Problems 9–12, choose either method and explain your choice. A coefficient of 1 or −1 makes isolation easy. Opposite coefficients, or easy multiples, favor elimination. Both methods work; compare the amount of work before starting.</p>
+<h3>Either method is convenient</h3>
+<section class="worked-example">
+<div class="problem-row"><div class="problem-statement">
+<p>Choose substitution or elimination and explain your choice. Solve, give an ordered pair, and check both equations.</p>
+<p><span class="math display">\[\begin{cases}x+2y=8\\3x-2y=8\end{cases}\]</span></p>
+</div></div>
+<div class="solution-panel" data-solution-panel style="color: #ffffff; background-color: #ffffff;">
+<p>Either method is convenient: x is easy to isolate, and the y-terms already cancel on addition. Here, use substitution. Isolate x in the first equation and substitute into the second.</p>
+<p><span class="math display">\[\begin{cases}x=8-2y\\3(8-2y)-2y=8\end{cases}\]</span></p>
+<p>Distribute and combine: \(24-8y=8\). Subtract 24.</p>
+<p><span class="math display">\[\begin{cases}x=8-2y\\-8y=-16\end{cases}\]</span></p>
+<p>Divide by \(-8\) to get \(y=2\). Then \(x=8-2(2)=4\).</p>
+<p><span class="math display">\[\begin{cases}x=4\\y=2\end{cases}\]</span></p>
+<p>The solution is \((4,2)\). Check: \(4+2(2)=8\) and \(3(4)-2(2)=8\).</p>
+<p>Alternative: adding the original equations gives \(4x=16\), so \(x=4\); the first equation then gives \(y=2\).</p>
+</div>
+</section>
+<section class="worked-example">
+<div class="problem-row"><div class="problem-statement">
+<p>Choose substitution or elimination and explain your choice. Solve, give an ordered pair, and check both equations.</p>
+<p><span class="math display">\[\begin{cases}x-y=4\\2x+3y=3\end{cases}\]</span></p>
+</div></div>
+<div class="solution-panel" data-solution-panel style="color: #ffffff; background-color: #ffffff;">
+<p>Either method is convenient: isolate x with one addition, or eliminate x with one multiplier. Here, use elimination. Multiply the first equation by \(-2\).</p>
+<p><span class="math display">\[\begin{cases}-2x+2y=-8\\2x+3y=3\end{cases}\]</span></p>
+<p>Add to get \(5y=-5\), retaining the original first equation.</p>
+<p><span class="math display">\[\begin{cases}x-y=4\\5y=-5\end{cases}\]</span></p>
+<p>Divide by 5 to get \(y=-1\). Then \(x-(-1)=4\), so \(x=3\).</p>
+<p><span class="math display">\[\begin{cases}x=3\\y=-1\end{cases}\]</span></p>
+<p>The solution is \((3,-1)\). Check: \(3-(-1)=4\) and \(2(3)+3(-1)=3\).</p>
+<p>Alternative: isolate \(x=y+4\) and substitute into the second equation. Then \(2(y+4)+3y=3\), giving \(5y=-5\), \(y=-1\), and \(x=3\).</p>
+</div>
+</section>
+<h3>Either method works; elimination avoids fractions</h3>
+<section class="worked-example">
+<div class="problem-row"><div class="problem-statement">
+<p>Choose substitution or elimination and explain your choice. Solve, give an ordered pair, and check both equations.</p>
+<p><span class="math display">\[\begin{cases}3x+2y=12\\5x+4y=22\end{cases}\]</span></p>
+</div></div>
+<div class="solution-panel" data-solution-panel style="color: #ffffff; background-color: #ffffff;">
+<p>Substitution is possible, but isolating a variable introduces fractions, such as \(y=\frac{12-3x}{2}\). Elimination is shorter: multiply the first entire equation by \(-2\).</p>
+<p><span class="math display">\[\begin{cases}-6x-4y=-24\\5x+4y=22\end{cases}\]</span></p>
+<p>Add to get \(-x=-2\), retaining the original first equation.</p>
+<p><span class="math display">\[\begin{cases}3x+2y=12\\-x=-2\end{cases}\]</span></p>
+<p>Divide by \(-1\) to get \(x=2\). Then \(3(2)+2y=12\), so \(2y=6\) and \(y=3\).</p>
+<p><span class="math display">\[\begin{cases}x=2\\y=3\end{cases}\]</span></p>
+<p>The solution is \((2,3)\). Check: \(3(2)+2(3)=12\) and \(5(2)+4(3)=22\).</p>
+</div>
+</section>
+<section class="worked-example">
+<div class="problem-row"><div class="problem-statement">
+<p>Choose substitution or elimination and explain your choice. Solve, give an ordered pair, and check both equations.</p>
+<p><span class="math display">\[\begin{cases}4x+3y=5\\6x+5y=7\end{cases}\]</span></p>
+</div></div>
+<div class="solution-panel" data-solution-panel style="color: #ffffff; background-color: #ffffff;">
+<p>Substitution again introduces fractions, such as \(x=\frac{5-3y}{4}\). Choose elimination: multiply the first entire equation by 3 and the second by \(-2\) to get opposite x-coefficients.</p>
+<p><span class="math display">\[\begin{cases}12x+9y=15\\-12x-10y=-14\end{cases}\]</span></p>
+<p>Add to get \(-y=1\), retaining the original first equation.</p>
+<p><span class="math display">\[\begin{cases}4x+3y=5\\-y=1\end{cases}\]</span></p>
+<p>Divide by \(-1\) to get \(y=-1\). Then \(4x+3(-1)=5\), so \(4x=8\) and \(x=2\).</p>
+<p><span class="math display">\[\begin{cases}x=2\\y=-1\end{cases}\]</span></p>
+<p>The solution is \((2,-1)\). Check: \(4(2)+3(-1)=5\) and \(6(2)+5(-1)=7\).</p>
+</div>
+</section>
+<h2 id="special-systems">No solution or infinitely many solutions</h2>
+<p>Use either method for Problems 13–16. If both variables disappear and the remaining statement is false, there is no solution. If the remaining statement is always true, both equations describe the same line and there are infinitely many solutions. In that case, the original line still restricts the ordered pairs; not every ordered pair is a solution.</p>
+<section class="worked-example">
+<div class="problem-row"><div class="problem-statement">
+<p>Solve using either method. State whether there is one solution, no solution, or infinitely many solutions.</p>
+<p><span class="math display">\[\begin{cases}y=2x+1\\2x-y=4\end{cases}\]</span></p>
+</div></div>
+<div class="solution-panel" data-solution-panel style="color: #ffffff; background-color: #ffffff;">
+<p>Use substitution because y is already isolated. Replace y in the second equation.</p>
+<p><span class="math display">\[\begin{cases}y=2x+1\\2x-(2x+1)=4\end{cases}\]</span></p>
+<p>Distribute the negative sign: \(2x-2x-1=4\). The x-terms cancel.</p>
+<p><span class="math display">\[\begin{cases}y=2x+1\\-1=4\end{cases}\]</span></p>
+<p>The statement \(-1=4\) is false, so there is <strong>no solution</strong>. For every point on the first line, \(2x-y=-1\), so it cannot also equal 4. The lines are distinct and parallel.</p>
+</div>
+</section>
+<section class="worked-example">
+<div class="problem-row"><div class="problem-statement">
+<p>Solve using either method. State whether there is one solution, no solution, or infinitely many solutions. If infinitely many, describe all solution pairs.</p>
+<p><span class="math display">\[\begin{cases}y=3x-2\\6x-2y=4\end{cases}\]</span></p>
+</div></div>
+<div class="solution-panel" data-solution-panel style="color: #ffffff; background-color: #ffffff;">
+<p>Use substitution because y is already isolated. Replace y in the second equation.</p>
+<p><span class="math display">\[\begin{cases}y=3x-2\\6x-2(3x-2)=4\end{cases}\]</span></p>
+<p>Distribute \(-2\): \(6x-6x+4=4\). The x-terms cancel.</p>
+<p><span class="math display">\[\begin{cases}y=3x-2\\4=4\end{cases}\]</span></p>
+<p>The identity \(4=4\) adds no restriction, but the first equation remains. There are <strong>infinitely many solutions</strong>: all pairs \((x,3x-2)\) for real x. Both equations describe the same line.</p>
+<p>Check the whole family in the second equation: \(6x-2(3x-2)=4\) for every real x.</p>
+</div>
+</section>
+<section class="worked-example">
+<div class="problem-row"><div class="problem-statement">
+<p>Solve using either method. State whether there is one solution, no solution, or infinitely many solutions.</p>
+<p><span class="math display">\[\begin{cases}2x+3y=6\\4x+6y=15\end{cases}\]</span></p>
+</div></div>
+<div class="solution-panel" data-solution-panel style="color: #ffffff; background-color: #ffffff;">
+<p>Use elimination. Multiply the first entire equation by \(-2\).</p>
+<p><span class="math display">\[\begin{cases}-4x-6y=-12\\4x+6y=15\end{cases}\]</span></p>
+<p>Add the equations. Both variables cancel, giving \(0=3\), while retaining the original first equation.</p>
+<p><span class="math display">\[\begin{cases}2x+3y=6\\0=3\end{cases}\]</span></p>
+<p>The statement \(0=3\) is false, so there is <strong>no solution</strong>. Twice the first equation would require \(4x+6y=12\), which contradicts the second equation. The lines are distinct and parallel.</p>
+</div>
+</section>
+<section class="worked-example">
+<div class="problem-row"><div class="problem-statement">
+<p>Solve using either method. State whether there is one solution, no solution, or infinitely many solutions. If infinitely many, describe all solution pairs.</p>
+<p><span class="math display">\[\begin{cases}3x-2y=7\\-6x+4y=-14\end{cases}\]</span></p>
+</div></div>
+<div class="solution-panel" data-solution-panel style="color: #ffffff; background-color: #ffffff;">
+<p>Use elimination. Add the equations after multiplying the first by 2, or recognize that the second is \(-2\) times the first. Using the first approach gives:</p>
+<p><span class="math display">\[\begin{cases}6x-4y=14\\-6x+4y=-14\end{cases}\]</span></p>
+<p>Add to obtain \(0=0\), keeping the original first equation.</p>
+<p><span class="math display">\[\begin{cases}3x-2y=7\\0=0\end{cases}\]</span></p>
+<p>The identity \(0=0\) adds no restriction. There are <strong>infinitely many solutions</strong>: all points on \(3x-2y=7\). Solving that equation for y gives \(y=\frac{3x-7}{2}\), so all solution pairs are \((x,\frac{3x-7}{2})\) for real x.</p>
+<p>Check the whole family: \(3x-2(\frac{3x-7}{2})=7\) and \(-6x+4(\frac{3x-7}{2})=-14\) for every real x.</p>
 </div>
 </section>
 

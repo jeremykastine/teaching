@@ -304,3 +304,13 @@ At the end of Topic 3, include separate worked examples asking students to find 
 - Retain the existing graphing examples and add separate worked examples for `y=-x+7`, `y=x/4+3`, and `y=-2x`. Each problem asks students to identify m and b and graph the line using its slope and y-intercept.
 - Explain the implied coefficient -1, division by 4 as a coefficient of 1/4, and a missing constant term as b=0. Show an equivalent slope-intercept equation, identify both values, give the intercept and a second point using rise/run, and check that point in the original equation.
 - Keep the established topic number, course label, navigation, and independently concealed solutions with their natural height.
+
+
+## Topic 33: substitution, elimination, and method choice (November 30, 2026)
+
+- Separate the lecture into substitution, elimination, method choice, and special-system sections. Keep the established topic title, number, URL, Assigned to line, navigation, homework links, and solution-reveal behavior.
+- Problems 1–4 explicitly require substitution: begin with y already isolated and x already isolated, then require one-step and two-step isolation. Show replacement of the entire equal expression, distribution, solving, back-substitution, and checks in both original equations.
+- Problems 5–8 explicitly require elimination: two systems whose terms immediately cancel on addition, one requiring multiplication of one entire equation, and one requiring multiplication of both entire equations. Show every multiplication on both sides and retain an equation for finding the remaining variable.
+- Problems 9–12 allow either method and ask students to explain their choice. Include two systems where either method is convenient, with both approaches explained in their solutions, followed by two where substitution is possible but introduces fractions and elimination is more efficient.
+- End with four special systems, including two with no solution and two with infinitely many solutions. Demonstrate each outcome by substitution and by elimination. Keep the classification inside the concealed solution, so students must determine the result. Explain contradictions versus identities and describe all solution pairs for the infinite cases; an identity does not make every ordered pair a solution.
+- Use complete equivalent systems in displayed solution steps, retaining all required conditions. Put calculations involving only a consequence and checks inline. Check every unique solution in both original equations and verify the infinite families algebraically.
