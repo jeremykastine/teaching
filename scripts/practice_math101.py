@@ -76,17 +76,28 @@ def rational_behavior(v,final=False):
     w=[2,2,1,1,2,2] if final else [4,4,3,3,3,3]
     return question('M101-rational' if final else 'U3-4','Find (a) domain; (b) hole, vertical asymptote, and horizontal asymptote; (c) both intercepts.',[r'f(x)='+frac(S.Mul(x-h,x+a,evaluate=False),S.Mul(x-h,x-b,evaluate=False))],[ans('(a) Domain',r'\mathbb{R}\setminus '+tex(S.FiniteSet(h,b)),w[0]),ans('(b) Hole',tex(S.Tuple(h,hole)),w[1]),ans('(b) Vertical',f'x={b}',w[2]),ans('(b) Horizontal',r'y=1',w[3]),ans('(c) x-intercept',tex(S.Tuple(-a,0)),w[4]),ans('(c) y-intercept',tex(S.Tuple(0,yi)),w[5])])
 
-def radical_behavior(v,final=False):
+def polynomial_division(v):
     variant = v % 3; v = (v // 3) % 7
-    h=-[1,4,9][variant] if not final else -[4,9,16][variant];a=v+1;k=-(v+2)*a;f=a*S.sqrt(x-h)+k;xi=h+(v+2)**2;yi=a*S.sqrt(-h)+k
-    w=[2,2,1,1,3,1] if final else [4,4,3,3,4,2]
-    return question('M101-radical' if final else 'U3-5','Find (a) domain and range; (b) both intercepts; (c) behavior as x tends to infinity and as x approaches the finite domain endpoint from within the domain.',[r'f(x)='+tex(f)],[ans('(a) Domain',tex(S.Interval(h,S.oo)),w[0]),ans('(a) Range',tex(S.Interval(k,S.oo)),w[1]),ans('(b) x-intercept',tex(S.Tuple(xi,0)),w[2]),ans('(b) y-intercept',tex(S.Tuple(0,yi)),w[3]),ans('(c) Infinite end',r'x\to\infty:\ f(x)\to\infty',w[4]),ans('(c) Finite end',rf'x\to {h}^+:\ f(x)\to {k}',w[5])])
+    h=(variant+1)*(1 if v%2==0 else -1)
+    divisor=x-h;quotient=(1+variant%2)*x*x+(v-3)*x+variant-2
+    remainder=(-1)**variant*(v+1);dividend=S.expand(divisor*quotient+remainder)
+    assert S.div(dividend,divisor,x)==(quotient,S.Integer(remainder))
+    return question('U3-5','Find (a) the quotient and (b) the remainder.',[frac(dividend,divisor)],[ans('(a)',tex(quotient),14),ans('(b)',tex(remainder),6)])
+
+def linear_system(v):
+    variant = v % 3; v = (v // 3) % 7
+    px=v-2;py=variant-v+1
+    a,b,c,d=[(2,1,1,-1),(3,-2,1,3),(2,3,3,-1)][variant]
+    lhs1=a*x+b*y;lhs2=c*x+d*y;rhs1=a*px+b*py;rhs2=c*px+d*py
+    assert a*d-b*c != 0
+    assert S.solve([lhs1-rhs1,lhs2-rhs2],(x,y))=={x:px,y:py}
+    return question('M101-linear-system','Solve the system.',[eq(lhs1,rhs1),eq(lhs2,rhs2)],[ans('',tex(S.Tuple(px,py)),10)])
 
 def unit3(v):
     variant = v % 3; v = (v // 3) % 7
     h=v-1;a=v+1;r=v+2;k=-a*r*r;f=a*(x-h)**2+k
     q1=question('U3-1','Find (a) the vertex and the minimum or maximum value (state which); (b) all zeros.',[r'f(x)='+tex(f)],[ans('(a) Vertex',tex(S.Tuple(h,k)),6),ans('(a) Minimum',tex(k),4),ans('(b) Zeros',solution_tex([h-r,h+r]),10)])
-    return [q1,polynomial_graph((3*v+variant)),zeros((3*v+variant)),rational_behavior((3*v+variant)),radical_behavior((3*v+variant))]
+    return [q1,polynomial_graph((3*v+variant)),zeros((3*v+variant)),rational_behavior((3*v+variant)),polynomial_division((3*v+variant))]
 
 def exponentials(v,final=False):
     variant = v % 3; v = (v // 3) % 7
@@ -120,18 +131,9 @@ def nonlinear(v):
         for px,py in pts:assert px*px+py*py==radius and py==px+k
     return maths,pts,ineq,check
 
-def unit4(v):
-    variant = v % 3; v = (v // 3) % 7
-    root=v*3+4;assert 2*(root-v-1)==root+v+2
-    h=v+1;base=v+2;logroot=h+S.Rational(base**2,v+3)
-    q4=question('U4-4','Solve both equations exactly.',[r'(a)\quad 4^{x-'+str(v+1)+r'}=2^{x+'+str(v+2)+'}',r'(b)\quad \log_{'+str(base)+'}(x-'+str(h)+r')+\log_{'+str(base)+'}('+str(v+3)+')=2'],[ans('(a)',solution_tex([root]),8),ans('(b)',solution_tex([logroot]),12)])
-    px=v+2;py=v+1;lins=[eq(x+y,px+py),eq(x-y,px-py)];maths,pts,ineq,check=nonlinear((3*v+variant))
-    q5=question('U4-5','(a) Solve the linear system. (b) Solve the nonlinear system. (c) Test whether (0,0) belongs to the region given by the inequalities.',[r'(a)\quad '+lins[0],lins[1],r'(b)\quad '+maths[0],maths[1],r'(c)\quad '+ineq[0]+r',\ '+ineq[1]],[ans('(a) Ordered pair',tex(S.Tuple(px,py)),6),ans('(b) Intersections',r';\ '.join(tex(S.Tuple(*p)) for p in pts),10),ans('(c) Membership',check,4,True)])
-    return [exponentials((3*v+variant)),logarithmic_behavior((3*v+variant)),log_properties((3*v+variant)),q4,q5]
-
 def final(v):
     variant = v % 3; v = (v // 3) % 7
-    out=[composition((3*v+variant),10,True),transform((3*v+variant),10,True),polynomial_graph((3*v+variant),True),zeros((3*v+variant),True),rational_behavior((3*v+variant),True),radical_behavior((3*v+variant),True),exponentials((3*v+variant),True),logarithmic_behavior((3*v+variant),True),log_properties((3*v+variant),True)]
+    out=[composition((3*v+variant),10,True),transform((3*v+variant),10,True),polynomial_graph((3*v+variant),True),zeros((3*v+variant),True),rational_behavior((3*v+variant),True),linear_system((3*v+variant)),exponentials((3*v+variant),True),logarithmic_behavior((3*v+variant),True),log_properties((3*v+variant),True)]
     category=random.Random(20261012+v).choice(['radical','exponential','logarithmic','system'])
     if category=='system':
         maths,pts,_,_=nonlinear((3*v+variant));q=question('M101-solving','Solve the nonlinear system.',maths,[ans('Intersections',r';\ '.join(tex(S.Tuple(*p)) for p in pts),10)])

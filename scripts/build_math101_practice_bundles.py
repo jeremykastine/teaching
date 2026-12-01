@@ -6,6 +6,7 @@ import json
 import random
 import secrets
 from pathlib import Path
+import fitz
 
 from build_tsm_practice_bundles import fingerprint, write_bundle
 from course_pages import build_practice
@@ -71,6 +72,9 @@ def main(argv=None):
         forms = (json.loads(path.with_suffix('.json').read_text()) if args.reformat
                  else make_forms(slug, title, end))
         entries.append(write_bundle(forms, path))
+        with fitz.open(path) as doc:
+            compact = doc.tobytes(garbage=4, deflate=True)
+        path.write_bytes(compact)
         allforms.extend(forms)
     manifest = OUT / 'manifest.json'
     if args.only and manifest.exists():

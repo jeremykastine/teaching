@@ -19,8 +19,7 @@ ASSESSMENTS=[
  ('TSM 099','99-final','Final Exam',lambda v:T.final('TSM 099',v),34),
  ('MATH 101','101-unit-1','Unit 1: Expressions, Equations, and Inequalities',M.unit1,2),
  ('MATH 101','101-unit-2','Unit 2: Functions and Their Graphs',M.unit2,4),
- ('MATH 101','101-unit-3','Unit 3: Polynomial, Rational, and Radical Functions',M.unit3,5),
- ('MATH 101','101-unit-4','Unit 4: Exponentials, Logarithms, and Systems',M.unit4,7),
+ ('MATH 101','101-unit-3','Unit 3: Polynomial and Rational Functions',M.unit3,5),
  ('MATH 101','101-final','Final Exam',M.final,7),
 ]
 

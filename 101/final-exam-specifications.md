@@ -34,8 +34,12 @@ Unless a rule is explicitly limited to a particular assessment, the presentation
 ## Assessment scope and unit tests
 - All MATH 101 tests assess strictly algebraic content, including graph interpretation. Word problems, contextual applications, modeling, regression, and optimization applications are classroom activities/labs, not test items.
 - Descartes' Rule of Signs and using the Remainder Theorem to evaluate polynomials are excluded from instruction, homework, diagnostics, unit tests, finals, and all practice/retake versions. Test candidate zeros by direct substitution; use the Factor Theorem to connect zeros with linear factors.
-- For the four five-question, 30-minute unit tests and their practice/retake versions, use [unit-test-specifications.md](unit-test-specifications.md). Each unit-test question is worth 20 points; its unit-specific structure and scoring override the cumulative architecture below. Shared presentation, calculator, identifier, verification, and packaging rules still apply.
+- For the three active five-question, 30-minute unit tests and their practice/retake versions, use [unit-test-specifications.md](unit-test-specifications.md). Each unit-test question is worth 20 points; its unit-specific structure and scoring override the cumulative architecture below. Shared presentation, calculator, identifier, verification, and packaging rules still apply.
 - The ten problem types and ten-point question amounts below define the cumulative diagnostic/final family; they are not the question map for a unit test.
+
+## Current scope (December 1, 2026)
+
+Omit Section 5.7 from homework and assessments. Replace its dedicated cumulative question with a linear system from 7.1. Retain radical-equation variants from 2.6. Chapters 6–7 remain on homework and the final; there is no separate Chapters 6–7 unit test. Applications remain excluded. Apply this scope to actual and practice finals and the shared cumulative diagnostic generator.
 
 ## Instruction hierarchy and verification
 - Follow the problem-type specification first, then the global rules in this document.
@@ -119,8 +123,10 @@ Choose one comparable form:
 
 **Form B:** no hole; simple unfactored degree-2 numerator over degree-1 denominator; student uses polynomial division for a slant asymptote. Do not add difficult factoring.
 
-## 6. Radical Function Analysis — Section 5.7
-Give a transformed square-root function. Ask for domain, range, x-intercept, y-intercept when applicable, and end behavior. Choose clean exact values. Prompt may be one compact sentence.
+## 6. Linear-System Solving — Section 7.1
+Give two linear equations in two variables with a unique ordered-pair solution. Use small integer coefficients and integer or simple fractional solutions, with no lengthy preliminary rearrangement. Ask only for the solution; accept any valid method. Award all 10 points to the complete ordered pair. Internally verify the coefficient determinant is nonzero and the answer satisfies both equations.
+
+Every final version includes this family. It replaces the former Section 5.7 radical-function analysis question while retaining ten main questions and 100 points.
 
 ## 7. Exponential Graph Matching — Section 6.2
 Show four `a b^x` graphs on one coordinate plane and four algebraic functions. No horizontal/vertical shifts. Students distinguish `a`, growth vs decay, and relative rates.
@@ -145,7 +151,7 @@ Choose top-level category with equal probability:
 - 25% nonlinear system
 Subtypes within a category are equally likely.
 
-### 10A Radical equation — Section 5.7
+### 10A Radical equation — Section 2.6
 Always exactly **one radical**; never two-radical equations.
 - 50%: easy isolation -> quadratic -> two candidates, exactly one extraneous.
 - 50%: one radical -> quadratic -> both solutions valid.
@@ -167,7 +173,7 @@ Two equally likely subtypes:
 Solve algebraically by substitution/equivalent method, normally with two intersections. Exclude unnecessary quartics, cases where one variable is simply given as a constant, and ordinary linear systems.
 
 ## Coverage philosophy
-The final emphasizes function-centered College Algebra. Quadratic equations and ordinary linear systems are prerequisite material rather than dedicated final topics, though quadratic solving may appear as a supporting skill. Domain/range are embedded in function-analysis questions.
+The final emphasizes function-centered College Algebra. A linear system from 7.1 is a dedicated final topic. Quadratic solving remains a supporting skill. Section 5.7 is excluded; radical equations from 2.6 and inverse-function work from 3.7 remain eligible where named in these specifications. Chapters 6–7 retain their final-exam coverage despite cancellation of their separate unit test. Domain/range are embedded in function-analysis questions.
 
 ## Generation checklist
-Before finalizing, verify all 10 problem types appear once; default order is randomized; Question 10 probabilities/subtype probabilities are respected; four-function-calculator limit is honored; graphs are legible; exponential graph labels follow the A–D solid-curve rule; exact values are used where possible; Q4 is designed and verified internally with RRT + limited testing + division + quadratic formula, but requests/scores only final zeros; Q5 uses approved Form A/B; log-property items genuinely benefit from the properties; whole-exam difficulty is balanced; scoring totals 100; points appear only in right-hand response areas and key; student test/key are key-first vertically matched layouts with open response areas and **no internal answer baselines**; question headings do **not** repeat `10 points`, while point values appear only with the response parts; solid rules separate questions and light dotted/dashed rules only separate internal parts; no redundant separators or single-part sublabels; **no section field appears**; version IDs follow the random five-digit rule (duplicates acceptable; no sequence required); internal verification has been completed; optional compliance/audit material is omitted unless requested; and the final PDF is duplex-safe with combined student test -> required blank padding -> page-matching key columns.
+Before finalizing, verify all 10 problem types appear once; default order is randomized; Question 10 probabilities/subtype probabilities are respected; four-function-calculator limit is honored; graphs are legible; exponential graph labels follow the A–D solid-curve rule; exact values are used where possible; Q4 is designed and verified internally with RRT + limited testing + division + quadratic formula, but requests/scores only final zeros; Q5 uses approved Form A/B; Q6 is a linear system from 7.1, with no dedicated 5.7 radical-function analysis; log-property items genuinely benefit from the properties; whole-exam difficulty is balanced; scoring totals 100; points appear only in right-hand response areas and key; student test/key are key-first vertically matched layouts with open response areas and **no internal answer baselines**; question headings do **not** repeat `10 points`, while point values appear only with the response parts; solid rules separate questions and light dotted/dashed rules only separate internal parts; no redundant separators or single-part sublabels; **no section field appears**; version IDs follow the random five-digit rule (duplicates acceptable; no sequence required); internal verification has been completed; optional compliance/audit material is omitted unless requested; and the final PDF is duplex-safe with combined student test -> required blank padding -> page-matching key columns.

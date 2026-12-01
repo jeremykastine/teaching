@@ -94,8 +94,13 @@ def build(course, a):
     story.append(Paragraph(escape(a['course'].upper()),SMALL))
     story.append(Paragraph(escape(a['title']),TITLE))
     story.append(Paragraph(escape(a['subtitle']),SUBTITLE))
-    story.append(Paragraph('<b>'+escape(a['coverage'])+'</b> | Estimated time: about 1 hour',SMALL))
-    story.append(Paragraph('<b>Complete all problems and show your work on separate paper.</b> Plan for about 45-50 minutes of work and 10-15 minutes to check, correct, and submit.',BODY))
+    work_minutes = a.get('work_minutes')
+    rounded_work = 5 * round(work_minutes / 5) if work_minutes else None
+    estimated_time = (f'about {rounded_work + 10}-{rounded_work + 15} minutes'
+                      if rounded_work else 'about 1 hour')
+    work_time = f'about {rounded_work} minutes' if rounded_work else 'about 45-50 minutes'
+    story.append(Paragraph('<b>'+escape(a['coverage'])+'</b> | Estimated time: '+estimated_time,SMALL))
+    story.append(Paragraph('<b>Complete all problems and show your work on separate paper.</b> Plan for '+work_time+' of work and 10-15 minutes to check, correct, and submit.',BODY))
     story.append(Paragraph('Use available resources to check your answers and reasoning. Complete the self-evaluation in Blackboard, upload a clear photo of your one best representative page, and retain all your written work.',SMALL))
     if a.get('directions'): story.append(Paragraph(a['directions'],SMALL))
     number=0
@@ -132,7 +137,10 @@ def build(course, a):
     assert 'one best representative page' in text
     assert all(p.get('answer') for s in a['sections'] for p in s['problems'])
     minutes=sum(p['minutes'] for s in a['sections'] for p in s['problems'])
-    assert 44<=minutes<=52,(target,minutes)
+    if work_minutes is not None:
+        assert minutes == work_minutes and 0 < minutes <= 52, (target, minutes)
+    else:
+        assert 44<=minutes<=52,(target,minutes)
     return {'file':str(target.relative_to(ROOT)),'pages':len(reader.pages),'problems':number,'work_minutes':minutes}
 
 def link_tsm(assignments):

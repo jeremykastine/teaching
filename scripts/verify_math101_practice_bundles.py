@@ -25,7 +25,7 @@ def main():
     QA.mkdir(parents=True, exist_ok=True)
     manifest = json.loads((OUT / 'manifest.json').read_text())
     expected = {slug: fn for course, slug, _, fn, _ in ASSESSMENTS if course == 'MATH 101'}
-    assert len(manifest) == 5 and {e['assessment'] for e in manifest} == set(expected)
+    assert len(manifest) == 4 and {e['assessment'] for e in manifest} == set(expected)
     V.OUT, V.QA = OUT, QA
     report = []
     for entry in manifest:
@@ -56,6 +56,11 @@ def main():
                 assert q == by_version[r['source_question_versions'][q['id']]][q['id']]
                 assert not any(ord(c) < 32 for text in q['math'] + [row['answer'] for row in q['rows']] for c in text)
                 assert 'remainder theorem' not in q['prompt'].lower() and 'descartes' not in q['prompt'].lower()
+                assert q['id'] != 'M101-radical'
+                if slug == '101-unit-3' and q['id'] == 'U3-5':
+                    assert 'quotient' in q['prompt'].lower() and 'remainder' in q['prompt'].lower()
+            if slug == '101-final':
+                assert sum(q['id'] == 'M101-linear-system' for q in r['questions']) == 1
             assert bookmarks[i][2] == r['start'] + 1 and r['version'] in bookmarks[i][1]
         result['mathematics'] = 'symbolic constructors and saved source keys verified'
         report.append(result)
@@ -63,12 +68,13 @@ def main():
     path = ROOT / '101/practice-tests.html'
     page = BeautifulSoup(path.read_text(), 'html.parser')
     links = [a['href'] for a in page.select('a[href]') if a['href'].endswith('.pdf')]
-    assert len(links) == 5
+    assert len(links) == 4
     assert all((path.parent / href).is_file() and '-practice-5-versions.pdf' in href for href in links)
     assert 'five practice versions' in page.get_text().lower()
     assert '101/practice-tests.html' in (ROOT / 'index.html').read_text()
     (QA / 'verification.json').write_text(json.dumps(report, indent=2) + '\n')
-    print('Verified five MATH 101 bundles, 25 versions, mathematics, PDF layout, and index links.')
+    assert '101-unit-4' not in path.read_text()
+    print('Verified four MATH 101 bundles, 20 versions, mathematics, PDF layout, and index links.')
 
 
 if __name__ == '__main__':

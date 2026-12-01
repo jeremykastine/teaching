@@ -1,6 +1,6 @@
 # Chapters 6–7 slide coverage
 
-The source of record is OpenStax **College Algebra 2e**. Section scope follows `course-schedule.md`: 6.1–6.6, 7.1, and 7.3 are core; 6.7 and 6.8 are optional applications. Chapter 7 sections 7.2 and 7.4–7.6 are outside the scheduled scope.
+The source of record is OpenStax **College Algebra 2e**. Section scope follows `course-schedule.md`: 6.1–6.6, 7.1, and 7.3 are core; 6.7 and 6.8 are optional applications. Chapter 7 sections 7.2 and 7.4–7.6 are outside the scheduled scope. Sections 6.7 and 6.8 are optional reference resources, not scheduled or assigned. There is no Chapters 6–7 unit test; the core sections retain homework and final coverage. Every final includes a 7.1 linear system replacing 5.7 radical-function analysis.
 
 The JSON contains 206 original discussion prompts: 160 in Chapter 6 and 46 in the two scheduled Chapter 7 sections. Each prompt addresses one definition, concept, or problem, supplies a focused question, and omits worked solutions. Financial examples explicitly assume no deposits or withdrawals; model times, units, positivity, and logarithmic restrictions are specified where needed.
 

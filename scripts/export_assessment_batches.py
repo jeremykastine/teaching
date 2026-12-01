@@ -98,8 +98,6 @@ def improve(qs,slug,v):
             pool=[(a,b,c) for a in range(2,5) for b in range(1,6) for c in range(1,7) if math.isqrt(b*b+4*a*c)**2!=b*b+4*a*c and math.gcd(math.gcd(a,b),c)==1]
             a,b,c=pool[v%len(pool)];poly=a*T.x*T.x+b*T.x-c
             q['math']=[T.eq(poly,0)];q['rows'][0]['answer']=T.solution_tex(T.S.solve(poly,T.x))
-        if q['id']=='U4-5':
-            q['rows'][-1]['answer']='Yes' if 'yes' in q['rows'][-1]['answer'].lower() else 'No'
         if q['id']=='R99-simple':
             h=2+v%5;b=3+(v+2)%5
             # Exactly one required nonmonic trinomial across this test.
@@ -229,7 +227,7 @@ def main():
                         for q in fresh:item_seen.setdefault(q['id'],set()).add(json.dumps(q['math']))
                         qs=fresh+extra
                     if slug.endswith(('final','diagnostic')) and course=='MATH 101':
-                        qs=[math101_solving(i,seed) if q['id']=='M101-solving' else q for q in qs]
+                        qs=[math101_solving(v,seed) if q['id']=='M101-solving' else q for q in qs]
                     if final_orders[slug] is None:random.Random(seed).shuffle(qs)
             qs=arrange_official_final(slug,qs,final_orders[slug])
             assert sum(10 for q in qs)==100 if course=='MSC 201' else sum(r['points'] for q in qs for r in q['rows'])==100
@@ -252,6 +250,10 @@ def main():
             print(slug,i+1,'student pages',n,flush=True)
         path=OUT/(slug+'-20-versions.pdf');writer.add_metadata({'/Title':course+' '+title+' - 20 versions','/Author':'Jeremy Kastine'})
         with path.open('wb') as f:writer.write(f)
+        if course == 'MATH 101':
+            with fitz.open(path) as doc:
+                compact = doc.tobytes(garbage=4, deflate=True)
+            path.write_bytes(compact)
         path.with_suffix('.json').write_text(json.dumps(records,indent=2)+'\n')
         index.append(dict(course=course,assessment=slug,file=path.name,versions=len(records),pages=len(writer.pages),student_pages=sorted({r['test_pages'] for r in records})))
         print('SAVED',path.name,len(writer.pages),flush=True)

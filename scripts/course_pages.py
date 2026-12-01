@@ -70,6 +70,8 @@ def build_practice(root):
             groups.setdefault(a['course'], {}).setdefault(a['assessment'], []).append(a)
         bundled = all(a.get('versions') == 5 for items in groups.values() for entries in items.values() for a in entries)
         body += ('<p>Each test has one PDF containing five practice versions and their matching answer keys. Open one file to view or print any of the versions. Try each test before checking its key. For printing, use actual size and duplex, long-edge flip; blank pages keep each test and key on a fresh sheet.</p>' if bundled else '<p>Three practice tests are available for each unit test and final exam. Each PDF includes space for answers beside the questions and an instructor answer key. Try the test before checking the key.</p>')
+        if root.name == '101':
+            body += '<p>There are three unit tests and a cumulative final. Chapters 6–7 remain on homework and the final exam; there is no separate Chapters 6–7 unit test. Section 5.7 is excluded from homework and assessments.</p>'
         for course, assessments in groups.items():
             body += f'<section><h2>{escape(course)}</h2><ul class="resources">'
             for items in assessments.values():

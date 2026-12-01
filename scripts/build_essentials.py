@@ -110,6 +110,7 @@ def inventory():
             scope=assignment.get_text(' ',strip=True) if assignment else ''
             if course=='101' and number in OPTIONAL: scope='Optional applications'
             if course=='101' and number=='3.1B': scope='Supplemental lesson'
+            if course=='101' and number=='5.7': scope='Not assigned this quarter; excluded from homework and assessments'
             if course=='stats' and number in {'1.5','1.6'}: scope='Guided lab'
             if course=='stats' and number=='9.0': scope='Conceptual overview'
             result.append({'course':course,'number':number,'title':label,

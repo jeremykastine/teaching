@@ -215,7 +215,9 @@ footer{margin-top:42px;border-top:1px solid #c7d2d7;padding-top:24px;font-size:.
 def build_index(root, cfg, sections):
     from course_pages import ANCHORS, build_categories, navigation
     base = f'https://openstax.org/books/{cfg["slug"]}/pages/'
-    notes_only = set(json.loads((root / 'slides/coverage.json').read_text()).get('notes_only', []))
+    coverage = json.loads((root / 'slides/coverage.json').read_text())
+    notes_only = set(coverage.get('notes_only', []))
+    not_assigned = set(coverage.get('not_assigned', []))
     groups = {}
     for section in sections:
         if section['number'] in notes_only:
@@ -233,7 +235,9 @@ def build_index(root, cfg, sections):
             number = section['number']
             filename = f'section-{number.replace(".", "-")}.pdf'
             label = 'Chapter 9 overview' if number == '9.0' else f'Section {number}'
-            if number in cfg['optional']:
+            if number in not_assigned:
+                label += ' · Not assigned this quarter; excluded from homework and assessments'
+            elif number in cfg['optional']:
                 label += ' · Optional application'
             cards.append(f'<li><span class="section">{label}</span><h3><a href="slides/{filename}">{escape(section["title"])}</a></h3>'
                          f'<p class="links"><a href="lessons/section-{section["slug"]}.html">Lecture notes</a><a href="slides/{filename}">Open slides <span class="meta">(PDF, {len(section["slides"])} slides)</span></a>'

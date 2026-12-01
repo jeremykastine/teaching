@@ -24,9 +24,13 @@ This policy applies to every test, exam, retake, diagnostic, final, and practice
 
 **Owner:** Jeremy Kastine  
 **Updated:** October 12, 2026  
-**Status:** Standing generation specifications for the four unit tests and their practice/retake versions.  
+**Status:** Standing generation specifications for the three active unit tests and their practice/retake versions.
 **Textbook:** OpenStax *College Algebra 2e*.  
 **Format:** Five main questions, 20 points each, 100 points total; designed for completion in 30 minutes.
+
+## Current scope (December 1, 2026)
+
+Section 5.7 is excluded from homework and assessments. Earlier radical-equation work from 2.6 and inverse-function work from 3.7 remain in scope. Applications remain outside assessment scope.
 
 ## Calculator policy (October 21, 2026)
 
@@ -44,14 +48,13 @@ Use this file to generate an individual unit test, parallel practice/retake vers
 
 **Assessment boundary:** All MATH 101 tests assess strictly algebraic content, including algebraic graphs and their interpretation. Word problems, contextual applications, modeling from descriptions or data, regression, financial scenarios, and optimization applications belong in classroom activities/labs and are not tested. This applies to application exercises embedded in core sections as well as optional application sections 2.3, 4.2, 4.3, 6.7, and 6.8. A prompt such as "find the minimum value of this quadratic" is algebraic and allowed; constructing a model or interpreting a physical quantity is not.
 
-The four units retain the [scheduled boundaries](course-schedule.md). Prerequisite algebra may support later questions but must not become an extra unrelated question. Five questions sample the stated priorities; they do not certify exhaustive assessment of every textbook subsection on every form.
+The three active unit tests follow the [current course outline](course-schedule.md). Chapters 6–7 have no separate unit test; their material remains on homework and the final exam. Prerequisite algebra may support later questions but must not become an extra unrelated question. Five questions sample the stated priorities; they do not certify exhaustive assessment of every textbook subsection on every form.
 
 | Unit | Title | Core sections | Scheduled test point |
 |---|---|---|---|
 | 1 | Algebraic Expressions, Equations, and Inequalities | 1.1–1.6; 2.1, 2.2, 2.4–2.7 | Week 4 |
 | 2 | Functions and Their Graphs | 3.1–3.7; 4.1 | Week 6 |
-| 3 | Polynomial, Rational, and Radical Functions | 5.1–5.7 | Week 8 |
-| 4 | Exponential and Logarithmic Functions; Systems | 6.1–6.6; 7.1, 7.3 | Week 9 |
+| 3 | Polynomial and Rational Functions | 5.1–5.6 | After 5.6 on December 1 |
 
 ## 2. Common structure, scoring, and time controls
 
@@ -62,9 +65,9 @@ The four units retain the [scheduled boundaries](course-schedule.md). Prerequisi
 - Default to free response, with the explicitly specified multiple-choice recognition tasks. Each multiple-choice part must have exactly one defensible answer; use four plausible options unless the task is the four-way graph matching.
 - Basic **four-function calculator only**; exact answers. No numerical logarithm approximations, statistical tools, graphing calculators, CAS, or advanced calculator keys.
 - Use small integer coefficients, simple fractions, and clean radicals. Do not rely on a square-root or exponent key; extracting small perfect squares and leaving simplified irrational radicals are mathematical tasks.
-- **Thirty minutes is the design limit for student work, not the instructor's solution time.** Target approximately 24–25 minutes for the questions, leaving 5–6 minutes for reading directions, recording answers, and checking. The per-family estimates below include reading and recording each answer.
+- **Thirty minutes is the design limit for student work, not the instructor's solution time.** Target at most 24–25 minutes for the questions, leaving 5–6 minutes for reading directions, recording answers, and checking. The per-family estimates below include reading and recording each answer.
 - The unit's time budgets are workload ceilings, not permission to add parts. A five-question test must not hide several full tests inside multipart questions. Do not add bonus questions, extra independent drills, or exhaustive feature inventories.
-- Use at most three top-level response parts per family, except the four short matches in U4-1. Related feature lists may share a part; each listed response must still have an explicit integer scoring allocation.
+- Use at most three top-level response parts per family. Related feature lists may share a part; each listed response must still have an explicit integer scoring allocation.
 - Balance difficulty at the whole-test level. If an allowed variant increases work, simplify values elsewhere without removing required constructs. If the full form cannot reasonably fit 30 minutes, regenerate overloaded items within the blueprint rather than extending the time, omitting a family, or quietly changing scoring.
 - Timing estimates are authoring estimates, not observed student data. After classroom use, adjust coefficient size, reading burden, and approved variants if needed; retain the five families and 100-point structure unless the instructor changes them.
 
@@ -129,7 +132,7 @@ Checking is included in the 10 points for the applicable equation, not an extra 
 
 Use one compound linear inequality or one absolute-value inequality. Require a union or intersection of intervals and correct endpoint inclusion. At most one distribution or one isolation step before the main inequality work. Include sign reversal when naturally required across independent forms; do not make every version exceptional. No contextual tolerance problem and no extra equation to solve. A number-line sketch may replace the interval-notation response only if requested.
 
-**Supporting coverage:** Coordinate and intercept ideas from 2.1 recur directly in Units 2–4; do not add a sixth coordinate-geometry question here. Standalone distance/midpoint computations, every equation subtype, and every factoring pattern need not appear on each short form.
+**Supporting coverage:** Coordinate and intercept ideas from 2.1 recur directly in later units and the final; do not add a sixth coordinate-geometry question here. Standalone distance/midpoint computations, every equation subtype, and every factoring pattern need not appear on each short form.
 
 ## 4. Unit 2 — Functions and Their Graphs
 
@@ -179,9 +182,9 @@ Do not combine scaling/reflection families with one another or with translations
 
 (b) Find the inverse of that same function and state its domain and range (2 points each). Use domain R by default; a bounded-domain variant is allowed only if mapping endpoints keeps the full question within six minutes. Do not use a horizontal line or call the reciprocal an inverse. The key checks both composition directions internally; a full two-direction written verification is not an added student part.
 
-## 5. Unit 3 — Polynomial, Rational, and Radical Functions
+## 5. Unit 3 — Polynomial and Rational Functions
 
-**Priority:** The final's polynomial construction, complete zeros, rational behavior, and radical analysis. Keep quadratic features brief so these four strands fit the 30-minute test.
+**Priority:** Polynomial construction, complete zeros, rational behavior, and explicit polynomial division. Section 5.7 is omitted. Keep quadratic features brief so the five families fit the 30-minute test.
 
 | ID | Required family | Response parts and points | Student time |
 |---|---|---|---|
@@ -189,8 +192,8 @@ Do not combine scaling/reflection families with one another or with translations
 | U3-2 | Construct a polynomial from a graph | Factored polynomial 16; end behavior 4 | 4 min |
 | U3-3 | Find all zeros of a cubic | Complete final set of zeros 20 | 7 min |
 | U3-4 | Rational-function behavior | (a) Domain 4; (b) discontinuity/asymptote features 10; (c) intercepts 6 | 5 min |
-| U3-5 | Radical function analysis | (a) Domain/range 8; (b) intercepts 6; (c) end behavior 6 | 5 min |
-| **Total** | **Five families; 100 points** | | **24 min + 6 min allowance** |
+| U3-5 | Polynomial division | (a) Quotient 14; (b) remainder 6 | 4 min |
+| **Total** | **Five families; 100 points** | | **23 min + 7 min allowance** |
 
 ### U3-1 — Quadratic features (5.1)
 
@@ -220,60 +223,17 @@ Select one of the final's two approved families, with explicit unit workload lim
 
 State nonexistent intercepts explicitly when appropriate. Original restrictions survive cancellation. Do not ask for a full rational graph sketch, a sign chart, or a second rational function.
 
-### U3-5 — Radical analysis (5.7)
+### U3-5 — Polynomial division (5.4)
 
-Give f(x)=a sqrt(x-h)+k, with small a≠0 and values chosen for simple exact intercepts. Domain and range receive 4 points each; x- and y-intercepts 3 each; the unbounded-direction behavior 4 and behavior at the finite domain endpoint 2. An intercept may fail to exist, but the answer must follow from the formula.
+Give a cubic polynomial divided by a monic linear polynomial. Use a quadratic quotient with small integer coefficients and a nonzero integer remainder. Missing powers are allowed, but do not introduce a second divisor, a quadratic divisor, or a lengthy coefficient calculation.
 
-Do not describe a limit through inputs outside the domain. No numerical plotting table or extra radical equation. Inverse-function understanding from 3.7 is reinforced by an optional replacement for part (b): find the inverse formula (4 points) and its domain (2 points), retaining the same 6-point weight and five-minute workload. For this replacement, explicitly ask for the inverse and use a simple nonzero a; preserve the original range restriction in the inverse domain. Use the same variant across a matched set, and default to intercepts to align with the final.
+Ask only for (a) the quotient (14 points) and (b) the remainder (6 points). Accept any valid method; do not require a particular division algorithm or shown work. Internally verify dividend = divisor × quotient + remainder and that the remainder has smaller degree than the divisor. Target four minutes, keeping the complete test within 30 minutes.
 
 **Coverage boundary:** Descartes' Rule of Signs and using the Remainder Theorem to evaluate polynomials are excluded from instruction, homework, and all assessments. Use direct substitution to test candidate zeros and the Factor Theorem to connect zeros with linear factors. Nonreal zeros, IVT, and other chapter terminology remain instructional material; do not silently add standalone questions for them. The five families deliberately prioritize the final's selected constructs.
 
-## 6. Unit 4 — Exponential and Logarithmic Functions; Systems
+## 6. Chapters 6–7 coverage
 
-**Priority:** The final's exponential graph matching, logarithmic analysis/properties, and equation solving, plus the scheduled systems material. Keep systems and inequalities within one bounded family.
-
-| ID | Required family | Response parts and points | Student time |
-|---|---|---|---|
-| U4-1 | Exponential graph matching | Four matches, 5 points each | 3 min |
-| U4-2 | Transformed logarithmic function | (a) Domain/range 8; (b) asymptote/intercept 6; (c) end behavior 6 | 4 min |
-| U4-3 | Logarithmic properties | Two short exact evaluations, 10 points each | 4 min |
-| U4-4 | Exponential/logarithmic equations | (a) Exponential equation 8; (b) logarithmic equation 12 | 6 min |
-| U4-5 | Linear/nonlinear systems and inequality membership | (a) Linear system 6; (b) nonlinear system 10; (c) related region-membership check 4 | 7 min |
-| **Total** | **Five families; 100 points** | | **24 min + 6 min allowance** |
-
-### U4-1 — Exponential graphs (6.1–6.2)
-
-Exactly the final's graph-matching style: four functions a b^x and four graphs on a single plane, no shifts, four 5-point matches. Use positive a and valid positive bases b≠1, growth and decay, and at least one distinction requiring intercept or relative-rate reasoning beyond simply growth versus decay.
-
-All curves have the same solid-line style and labels A–D at both far edges. Choose a legible window and separate labels; no tangency/crossing ambiguity. No extra computations or contextual growth models.
-
-### U4-2 — Logarithmic analysis (6.3–6.4)
-
-One transformed log function with an affine argument, base positive and unequal to 1, and clean values. Ask for domain/range (4 each), vertical asymptote/x-intercept (3 each), and both relevant end behaviors (3 each). Make the x-intercept a familiar exact power of the base. No numerical log approximations, quadratic-argument domain problem, or graph sketch.
-
-### U4-3 — Properties (6.5)
-
-Two independent short exact evaluations. Each genuinely uses one or two product, quotient, power, or change-of-base properties; individual logs should not already be immediately evaluable. At least one part combines terms before evaluation. Prefer common-log decimal patterns combining to powers of 10; exact change-of-base values are allowed.
-
-Avoid expansion into many terms, arbitrary ln values needing a scientific calculator, and apparent identities with incompatible domains. State positive-variable assumptions if variables are used. Do not add an equation-solving part to this family.
-
-### U4-4 — Equations (6.6)
-
-(a) Different-looking bases rewriting to a common base, then a linear equation in x; 8 points. Use a level comparable to 8^(x-1)=4^(x+1), without logs or long exponent expansion.
-
-(b) Exactly one log property before conversion to exponential form; 12 points for the valid final solution set; verify domain checks internally. Choose product→linear, quotient→linear, or product→small factorable quadratic with one rejected candidate. Match the final's approved subtypes, but keep the quadratic variant short and use simpler system values in U4-5 when it appears.
-
-Every form contains both equation categories; do not import the final's 25% radical/exponential/logarithmic/system lottery into a unit test. Radical equations belong in Unit 1; systems have their own Unit 4 family. No decimal approximation.
-
-### U4-5 — Systems and nonlinear-inequality membership (7.1, 7.3)
-
-(a) A short 2×2 linear system with a unique integer ordered pair. Arrange one equation for substitution or permit elimination without large multipliers. Six points; no lengthy preliminary rearrangement.
-
-(b) A line-plus-parabola or line-plus-circle system, with two intersections and manageable substitution leading to a factorable quadratic. Ten points; use nonconstant line equations, simple integer coordinates, and a circle in a simple form. Balance the two nonlinear subtypes across independent batches. No quartic, two general conics, or irrational intersection arithmetic.
-
-(c) Reuse the two boundaries from (b) as a system of inequalities and give one specified point away from the boundaries. Ask whether it is in the common solution region and require its substitution comparisons. Four points: correct comparisons 2 and membership conclusion 2. Include one strict or inclusive symbol naturally; do not ask students to sketch/shade the entire region or solve another system. The given point should not be one of the already found intersections.
-
-The three parts are intentionally unequal in depth. The complete family must stay within seven minutes; a six-point linear system must not have the workload of a full separate unit-test problem.
+There is no Chapters 6–7 unit test. Sections 6.1–6.6, 7.1, and 7.3 remain assigned in homework and eligible for the final exam. Use the final specification for exponential graph matching, logarithmic analysis and properties, a required linear system, and the approved equation/nonlinear-system variants. Section 7.2 remains outside the course scope.
 
 ## 7. Internal verification before generating a finished test
 
@@ -283,7 +243,7 @@ Perform these checks for every version; expose an audit only when requested.
 2. Correct sections and algebra-only scope. No word problems, modeling/application interpretation, regression, or lab scenario slips into a question.
 3. Independently solve every problem. Verify original domains, canceled restrictions, divisor-zero exclusions, extraneous candidates, complex-root notation where allowed, and exact simplifications.
 4. Check the family-specific methods, degree limits, factorization burden, number of transformations, and subtype restrictions. Do not silently relax a constraint to use a convenient example.
-5. Estimate student time for the whole form from reading, mathematical decisions, written work, and transferring answers. Verify the 24–25-minute question target plus remaining allowance within 30 minutes. Check all multipart workloads, especially U1-4, U3-3/U3-4, and U4-5. Instructor speed alone is not evidence.
+5. Estimate student time for the whole form from reading, mathematical decisions, written work, and transferring answers. Verify the 24–25-minute question ceiling plus remaining allowance within 30 minutes. Check all multipart workloads, especially U1-4 and U3-3/U3-4/U3-5. Instructor speed alone is not evidence.
 6. For graph items, verify the underlying formulas/coordinates, plotted zeros/multiplicities, labeled points, transformed coordinates, scales, and unique answer choices. Never use a graph image that merely suggests the required data.
 7. For matched forms, preserve constructs, subtypes, scoring, method requirements, supports, reading demand, and approximate difficulty; vary numerical content genuinely.
 8. Check randomization keeps related parts together and response areas/key columns follow printed order. Use each version's random five-digit identifier consistently; duplicates are acceptable and no sequence is required.
@@ -292,7 +252,7 @@ Perform these checks for every version; expose an audit only when requested.
 
 ## 8. Sources and standing decisions
 
-- Instructor direction, October 12, 2026: four previously delineated units; strictly algebraic tests; applications/word problems as classroom labs; usually five questions; each question 20 points; every unit test doable in 30 minutes; use MATH 101 final priorities and TSM conventions for unspecified preferences.
+- Instructor direction, December 1, 2026: omit 5.7; replace U3-5 with polynomial division; cancel the Chapters 6–7 unit test while retaining homework and final coverage. The October 12 structure otherwise remains: strictly algebraic tests; applications/word problems as classroom labs; usually five questions; each question 20 points; every unit test doable in 30 minutes; use MATH 101 final priorities and TSM conventions for unspecified preferences.
 - [Current course schedule](course-schedule.md) and coverage notes: [Chapters 2–3](docs/ch2-3-coverage.md), [Chapters 4–5](docs/ch4-5-coverage.md), [Chapters 6–7](docs/ch6-7-coverage.md).
 - [Cumulative MATH 101 specification](final-exam-specifications.md): required final constructs, limited four-function calculator, exact values, final graph styles, approved equation variants, and current presentation.
 - [TSM master specification](../tsm/specifications/TSM_Test_Specs.md): five-question maps, controlled new versions, method/difficulty constraints, internal verification, and optional audits. MATH 101's newer presentation rules control where the sources differ.

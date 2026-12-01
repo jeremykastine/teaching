@@ -28,7 +28,9 @@ def write_index(course, manifest):
         number = topic['number']
         title = escape(topic.get('index_title', f'{number}: {topic["title"]}'))
         scope = ''
-        if course == '101' and number in OPTIONAL:
+        if topic.get('not_assigned'):
+            scope = ' <span>— Not assigned this quarter; excluded from homework and assessments</span>'
+        elif course == '101' and number in OPTIONAL:
             scope = ' <span>— Optional applications</span>'
         elif course == '101' and number == '3.1B':
             scope = ' <span>— Supplemental lesson</span>'
@@ -63,7 +65,7 @@ def write_index(course, manifest):
 
     name = NAME[course]
     anchor = 'math101' if course == '101' else 'stats'
-    scope_note = ('Section 2.4 is limited to introductory imaginary numbers. Optional application sections are marked.'
+    scope_note = ('Section 2.4 is limited to introductory imaginary numbers. Section 5.7 is not assigned this quarter and is excluded from homework and assessments. Optional application resources are not scheduled.'
                   if course == '101' else
                   'Sections 1.5 and 1.6 are guided labs. Topic 9.0 is a conceptual overview of hypothesis testing.')
     topics = '\n'.join(entries)
@@ -204,6 +206,7 @@ def build():
    else:
     body=clean(convert(c,m),c,m)
     title=n+': '+m['title'];optional='<p class="source-note">Optional applications topic.</p>' if c=='101' and n in OPTIONAL else ''
+    if m.get('not_assigned'):optional='<p class="source-note">Not assigned this quarter; excluded from homework and assessments.</p>'
     html=f'''<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>{title} | {NAME[c]} Lecture Notes</title><link rel="stylesheet" href="../../tsm/styles.css"><link rel="stylesheet" href="../../stats/lecture-notes.css"><script defer src="../../tsm/solutions.js"></script></head><body><main class="lecture-notes"><nav class="topic-nav" aria-label="Lesson navigation">{nav}</nav><p class="series-title">{NAME[c]} Lecture Notes · OpenStax</p><h1>{title}</h1><p class="solution-instructions">Double-click or double-tap a blank solution area to show or hide the answer. With a keyboard, focus the area and press Enter or Space.</p>{optional}<p class="source-note">Follow the textbook’s sequence below. Historical datasets and supplied models are classroom exercises. Try It answers may be concise; use the preceding worked example as a method guide.</p>{body}<footer class="attribution">Adapted from <a href="{url}">OpenStax {"Introductory Statistics 2e, by Barbara Illowsky and Susan Dean" if c=="stats" else "College Algebra 2e, by Jay Abramson"}</a>, Rice University. Licensed under <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>. Changes include classroom formatting, concealed solutions, supplemental explanations, and course-specific scope. Textbook example and Try It labels are retained where applicable.</footer></main></body></html>'''
     (dest/f).write_text(html)
    count=len(soup(body).select('[data-solution-panel]'));report.append({'course':c,'section':n,'file':f,'solutions':count})

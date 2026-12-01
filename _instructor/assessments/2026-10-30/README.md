@@ -1,6 +1,6 @@
 # October 30, 2026 instructor assessment batches
 
-25 PDFs, each containing 20 fresh versions and matching keys (500 versions total).
+24 active PDFs, each containing 20 versions and matching keys (480 versions total). The MATH 101 Chapters 6–7 unit test was canceled December 1, 2026 and removed from the active inventory. MATH 101 Unit 3, final, and shared diagnostic batches were revised for the current scope: polynomial division replaces Unit 3 radical analysis, and a linear system replaces cumulative radical-function analysis. Radical-equation variants from 2.6 remain eligible.
 
 **TSM final ordering audit - November 20, 2026:** The existing `98-final` and `99-final` batches shuffle question positions and are not certified for official-final use. The required instructor-approved ten-position maps are absent from the specifications and must be supplied before correcting these PDFs. See TSM Test Specifications section 23. The exporter now stops before any write when an official TSM final is requested without its map; the verifier also refuses to certify it. Existing questions and identifiers have been preserved pending that information. Practice finals and diagnostics may retain randomized order.
 
@@ -8,7 +8,7 @@
 |---|---:|---:|---:|---:|
 | TSM 098 | 4 | 1 | 1 | 6 |
 | TSM 099 | 5 | 1 | 1 | 7 |
-| MATH 101 | 4 | 1 | 1 | 6 |
+| MATH 101 | 3 | 1 | 1 | 5 |
 | MSC 201 | 4 | 1 | 1 | 6 |
 
 Print US Letter at actual size, duplex, **long-edge flip**. Each student test and key begins on a front side. Blank padding is intentional, including at the end of each packet. Remove instructor-key sheets before distributing student tests.

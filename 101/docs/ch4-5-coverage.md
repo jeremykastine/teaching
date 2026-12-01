@@ -2,7 +2,7 @@
 
 These are original discussion prompts aligned to **OpenStax College Algebra 2e**. The textbook section objectives and emphasis were checked on October 7, 2026. One concept or problem appears on each portrait page; questions have no answers or worked steps. All formulas use the existing mathematical typesetting system. Chapter 4 has 52 slides; Chapter 5 has 152 slides.
 
-Sections 4.2 and 4.3 are optional application extensions to the course's core 4.1 coverage. They are deliberately shorter than the core sets. The remaining sections follow the scheduled Chapter 5 material. Section 5.5 excludes Descartes' Rule of Signs and using the Remainder Theorem to evaluate polynomials; candidate zeros are tested by direct substitution. These exclusions also apply to homework and assessments.
+Sections 4.2 and 4.3 are optional application extensions to the course's core 4.1 coverage. They are deliberately shorter than the core sets. Sections 5.1–5.6 follow the scheduled Chapter 5 material. Section 5.7 is retained only as an unassigned reference, excluded from homework and assessments. Homework 5 has eight problems covering 5.2–5.6; the Chapter 5 test replaces its former radical-function item with polynomial division. Section 5.5 excludes Descartes' Rule of Signs and using the Remainder Theorem to evaluate polynomials; candidate zeros are tested by direct substitution. These exclusions also apply to homework and assessments.
 
 | Section | Slides | Textbook objectives represented | Preparation and later connections |
 | --- | ---: | --- | --- |
