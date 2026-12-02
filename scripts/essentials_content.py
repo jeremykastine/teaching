@@ -346,14 +346,19 @@ Solve y = 2x − 1 and x + y = 8 by substitution. | Substitute 2x − 1 for y: x
 Solve x + y = 7 and x − y = 1 by elimination. | Add the equations: 2x = 8. ~ Thus x = 4; substitute into x + y = 7 to get y = 3. ~ Check: 4 + 3 = 7 and 4 − 3 = 1.
 ''')
 add('tsm','34',r'''
+How do you find slope on a graph? | Choose two exact grid points. Divide vertical change by horizontal change, using the axis units and keeping the signs of both changes.
 How do you find slope from two points? | \(m=(y_2-y_1)/(x_2-x_1)\), when x₂ ≠ x₁.
-What is point-slope form? | \(y-y_1=m(x-x_1)\).
-What slope does a horizontal line have? | Zero.
-What slope does a vertical line have? | Undefined.
+What is slope-intercept form, and what do m and b mean? | \(y=mx+b\): m is slope, and b is the y-coordinate of the y-intercept (0, b).
+What slope does a horizontal line have? | Zero: the vertical change is 0 and the horizontal change is nonzero.
+What slope does a vertical line have? | Undefined: the horizontal change is 0, so finding slope would require division by 0.
+How do you write an equation from a graph with a visible y-intercept? | Read b where the line crosses the y-axis, count rise and run to find m, and insert both into y = mx + b.
 How can b be found when slope and a point are known? | Substitute the point into y = mx + b and solve for b.
+What form describes a vertical line? | x = c, where c is the common x-coordinate. A vertical line cannot be written as y = mx + b.
 ---
-Write the line through (1, 3) and (3, 7). | Slope: (7 − 3)/(3 − 1) = 2. ~ Use (1, 3): 3 = 2(1) + b, so b = 1. ~ The equation is y = 2x + 1.
-A cost is $5 initially plus $3 per item. Write an equation. | Let x be the number of items and y the cost in dollars. ~ The fixed cost is the intercept; the per-item cost is the slope. ~ Thus y = 3x + 5, for nonnegative whole-number x.
+Write the line through (1, 3) and (3, 7) in slope-intercept form. | Slope: (7 − 3)/(3 − 1) = 2. ~ Start with y = 2x + b. Use (1, 3): 3 = 2(1) + b, so b = 1. ~ The equation is y = 2x + 1. Check (3, 7): 7 = 2(3) + 1.
+Write the line with slope −1/2 through (−4, 1) in slope-intercept form. | Start with y = (−1/2)x + b. ~ Substitute the point: 1 = (−1/2)(−4) + b = 2 + b, so b = −1. ~ The equation is y = (−1/2)x − 1. Check: 1 = (−1/2)(−4) − 1.
+Find the slope and write an equation of the line through (−3, 2) and (5, 2). | The slope is (2 − 2)/(5 − (−3)) = 0/8 = 0. ~ Use y = 0x + b and substitute (−3, 2): 2 = 0(−3) + b, so b = 2. ~ The equation is y = 2, a horizontal line.
+Find the slope and write an equation of the line through (−2, 5) and (−2, −3). | The vertical change is −3 − 5 = −8 and the horizontal change is −2 − (−2) = 0. ~ Division by 0 is undefined, so the slope is undefined. ~ Both points have x-coordinate −2. The equation is x = −2, a vertical line; y = mx + b is not possible.
 ''')
 add('tsm','35',r'''
 What does percent mean? | Per hundred.

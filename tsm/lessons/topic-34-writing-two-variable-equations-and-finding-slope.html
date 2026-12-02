@@ -8,6 +8,12 @@
   <script defer src="../solutions.js?v=20261006-1"></script>
   <script src="../mathjax-config.js?v=20261005-2"></script>
   <script defer src="https://cdn.jsdelivr.net/npm/mathjax@4.0.0/tex-mml-chtml.js"></script>
+  <style>
+    .line-graph { width: 100%; max-width: 480px; margin: 12px 0 20px; }
+    .line-graph svg { display: block; width: 100%; height: auto; }
+    .line-graph text { font: 18px Arial, Helvetica, sans-serif; fill: #334e68; }
+    .line-graph figcaption { margin-top: 4px; font-size: 0.9rem; color: #52606d; }
+  </style>
 </head>
 <body>
   <main class="lecture-notes">
@@ -22,92 +28,851 @@
 <p><strong>Assigned to:</strong> TSM 099</p>
 <p class="solution-instructions">Double-click or double-tap the space beneath a problem to show or hide its solution. With a keyboard, focus that space and press Enter or Space.</p>
 <h2 id="overview-4">Overview</h2>
-<p>This topic finds slope and writes linear equations from graphs,
-tables, points, slopes, and intercepts.</p>
+<p>Find slope by counting on a graph or using two coordinates. Write equations of lines from graphs, a slope and a point, or two points. Use slope-intercept form and substitute a point to find the intercept when it is not given.</p>
 <h2 id="key-definitions-4">Key definitions</h2>
-<p>Slope: change in y divided by change in x. Point-slope form: y - y1 =
-m(x - x1). Slope-intercept form: y = mx + b. Rate of change: the
-constant change in one variable per unit change in another.</p>
-<h2>Slope</h2>
-<p>For two points <span class="math inline">\((x_1,y_1)\)</span> and <span class="math inline">\((x_2,y_2)\)</span>, compute the slope using <span class="math inline">\(m=\frac{y_2-y_1}{x_2-x_1}\)</span> when <span class="math inline">\(x_2\ne x_1\)</span>. A horizontal line has slope 0. A vertical line has undefined slope because its horizontal change is zero.</p>
+<p><strong>Slope</strong> is vertical change divided by horizontal change: <span class="math inline">\(m=\frac{\text{rise}}{\text{run}}\)</span>. A <strong>y-intercept</strong> is where a line meets the y-axis; its x-coordinate is 0. In <strong>slope-intercept form</strong>, <span class="math inline">\(y=mx+b\)</span>, <span class="math inline">\(m\)</span> is the slope and <span class="math inline">\(b\)</span> is the y-coordinate of the intercept <span class="math inline">\((0,b)\)</span>.</p>
+<h2>Finding slope from a graph</h2>
+<p>Choose two points exactly on grid intersections. Move from one point to the other, keeping track of vertical and horizontal change. Moving right or up gives a positive change; moving left or down gives a negative change. Divide vertical change by horizontal change and simplify. Count units using the axis labels, rather than judging the line's apparent steepness.</p>
+<p>A line that rises from left to right has positive slope; a line that falls has negative slope. A horizontal line has slope 0 because its vertical change is 0. A vertical line has undefined slope because its horizontal change is 0, and division by 0 is undefined.</p>
+
 <section class="worked-example">
-<div class="problem-row">
-<div class="problem-statement">
+<div class="problem-row"><div class="problem-statement">
+<p>Find the slope of the graphed line. Show the vertical and horizontal changes you use.</p><figure class="line-graph"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 480" role="img" aria-labelledby="line-graph-1-title line-graph-1-desc">
+<title id="line-graph-1-title">Coordinate graph</title><desc id="line-graph-1-desc">A line through marked grid points (-2, -3) and (1, 3). Both axes run from negative 6 to 6. Each grid square is 1 unit in each direction.</desc>
+<defs><marker id="line-graph-1-arrow" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="#175f9e"/></marker></defs>
+<path d="M60 60V420M60 420H420" stroke="#d9e2ec" stroke-width="1"/>
+<text x="60" y="263" text-anchor="middle">−6</text>
+<text x="229" y="426" text-anchor="end">−6</text>
+<path d="M90 60V420M60 390H420" stroke="#d9e2ec" stroke-width="1"/>
+<text x="90" y="263" text-anchor="middle">−5</text>
+<text x="229" y="396" text-anchor="end">−5</text>
+<path d="M120 60V420M60 360H420" stroke="#d9e2ec" stroke-width="1"/>
+<text x="120" y="263" text-anchor="middle">−4</text>
+<text x="229" y="366" text-anchor="end">−4</text>
+<path d="M150 60V420M60 330H420" stroke="#d9e2ec" stroke-width="1"/>
+<text x="150" y="263" text-anchor="middle">−3</text>
+<text x="229" y="336" text-anchor="end">−3</text>
+<path d="M180 60V420M60 300H420" stroke="#d9e2ec" stroke-width="1"/>
+<text x="180" y="263" text-anchor="middle">−2</text>
+<text x="229" y="306" text-anchor="end">−2</text>
+<path d="M210 60V420M60 270H420" stroke="#d9e2ec" stroke-width="1"/>
+<text x="210" y="263" text-anchor="middle">−1</text>
+<text x="229" y="276" text-anchor="end">−1</text>
+<path d="M240 60V420M60 240H420" stroke="#d9e2ec" stroke-width="1"/>
+<path d="M270 60V420M60 210H420" stroke="#d9e2ec" stroke-width="1"/>
+<text x="270" y="263" text-anchor="middle">1</text>
+<text x="229" y="216" text-anchor="end">1</text>
+<path d="M300 60V420M60 180H420" stroke="#d9e2ec" stroke-width="1"/>
+<text x="300" y="263" text-anchor="middle">2</text>
+<text x="229" y="186" text-anchor="end">2</text>
+<path d="M330 60V420M60 150H420" stroke="#d9e2ec" stroke-width="1"/>
+<text x="330" y="263" text-anchor="middle">3</text>
+<text x="229" y="156" text-anchor="end">3</text>
+<path d="M360 60V420M60 120H420" stroke="#d9e2ec" stroke-width="1"/>
+<text x="360" y="263" text-anchor="middle">4</text>
+<text x="229" y="126" text-anchor="end">4</text>
+<path d="M390 60V420M60 90H420" stroke="#d9e2ec" stroke-width="1"/>
+<text x="390" y="263" text-anchor="middle">5</text>
+<text x="229" y="96" text-anchor="end">5</text>
+<path d="M420 60V420M60 60H420" stroke="#d9e2ec" stroke-width="1"/>
+<text x="420" y="263" text-anchor="middle">6</text>
+<text x="229" y="66" text-anchor="end">6</text>
+<path d="M50 240H432M240 432V48" stroke="#334e68" stroke-width="2"/>
+<text x="448" y="246">x</text><text x="248" y="39">y</text><text x="224" y="232">0</text>
+<path d="M135 420L315 60" stroke="#175f9e" stroke-width="3" fill="none" marker-start="url(#line-graph-1-arrow)" marker-end="url(#line-graph-1-arrow)"/>
+<circle cx="180" cy="330" r="5" fill="#163a5f" stroke="#ffffff" stroke-width="1.5"/>
+<circle cx="270" cy="150" r="5" fill="#163a5f" stroke="#ffffff" stroke-width="1.5"/>
+</svg><figcaption>Each grid square represents 1 unit on both axes.</figcaption></figure>
+</div></div>
+<div class="solution-panel" data-solution-panel style="color: #ffffff; background-color: #ffffff;">
+<p>Start at <span class="math inline">\((-2,-3)\)</span> and move to <span class="math inline">\((1,3)\)</span>. Move right 3 and up 6, so <span class="math inline">\(m=\frac63=2\)</span>. The positive slope agrees with the line rising from left to right.</p>
+</div>
+</section>
+
+<section class="worked-example">
+<div class="problem-row"><div class="problem-statement">
+<p>Find the slope of the graphed line. Show the vertical and horizontal changes you use.</p><figure class="line-graph"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 480" role="img" aria-labelledby="line-graph-2-title line-graph-2-desc">
+<title id="line-graph-2-title">Coordinate graph</title><desc id="line-graph-2-desc">A line through marked grid points (-2, 4) and (2, -4). Both axes run from negative 6 to 6. Each grid square is 1 unit in each direction.</desc>
+<defs><marker id="line-graph-2-arrow" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="#175f9e"/></marker></defs>
+<path d="M60 60V420M60 420H420" stroke="#d9e2ec" stroke-width="1"/>
+<text x="60" y="263" text-anchor="middle">−6</text>
+<text x="229" y="426" text-anchor="end">−6</text>
+<path d="M90 60V420M60 390H420" stroke="#d9e2ec" stroke-width="1"/>
+<text x="90" y="263" text-anchor="middle">−5</text>
+<text x="229" y="396" text-anchor="end">−5</text>
+<path d="M120 60V420M60 360H420" stroke="#d9e2ec" stroke-width="1"/>
+<text x="120" y="263" text-anchor="middle">−4</text>
+<text x="229" y="366" text-anchor="end">−4</text>
+<path d="M150 60V420M60 330H420" stroke="#d9e2ec" stroke-width="1"/>
+<text x="150" y="263" text-anchor="middle">−3</text>
+<text x="229" y="336" text-anchor="end">−3</text>
+<path d="M180 60V420M60 300H420" stroke="#d9e2ec" stroke-width="1"/>
+<text x="180" y="263" text-anchor="middle">−2</text>
+<text x="229" y="306" text-anchor="end">−2</text>
+<path d="M210 60V420M60 270H420" stroke="#d9e2ec" stroke-width="1"/>
+<text x="210" y="263" text-anchor="middle">−1</text>
+<text x="229" y="276" text-anchor="end">−1</text>
+<path d="M240 60V420M60 240H420" stroke="#d9e2ec" stroke-width="1"/>
+<path d="M270 60V420M60 210H420" stroke="#d9e2ec" stroke-width="1"/>
+<text x="270" y="263" text-anchor="middle">1</text>
+<text x="229" y="216" text-anchor="end">1</text>
+<path d="M300 60V420M60 180H420" stroke="#d9e2ec" stroke-width="1"/>
+<text x="300" y="263" text-anchor="middle">2</text>
+<text x="229" y="186" text-anchor="end">2</text>
+<path d="M330 60V420M60 150H420" stroke="#d9e2ec" stroke-width="1"/>
+<text x="330" y="263" text-anchor="middle">3</text>
+<text x="229" y="156" text-anchor="end">3</text>
+<path d="M360 60V420M60 120H420" stroke="#d9e2ec" stroke-width="1"/>
+<text x="360" y="263" text-anchor="middle">4</text>
+<text x="229" y="126" text-anchor="end">4</text>
+<path d="M390 60V420M60 90H420" stroke="#d9e2ec" stroke-width="1"/>
+<text x="390" y="263" text-anchor="middle">5</text>
+<text x="229" y="96" text-anchor="end">5</text>
+<path d="M420 60V420M60 60H420" stroke="#d9e2ec" stroke-width="1"/>
+<text x="420" y="263" text-anchor="middle">6</text>
+<text x="229" y="66" text-anchor="end">6</text>
+<path d="M50 240H432M240 432V48" stroke="#334e68" stroke-width="2"/>
+<text x="448" y="246">x</text><text x="248" y="39">y</text><text x="224" y="232">0</text>
+<path d="M330 420L150 60" stroke="#175f9e" stroke-width="3" fill="none" marker-start="url(#line-graph-2-arrow)" marker-end="url(#line-graph-2-arrow)"/>
+<circle cx="180" cy="120" r="5" fill="#163a5f" stroke="#ffffff" stroke-width="1.5"/>
+<circle cx="300" cy="360" r="5" fill="#163a5f" stroke="#ffffff" stroke-width="1.5"/>
+</svg><figcaption>Each grid square represents 1 unit on both axes.</figcaption></figure>
+</div></div>
+<div class="solution-panel" data-solution-panel style="color: #ffffff; background-color: #ffffff;">
+<p>From <span class="math inline">\((-2,4)\)</span> to <span class="math inline">\((2,-4)\)</span>, move right 4 and down 8. Thus <span class="math inline">\(m=\frac{-8}{4}=-2\)</span>. The vertical change is negative because the move is downward.</p>
+</div>
+</section>
+
+<section class="worked-example">
+<div class="problem-row"><div class="problem-statement">
+<p>Find the slope of the graphed line. Show the vertical and horizontal changes you use.</p><figure class="line-graph"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 480" role="img" aria-labelledby="line-graph-3-title line-graph-3-desc">
+<title id="line-graph-3-title">Coordinate graph</title><desc id="line-graph-3-desc">A line through marked grid points (-3, -2) and (3, 2). Both axes run from negative 6 to 6. Each grid square is 1 unit in each direction.</desc>
+<defs><marker id="line-graph-3-arrow" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="#175f9e"/></marker></defs>
+<path d="M60 60V420M60 420H420" stroke="#d9e2ec" stroke-width="1"/>
+<text x="60" y="263" text-anchor="middle">−6</text>
+<text x="229" y="426" text-anchor="end">−6</text>
+<path d="M90 60V420M60 390H420" stroke="#d9e2ec" stroke-width="1"/>
+<text x="90" y="263" text-anchor="middle">−5</text>
+<text x="229" y="396" text-anchor="end">−5</text>
+<path d="M120 60V420M60 360H420" stroke="#d9e2ec" stroke-width="1"/>
+<text x="120" y="263" text-anchor="middle">−4</text>
+<text x="229" y="366" text-anchor="end">−4</text>
+<path d="M150 60V420M60 330H420" stroke="#d9e2ec" stroke-width="1"/>
+<text x="150" y="263" text-anchor="middle">−3</text>
+<text x="229" y="336" text-anchor="end">−3</text>
+<path d="M180 60V420M60 300H420" stroke="#d9e2ec" stroke-width="1"/>
+<text x="180" y="263" text-anchor="middle">−2</text>
+<text x="229" y="306" text-anchor="end">−2</text>
+<path d="M210 60V420M60 270H420" stroke="#d9e2ec" stroke-width="1"/>
+<text x="210" y="263" text-anchor="middle">−1</text>
+<text x="229" y="276" text-anchor="end">−1</text>
+<path d="M240 60V420M60 240H420" stroke="#d9e2ec" stroke-width="1"/>
+<path d="M270 60V420M60 210H420" stroke="#d9e2ec" stroke-width="1"/>
+<text x="270" y="263" text-anchor="middle">1</text>
+<text x="229" y="216" text-anchor="end">1</text>
+<path d="M300 60V420M60 180H420" stroke="#d9e2ec" stroke-width="1"/>
+<text x="300" y="263" text-anchor="middle">2</text>
+<text x="229" y="186" text-anchor="end">2</text>
+<path d="M330 60V420M60 150H420" stroke="#d9e2ec" stroke-width="1"/>
+<text x="330" y="263" text-anchor="middle">3</text>
+<text x="229" y="156" text-anchor="end">3</text>
+<path d="M360 60V420M60 120H420" stroke="#d9e2ec" stroke-width="1"/>
+<text x="360" y="263" text-anchor="middle">4</text>
+<text x="229" y="126" text-anchor="end">4</text>
+<path d="M390 60V420M60 90H420" stroke="#d9e2ec" stroke-width="1"/>
+<text x="390" y="263" text-anchor="middle">5</text>
+<text x="229" y="96" text-anchor="end">5</text>
+<path d="M420 60V420M60 60H420" stroke="#d9e2ec" stroke-width="1"/>
+<text x="420" y="263" text-anchor="middle">6</text>
+<text x="229" y="66" text-anchor="end">6</text>
+<path d="M50 240H432M240 432V48" stroke="#334e68" stroke-width="2"/>
+<text x="448" y="246">x</text><text x="248" y="39">y</text><text x="224" y="232">0</text>
+<path d="M60 360L420 120" stroke="#175f9e" stroke-width="3" fill="none" marker-start="url(#line-graph-3-arrow)" marker-end="url(#line-graph-3-arrow)"/>
+<circle cx="150" cy="300" r="5" fill="#163a5f" stroke="#ffffff" stroke-width="1.5"/>
+<circle cx="330" cy="180" r="5" fill="#163a5f" stroke="#ffffff" stroke-width="1.5"/>
+</svg><figcaption>Each grid square represents 1 unit on both axes.</figcaption></figure>
+</div></div>
+<div class="solution-panel" data-solution-panel style="color: #ffffff; background-color: #ffffff;">
+<p>Use <span class="math inline">\((-3,-2)\)</span> and <span class="math inline">\((3,2)\)</span>. The move is right 6 and up 4, so <span class="math inline">\(m=\frac46=\frac23\)</span>. Equivalently, the line rises 2 units for each 3 units to the right.</p>
+</div>
+</section>
+
+<section class="worked-example">
+<div class="problem-row"><div class="problem-statement">
+<p>Find the slope of the graphed line. Show the vertical and horizontal changes you use.</p><figure class="line-graph"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 480" role="img" aria-labelledby="line-graph-4-title line-graph-4-desc">
+<title id="line-graph-4-title">Coordinate graph</title><desc id="line-graph-4-desc">A line through marked grid points (-4, 3) and (2, 0). Both axes run from negative 6 to 6. Each grid square is 1 unit in each direction.</desc>
+<defs><marker id="line-graph-4-arrow" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="#175f9e"/></marker></defs>
+<path d="M60 60V420M60 420H420" stroke="#d9e2ec" stroke-width="1"/>
+<text x="60" y="263" text-anchor="middle">−6</text>
+<text x="229" y="426" text-anchor="end">−6</text>
+<path d="M90 60V420M60 390H420" stroke="#d9e2ec" stroke-width="1"/>
+<text x="90" y="263" text-anchor="middle">−5</text>
+<text x="229" y="396" text-anchor="end">−5</text>
+<path d="M120 60V420M60 360H420" stroke="#d9e2ec" stroke-width="1"/>
+<text x="120" y="263" text-anchor="middle">−4</text>
+<text x="229" y="366" text-anchor="end">−4</text>
+<path d="M150 60V420M60 330H420" stroke="#d9e2ec" stroke-width="1"/>
+<text x="150" y="263" text-anchor="middle">−3</text>
+<text x="229" y="336" text-anchor="end">−3</text>
+<path d="M180 60V420M60 300H420" stroke="#d9e2ec" stroke-width="1"/>
+<text x="180" y="263" text-anchor="middle">−2</text>
+<text x="229" y="306" text-anchor="end">−2</text>
+<path d="M210 60V420M60 270H420" stroke="#d9e2ec" stroke-width="1"/>
+<text x="210" y="263" text-anchor="middle">−1</text>
+<text x="229" y="276" text-anchor="end">−1</text>
+<path d="M240 60V420M60 240H420" stroke="#d9e2ec" stroke-width="1"/>
+<path d="M270 60V420M60 210H420" stroke="#d9e2ec" stroke-width="1"/>
+<text x="270" y="263" text-anchor="middle">1</text>
+<text x="229" y="216" text-anchor="end">1</text>
+<path d="M300 60V420M60 180H420" stroke="#d9e2ec" stroke-width="1"/>
+<text x="300" y="263" text-anchor="middle">2</text>
+<text x="229" y="186" text-anchor="end">2</text>
+<path d="M330 60V420M60 150H420" stroke="#d9e2ec" stroke-width="1"/>
+<text x="330" y="263" text-anchor="middle">3</text>
+<text x="229" y="156" text-anchor="end">3</text>
+<path d="M360 60V420M60 120H420" stroke="#d9e2ec" stroke-width="1"/>
+<text x="360" y="263" text-anchor="middle">4</text>
+<text x="229" y="126" text-anchor="end">4</text>
+<path d="M390 60V420M60 90H420" stroke="#d9e2ec" stroke-width="1"/>
+<text x="390" y="263" text-anchor="middle">5</text>
+<text x="229" y="96" text-anchor="end">5</text>
+<path d="M420 60V420M60 60H420" stroke="#d9e2ec" stroke-width="1"/>
+<text x="420" y="263" text-anchor="middle">6</text>
+<text x="229" y="66" text-anchor="end">6</text>
+<path d="M50 240H432M240 432V48" stroke="#334e68" stroke-width="2"/>
+<text x="448" y="246">x</text><text x="248" y="39">y</text><text x="224" y="232">0</text>
+<path d="M60 120L420 300" stroke="#175f9e" stroke-width="3" fill="none" marker-start="url(#line-graph-4-arrow)" marker-end="url(#line-graph-4-arrow)"/>
+<circle cx="120" cy="150" r="5" fill="#163a5f" stroke="#ffffff" stroke-width="1.5"/>
+<circle cx="300" cy="240" r="5" fill="#163a5f" stroke="#ffffff" stroke-width="1.5"/>
+</svg><figcaption>Each grid square represents 1 unit on both axes.</figcaption></figure>
+</div></div>
+<div class="solution-panel" data-solution-panel style="color: #ffffff; background-color: #ffffff;">
+<p>Use <span class="math inline">\((-4,3)\)</span> and <span class="math inline">\((2,0)\)</span>. Move right 6 and down 3, so <span class="math inline">\(m=\frac{-3}{6}=-\frac12\)</span>. The slope is negative, and its size is one half.</p>
+</div>
+</section>
+
+<section class="worked-example">
+<div class="problem-row"><div class="problem-statement">
+<p>Find the slope of the graphed line. Show the vertical and horizontal changes you use.</p><figure class="line-graph"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 480" role="img" aria-labelledby="line-graph-5-title line-graph-5-desc">
+<title id="line-graph-5-title">Coordinate graph</title><desc id="line-graph-5-desc">A line through marked grid points (-4, -2) and (3, -2). Both axes run from negative 6 to 6. Each grid square is 1 unit in each direction.</desc>
+<defs><marker id="line-graph-5-arrow" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="#175f9e"/></marker></defs>
+<path d="M60 60V420M60 420H420" stroke="#d9e2ec" stroke-width="1"/>
+<text x="60" y="263" text-anchor="middle">−6</text>
+<text x="229" y="426" text-anchor="end">−6</text>
+<path d="M90 60V420M60 390H420" stroke="#d9e2ec" stroke-width="1"/>
+<text x="90" y="263" text-anchor="middle">−5</text>
+<text x="229" y="396" text-anchor="end">−5</text>
+<path d="M120 60V420M60 360H420" stroke="#d9e2ec" stroke-width="1"/>
+<text x="120" y="263" text-anchor="middle">−4</text>
+<text x="229" y="366" text-anchor="end">−4</text>
+<path d="M150 60V420M60 330H420" stroke="#d9e2ec" stroke-width="1"/>
+<text x="150" y="263" text-anchor="middle">−3</text>
+<text x="229" y="336" text-anchor="end">−3</text>
+<path d="M180 60V420M60 300H420" stroke="#d9e2ec" stroke-width="1"/>
+<text x="180" y="263" text-anchor="middle">−2</text>
+<text x="229" y="306" text-anchor="end">−2</text>
+<path d="M210 60V420M60 270H420" stroke="#d9e2ec" stroke-width="1"/>
+<text x="210" y="263" text-anchor="middle">−1</text>
+<text x="229" y="276" text-anchor="end">−1</text>
+<path d="M240 60V420M60 240H420" stroke="#d9e2ec" stroke-width="1"/>
+<path d="M270 60V420M60 210H420" stroke="#d9e2ec" stroke-width="1"/>
+<text x="270" y="263" text-anchor="middle">1</text>
+<text x="229" y="216" text-anchor="end">1</text>
+<path d="M300 60V420M60 180H420" stroke="#d9e2ec" stroke-width="1"/>
+<text x="300" y="263" text-anchor="middle">2</text>
+<text x="229" y="186" text-anchor="end">2</text>
+<path d="M330 60V420M60 150H420" stroke="#d9e2ec" stroke-width="1"/>
+<text x="330" y="263" text-anchor="middle">3</text>
+<text x="229" y="156" text-anchor="end">3</text>
+<path d="M360 60V420M60 120H420" stroke="#d9e2ec" stroke-width="1"/>
+<text x="360" y="263" text-anchor="middle">4</text>
+<text x="229" y="126" text-anchor="end">4</text>
+<path d="M390 60V420M60 90H420" stroke="#d9e2ec" stroke-width="1"/>
+<text x="390" y="263" text-anchor="middle">5</text>
+<text x="229" y="96" text-anchor="end">5</text>
+<path d="M420 60V420M60 60H420" stroke="#d9e2ec" stroke-width="1"/>
+<text x="420" y="263" text-anchor="middle">6</text>
+<text x="229" y="66" text-anchor="end">6</text>
+<path d="M50 240H432M240 432V48" stroke="#334e68" stroke-width="2"/>
+<text x="448" y="246">x</text><text x="248" y="39">y</text><text x="224" y="232">0</text>
+<path d="M60 300L420 300" stroke="#175f9e" stroke-width="3" fill="none" marker-start="url(#line-graph-5-arrow)" marker-end="url(#line-graph-5-arrow)"/>
+<circle cx="120" cy="300" r="5" fill="#163a5f" stroke="#ffffff" stroke-width="1.5"/>
+<circle cx="330" cy="300" r="5" fill="#163a5f" stroke="#ffffff" stroke-width="1.5"/>
+</svg><figcaption>Each grid square represents 1 unit on both axes.</figcaption></figure>
+</div></div>
+<div class="solution-panel" data-solution-panel style="color: #ffffff; background-color: #ffffff;">
+<p>The marked points are <span class="math inline">\((-4,-2)\)</span> and <span class="math inline">\((3,-2)\)</span>. Move right 7 with no upward or downward change, so <span class="math inline">\(m=\frac07=0\)</span>. This is a horizontal line.</p>
+</div>
+</section>
+
+<section class="worked-example">
+<div class="problem-row"><div class="problem-statement">
+<p>Find the slope of the graphed line. Show the vertical and horizontal changes you use.</p><figure class="line-graph"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 480" role="img" aria-labelledby="line-graph-6-title line-graph-6-desc">
+<title id="line-graph-6-title">Coordinate graph</title><desc id="line-graph-6-desc">A line through marked grid points (3, -4) and (3, 4). Both axes run from negative 6 to 6. Each grid square is 1 unit in each direction.</desc>
+<defs><marker id="line-graph-6-arrow" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="#175f9e"/></marker></defs>
+<path d="M60 60V420M60 420H420" stroke="#d9e2ec" stroke-width="1"/>
+<text x="60" y="263" text-anchor="middle">−6</text>
+<text x="229" y="426" text-anchor="end">−6</text>
+<path d="M90 60V420M60 390H420" stroke="#d9e2ec" stroke-width="1"/>
+<text x="90" y="263" text-anchor="middle">−5</text>
+<text x="229" y="396" text-anchor="end">−5</text>
+<path d="M120 60V420M60 360H420" stroke="#d9e2ec" stroke-width="1"/>
+<text x="120" y="263" text-anchor="middle">−4</text>
+<text x="229" y="366" text-anchor="end">−4</text>
+<path d="M150 60V420M60 330H420" stroke="#d9e2ec" stroke-width="1"/>
+<text x="150" y="263" text-anchor="middle">−3</text>
+<text x="229" y="336" text-anchor="end">−3</text>
+<path d="M180 60V420M60 300H420" stroke="#d9e2ec" stroke-width="1"/>
+<text x="180" y="263" text-anchor="middle">−2</text>
+<text x="229" y="306" text-anchor="end">−2</text>
+<path d="M210 60V420M60 270H420" stroke="#d9e2ec" stroke-width="1"/>
+<text x="210" y="263" text-anchor="middle">−1</text>
+<text x="229" y="276" text-anchor="end">−1</text>
+<path d="M240 60V420M60 240H420" stroke="#d9e2ec" stroke-width="1"/>
+<path d="M270 60V420M60 210H420" stroke="#d9e2ec" stroke-width="1"/>
+<text x="270" y="263" text-anchor="middle">1</text>
+<text x="229" y="216" text-anchor="end">1</text>
+<path d="M300 60V420M60 180H420" stroke="#d9e2ec" stroke-width="1"/>
+<text x="300" y="263" text-anchor="middle">2</text>
+<text x="229" y="186" text-anchor="end">2</text>
+<path d="M330 60V420M60 150H420" stroke="#d9e2ec" stroke-width="1"/>
+<text x="330" y="263" text-anchor="middle">3</text>
+<text x="229" y="156" text-anchor="end">3</text>
+<path d="M360 60V420M60 120H420" stroke="#d9e2ec" stroke-width="1"/>
+<text x="360" y="263" text-anchor="middle">4</text>
+<text x="229" y="126" text-anchor="end">4</text>
+<path d="M390 60V420M60 90H420" stroke="#d9e2ec" stroke-width="1"/>
+<text x="390" y="263" text-anchor="middle">5</text>
+<text x="229" y="96" text-anchor="end">5</text>
+<path d="M420 60V420M60 60H420" stroke="#d9e2ec" stroke-width="1"/>
+<text x="420" y="263" text-anchor="middle">6</text>
+<text x="229" y="66" text-anchor="end">6</text>
+<path d="M50 240H432M240 432V48" stroke="#334e68" stroke-width="2"/>
+<text x="448" y="246">x</text><text x="248" y="39">y</text><text x="224" y="232">0</text>
+<path d="M330 420L330 60" stroke="#175f9e" stroke-width="3" fill="none" marker-start="url(#line-graph-6-arrow)" marker-end="url(#line-graph-6-arrow)"/>
+<circle cx="330" cy="360" r="5" fill="#163a5f" stroke="#ffffff" stroke-width="1.5"/>
+<circle cx="330" cy="120" r="5" fill="#163a5f" stroke="#ffffff" stroke-width="1.5"/>
+</svg><figcaption>Each grid square represents 1 unit on both axes.</figcaption></figure>
+</div></div>
+<div class="solution-panel" data-solution-panel style="color: #ffffff; background-color: #ffffff;">
+<p>The marked points are <span class="math inline">\((3,-4)\)</span> and <span class="math inline">\((3,4)\)</span>. The vertical change is 8, but the horizontal change is 0. Finding the slope would require <span class="math inline">\(\frac80\)</span>, which is undefined. This vertical line has undefined slope, not slope 0.</p>
+</div>
+</section>
+
+<h2>Finding slope from two coordinates</h2>
+<p>For points <span class="math inline">\((x_1,y_1)\)</span> and <span class="math inline">\((x_2,y_2)\)</span>, use <span class="math inline">\(m=\frac{y_2-y_1}{x_2-x_1}\)</span> when <span class="math inline">\(x_2\ne x_1\)</span>. Subtract in the same point order in the numerator and denominator. Subtracting a negative coordinate becomes addition. Equal y-coordinates give zero slope; equal x-coordinates give undefined slope.</p>
+
+<section class="worked-example">
+<div class="problem-row"><div class="problem-statement">
+<p>Find the slope of the line through <span class="math inline">\((-3,-4)\)</span> and <span class="math inline">\((1,4)\)</span>.</p>
+</div></div>
+<div class="solution-panel" data-solution-panel style="color: #ffffff; background-color: #ffffff;">
+<p>Subtract in matching order: <span class="math inline">\(m=\frac{4-(-4)}{1-(-3)}=\frac84=2\)</span>. Both changes are positive, so the slope is positive.</p>
+</div>
+</section>
+
+<section class="worked-example">
+<div class="problem-row"><div class="problem-statement">
 <p>Find the slope of the line through <span class="math inline">\((-2,5)\)</span> and <span class="math inline">\((4,-1)\)</span>.</p>
-</div>
-
-</div>
+</div></div>
 <div class="solution-panel" data-solution-panel style="color: #ffffff; background-color: #ffffff;">
-<p>Subtract the coordinates in the same order in the numerator and denominator.</p>
-
-<p><span class="math display">\[m = \frac{- 1 - 5}{4 - ( - 2)} = \frac{-
-6}{6} = - 1.\]</span></p>
-
-</div>
-</section>
-<h2>Point-slope form</h2>
-<p>Point-slope form is <span class="math inline">\(y-y_1=m(x-x_1)\)</span>.</p>
-
-<h2>Other ways to obtain the line</h2>
-<p>First compute the slope, then use either point in point-slope form.
-Finally substitute the other point to check the equation.</p>
-<p>In a table for a linear relationship, equal changes in <span
-class="math inline">\(x\)</span> produce equal changes in <span
-class="math inline">\(y\)</span>. The ratio of those changes is the
-slope. On a graph, choose two clearly countable points on the line; do
-not estimate from points that are not exactly on grid intersections.</p>
-<p>The <span class="math inline">\(y\)</span>-intercept can be read
-where the line crosses the vertical axis. Then write <span
-class="math inline">\(y = mx + b\)</span>.</p>
-<section class="worked-example">
-<div class="problem-row">
-<div class="problem-statement">
-<p>Write the equation in slope-intercept form for the line with slope 3 through <span class="math inline">\((2,-1)\)</span>.</p>
-</div>
-
-</div>
-<div class="solution-panel" data-solution-panel style="color: #ffffff; background-color: #ffffff;">
-
-<p>For slope <span class="math inline">\(3\)</span> through <span
-class="math inline">\((2, - 1)\)</span>,</p>
-<p><span class="math display">\[y - ( - 1) = 3(x - 2).\]</span></p>
-<p><span class="math display">\[y+1=3x-6\]</span></p>
-<p><span class="math display">\[y = 3x - 7.\]</span></p>
-
+<p>Subtract in matching order: <span class="math inline">\(m=\frac{-1-5}{4-(-2)}=\frac{-6}{6}=-1\)</span>. Subtracting −2 in the denominator adds 2. The line falls 1 unit for every 1 unit to the right.</p>
 </div>
 </section>
 
 <section class="worked-example">
 <div class="problem-row"><div class="problem-statement">
-<p>Find the slope through <span class="math inline">\((1,6)\)</span> and <span class="math inline">\((5,-2)\)</span>.</p>
+<p>Find the slope of the line through <span class="math inline">\((1,6)\)</span> and <span class="math inline">\((5,-2)\)</span>.</p>
 </div></div>
 <div class="solution-panel" data-solution-panel style="color: #ffffff; background-color: #ffffff;">
-<p>Use the same point order in both coordinate differences.</p>
-<p><span class="math display">\[m=\frac{-2-6}{5-1}=\frac{-8}4=-2\]</span></p>
+<p>Subtract in matching order: <span class="math inline">\(m=\frac{-2-6}{5-1}=\frac{-8}{4}=-2\)</span>. The y-coordinate decreases while the x-coordinate increases, so the slope is negative.</p>
 </div>
 </section>
 
 <section class="worked-example">
 <div class="problem-row"><div class="problem-statement">
-<p>Write the line with slope -2 through <span class="math inline">\((3,4)\)</span> in slope-intercept form.</p>
+<p>Find the slope of the line through <span class="math inline">\((-4,-1)\)</span> and <span class="math inline">\((2,8)\)</span>.</p>
 </div></div>
 <div class="solution-panel" data-solution-panel style="color: #ffffff; background-color: #ffffff;">
-<p>Substitute into point-slope form, then isolate y.</p>
-<p><span class="math display">\[y-4=-2(x-3)\]</span></p>
-<p><span class="math display">\[y=-2x+10\]</span></p>
-<p>Check the point: <span class="math inline">\(4=-2(3)+10\)</span>.</p>
+<p>Subtract in matching order: <span class="math inline">\(m=\frac{8-(-1)}{2-(-4)}=\frac96=\frac32\)</span>. Subtracting the negative coordinates gives addition. Reduce the fraction by dividing numerator and denominator by 3.</p>
 </div>
 </section>
+
+<section class="worked-example">
+<div class="problem-row"><div class="problem-statement">
+<p>Find the slope of the line through <span class="math inline">\((-5,4)\)</span> and <span class="math inline">\((4,-2)\)</span>.</p>
+</div></div>
+<div class="solution-panel" data-solution-panel style="color: #ffffff; background-color: #ffffff;">
+<p>Subtract in matching order: <span class="math inline">\(m=\frac{-2-4}{4-(-5)}=\frac{-6}{9}=-\frac23\)</span>. The horizontal change is 9, not −1. The vertical change is negative, so the simplified slope is negative.</p>
+</div>
+</section>
+
+<section class="worked-example">
+<div class="problem-row"><div class="problem-statement">
+<p>Find the slope of the line through <span class="math inline">\((-3,2)\)</span> and <span class="math inline">\((5,2)\)</span>.</p>
+</div></div>
+<div class="solution-panel" data-solution-panel style="color: #ffffff; background-color: #ffffff;">
+<p>Subtract in matching order: <span class="math inline">\(m=\frac{2-2}{5-(-3)}=\frac08=0\)</span>. The y-coordinates are equal. The line is horizontal and has zero slope.</p>
+</div>
+</section>
+
+<section class="worked-example">
+<div class="problem-row"><div class="problem-statement">
+<p>Find the slope of the line through <span class="math inline">\((-2,5)\)</span> and <span class="math inline">\((-2,-3)\)</span>.</p>
+</div></div>
+<div class="solution-panel" data-solution-panel style="color: #ffffff; background-color: #ffffff;">
+<p>The horizontal change is <span class="math inline">\(-2-(-2)=0\)</span> and the vertical change is <span class="math inline">\(-3-5=-8\)</span>. The ratio would be <span class="math inline">\(\frac{-8}{0}\)</span>, which is undefined. Equal x-coordinates identify a vertical line.</p>
+</div>
+</section>
+
+<h2>Writing an equation from a graph</h2>
+<p>Read <span class="math inline">\(b\)</span> where the line crosses the y-axis. Use two exact grid points to find <span class="math inline">\(m\)</span>, then insert both values into <span class="math inline">\(y=mx+b\)</span>. Check a marked point in the resulting equation. An intercept below the origin has negative <span class="math inline">\(b\)</span>; a line through the origin has <span class="math inline">\(b=0\)</span>.</p>
+<p>A horizontal line can be written as <span class="math inline">\(y=b\)</span> because <span class="math inline">\(m=0\)</span>. A vertical line is the exception: it has no defined slope and cannot be written as <span class="math inline">\(y=mx+b\)</span>. Its equation is <span class="math inline">\(x=c\)</span>, where every point has the same x-coordinate <span class="math inline">\(c\)</span>.</p>
+
+<section class="worked-example">
+<div class="problem-row"><div class="problem-statement">
+<p>Identify the slope and y-intercept, if they exist, and write an equation of the graphed line. Use slope-intercept form when possible.</p><figure class="line-graph"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 480" role="img" aria-labelledby="line-graph-7-title line-graph-7-desc">
+<title id="line-graph-7-title">Coordinate graph</title><desc id="line-graph-7-desc">A line through marked grid points (0, -3) and (2, 1). Both axes run from negative 6 to 6. Each grid square is 1 unit in each direction.</desc>
+<defs><marker id="line-graph-7-arrow" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="#175f9e"/></marker></defs>
+<path d="M60 60V420M60 420H420" stroke="#d9e2ec" stroke-width="1"/>
+<text x="60" y="263" text-anchor="middle">−6</text>
+<text x="229" y="426" text-anchor="end">−6</text>
+<path d="M90 60V420M60 390H420" stroke="#d9e2ec" stroke-width="1"/>
+<text x="90" y="263" text-anchor="middle">−5</text>
+<text x="229" y="396" text-anchor="end">−5</text>
+<path d="M120 60V420M60 360H420" stroke="#d9e2ec" stroke-width="1"/>
+<text x="120" y="263" text-anchor="middle">−4</text>
+<text x="229" y="366" text-anchor="end">−4</text>
+<path d="M150 60V420M60 330H420" stroke="#d9e2ec" stroke-width="1"/>
+<text x="150" y="263" text-anchor="middle">−3</text>
+<text x="229" y="336" text-anchor="end">−3</text>
+<path d="M180 60V420M60 300H420" stroke="#d9e2ec" stroke-width="1"/>
+<text x="180" y="263" text-anchor="middle">−2</text>
+<text x="229" y="306" text-anchor="end">−2</text>
+<path d="M210 60V420M60 270H420" stroke="#d9e2ec" stroke-width="1"/>
+<text x="210" y="263" text-anchor="middle">−1</text>
+<text x="229" y="276" text-anchor="end">−1</text>
+<path d="M240 60V420M60 240H420" stroke="#d9e2ec" stroke-width="1"/>
+<path d="M270 60V420M60 210H420" stroke="#d9e2ec" stroke-width="1"/>
+<text x="270" y="263" text-anchor="middle">1</text>
+<text x="229" y="216" text-anchor="end">1</text>
+<path d="M300 60V420M60 180H420" stroke="#d9e2ec" stroke-width="1"/>
+<text x="300" y="263" text-anchor="middle">2</text>
+<text x="229" y="186" text-anchor="end">2</text>
+<path d="M330 60V420M60 150H420" stroke="#d9e2ec" stroke-width="1"/>
+<text x="330" y="263" text-anchor="middle">3</text>
+<text x="229" y="156" text-anchor="end">3</text>
+<path d="M360 60V420M60 120H420" stroke="#d9e2ec" stroke-width="1"/>
+<text x="360" y="263" text-anchor="middle">4</text>
+<text x="229" y="126" text-anchor="end">4</text>
+<path d="M390 60V420M60 90H420" stroke="#d9e2ec" stroke-width="1"/>
+<text x="390" y="263" text-anchor="middle">5</text>
+<text x="229" y="96" text-anchor="end">5</text>
+<path d="M420 60V420M60 60H420" stroke="#d9e2ec" stroke-width="1"/>
+<text x="420" y="263" text-anchor="middle">6</text>
+<text x="229" y="66" text-anchor="end">6</text>
+<path d="M50 240H432M240 432V48" stroke="#334e68" stroke-width="2"/>
+<text x="448" y="246">x</text><text x="248" y="39">y</text><text x="224" y="232">0</text>
+<path d="M195 420L375 60" stroke="#175f9e" stroke-width="3" fill="none" marker-start="url(#line-graph-7-arrow)" marker-end="url(#line-graph-7-arrow)"/>
+<circle cx="240" cy="330" r="5" fill="#163a5f" stroke="#ffffff" stroke-width="1.5"/>
+<circle cx="300" cy="210" r="5" fill="#163a5f" stroke="#ffffff" stroke-width="1.5"/>
+</svg><figcaption>Each grid square represents 1 unit on both axes.</figcaption></figure>
+</div></div>
+<div class="solution-panel" data-solution-panel style="color: #ffffff; background-color: #ffffff;">
+<p>The line crosses the y-axis at <span class="math inline">\((0,-3)\)</span>, so <span class="math inline">\(b=-3\)</span>. From there to <span class="math inline">\((2,1)\)</span>, move right 2 and up 4, giving <span class="math inline">\(m=\frac42=2\)</span>. Substitute these values into <span class="math inline">\(y=mx+b\)</span>:</p><p><span class="math display">\[y=2x-3\]</span></p><p>Check <span class="math inline">\((2,1)\)</span>: <span class="math inline">\(1=2(2)-3\)</span>.</p>
+</div>
+</section>
+
+<section class="worked-example">
+<div class="problem-row"><div class="problem-statement">
+<p>Identify the slope and y-intercept, if they exist, and write an equation of the graphed line. Use slope-intercept form when possible.</p><figure class="line-graph"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 480" role="img" aria-labelledby="line-graph-8-title line-graph-8-desc">
+<title id="line-graph-8-title">Coordinate graph</title><desc id="line-graph-8-desc">A line through marked grid points (0, 4) and (3, 1). Both axes run from negative 6 to 6. Each grid square is 1 unit in each direction.</desc>
+<defs><marker id="line-graph-8-arrow" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="#175f9e"/></marker></defs>
+<path d="M60 60V420M60 420H420" stroke="#d9e2ec" stroke-width="1"/>
+<text x="60" y="263" text-anchor="middle">−6</text>
+<text x="229" y="426" text-anchor="end">−6</text>
+<path d="M90 60V420M60 390H420" stroke="#d9e2ec" stroke-width="1"/>
+<text x="90" y="263" text-anchor="middle">−5</text>
+<text x="229" y="396" text-anchor="end">−5</text>
+<path d="M120 60V420M60 360H420" stroke="#d9e2ec" stroke-width="1"/>
+<text x="120" y="263" text-anchor="middle">−4</text>
+<text x="229" y="366" text-anchor="end">−4</text>
+<path d="M150 60V420M60 330H420" stroke="#d9e2ec" stroke-width="1"/>
+<text x="150" y="263" text-anchor="middle">−3</text>
+<text x="229" y="336" text-anchor="end">−3</text>
+<path d="M180 60V420M60 300H420" stroke="#d9e2ec" stroke-width="1"/>
+<text x="180" y="263" text-anchor="middle">−2</text>
+<text x="229" y="306" text-anchor="end">−2</text>
+<path d="M210 60V420M60 270H420" stroke="#d9e2ec" stroke-width="1"/>
+<text x="210" y="263" text-anchor="middle">−1</text>
+<text x="229" y="276" text-anchor="end">−1</text>
+<path d="M240 60V420M60 240H420" stroke="#d9e2ec" stroke-width="1"/>
+<path d="M270 60V420M60 210H420" stroke="#d9e2ec" stroke-width="1"/>
+<text x="270" y="263" text-anchor="middle">1</text>
+<text x="229" y="216" text-anchor="end">1</text>
+<path d="M300 60V420M60 180H420" stroke="#d9e2ec" stroke-width="1"/>
+<text x="300" y="263" text-anchor="middle">2</text>
+<text x="229" y="186" text-anchor="end">2</text>
+<path d="M330 60V420M60 150H420" stroke="#d9e2ec" stroke-width="1"/>
+<text x="330" y="263" text-anchor="middle">3</text>
+<text x="229" y="156" text-anchor="end">3</text>
+<path d="M360 60V420M60 120H420" stroke="#d9e2ec" stroke-width="1"/>
+<text x="360" y="263" text-anchor="middle">4</text>
+<text x="229" y="126" text-anchor="end">4</text>
+<path d="M390 60V420M60 90H420" stroke="#d9e2ec" stroke-width="1"/>
+<text x="390" y="263" text-anchor="middle">5</text>
+<text x="229" y="96" text-anchor="end">5</text>
+<path d="M420 60V420M60 60H420" stroke="#d9e2ec" stroke-width="1"/>
+<text x="420" y="263" text-anchor="middle">6</text>
+<text x="229" y="66" text-anchor="end">6</text>
+<path d="M50 240H432M240 432V48" stroke="#334e68" stroke-width="2"/>
+<text x="448" y="246">x</text><text x="248" y="39">y</text><text x="224" y="232">0</text>
+<path d="M420 300L180 60" stroke="#175f9e" stroke-width="3" fill="none" marker-start="url(#line-graph-8-arrow)" marker-end="url(#line-graph-8-arrow)"/>
+<circle cx="240" cy="120" r="5" fill="#163a5f" stroke="#ffffff" stroke-width="1.5"/>
+<circle cx="330" cy="210" r="5" fill="#163a5f" stroke="#ffffff" stroke-width="1.5"/>
+</svg><figcaption>Each grid square represents 1 unit on both axes.</figcaption></figure>
+</div></div>
+<div class="solution-panel" data-solution-panel style="color: #ffffff; background-color: #ffffff;">
+<p>The y-intercept is <span class="math inline">\((0,4)\)</span>, so <span class="math inline">\(b=4\)</span>. To reach <span class="math inline">\((3,1)\)</span>, move right 3 and down 3, so <span class="math inline">\(m=\frac{-3}{3}=-1\)</span>. Therefore:</p><p><span class="math display">\[y=-x+4\]</span></p><p>The coefficient of <span class="math inline">\(x\)</span> is −1. Check <span class="math inline">\((3,1)\)</span>: <span class="math inline">\(1=-3+4\)</span>.</p>
+</div>
+</section>
+
+<section class="worked-example">
+<div class="problem-row"><div class="problem-statement">
+<p>Identify the slope and y-intercept, if they exist, and write an equation of the graphed line. Use slope-intercept form when possible.</p><figure class="line-graph"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 480" role="img" aria-labelledby="line-graph-9-title line-graph-9-desc">
+<title id="line-graph-9-title">Coordinate graph</title><desc id="line-graph-9-desc">A line through marked grid points (0, 1) and (4, 3). Both axes run from negative 6 to 6. Each grid square is 1 unit in each direction.</desc>
+<defs><marker id="line-graph-9-arrow" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="#175f9e"/></marker></defs>
+<path d="M60 60V420M60 420H420" stroke="#d9e2ec" stroke-width="1"/>
+<text x="60" y="263" text-anchor="middle">−6</text>
+<text x="229" y="426" text-anchor="end">−6</text>
+<path d="M90 60V420M60 390H420" stroke="#d9e2ec" stroke-width="1"/>
+<text x="90" y="263" text-anchor="middle">−5</text>
+<text x="229" y="396" text-anchor="end">−5</text>
+<path d="M120 60V420M60 360H420" stroke="#d9e2ec" stroke-width="1"/>
+<text x="120" y="263" text-anchor="middle">−4</text>
+<text x="229" y="366" text-anchor="end">−4</text>
+<path d="M150 60V420M60 330H420" stroke="#d9e2ec" stroke-width="1"/>
+<text x="150" y="263" text-anchor="middle">−3</text>
+<text x="229" y="336" text-anchor="end">−3</text>
+<path d="M180 60V420M60 300H420" stroke="#d9e2ec" stroke-width="1"/>
+<text x="180" y="263" text-anchor="middle">−2</text>
+<text x="229" y="306" text-anchor="end">−2</text>
+<path d="M210 60V420M60 270H420" stroke="#d9e2ec" stroke-width="1"/>
+<text x="210" y="263" text-anchor="middle">−1</text>
+<text x="229" y="276" text-anchor="end">−1</text>
+<path d="M240 60V420M60 240H420" stroke="#d9e2ec" stroke-width="1"/>
+<path d="M270 60V420M60 210H420" stroke="#d9e2ec" stroke-width="1"/>
+<text x="270" y="263" text-anchor="middle">1</text>
+<text x="229" y="216" text-anchor="end">1</text>
+<path d="M300 60V420M60 180H420" stroke="#d9e2ec" stroke-width="1"/>
+<text x="300" y="263" text-anchor="middle">2</text>
+<text x="229" y="186" text-anchor="end">2</text>
+<path d="M330 60V420M60 150H420" stroke="#d9e2ec" stroke-width="1"/>
+<text x="330" y="263" text-anchor="middle">3</text>
+<text x="229" y="156" text-anchor="end">3</text>
+<path d="M360 60V420M60 120H420" stroke="#d9e2ec" stroke-width="1"/>
+<text x="360" y="263" text-anchor="middle">4</text>
+<text x="229" y="126" text-anchor="end">4</text>
+<path d="M390 60V420M60 90H420" stroke="#d9e2ec" stroke-width="1"/>
+<text x="390" y="263" text-anchor="middle">5</text>
+<text x="229" y="96" text-anchor="end">5</text>
+<path d="M420 60V420M60 60H420" stroke="#d9e2ec" stroke-width="1"/>
+<text x="420" y="263" text-anchor="middle">6</text>
+<text x="229" y="66" text-anchor="end">6</text>
+<path d="M50 240H432M240 432V48" stroke="#334e68" stroke-width="2"/>
+<text x="448" y="246">x</text><text x="248" y="39">y</text><text x="224" y="232">0</text>
+<path d="M60 300L420 120" stroke="#175f9e" stroke-width="3" fill="none" marker-start="url(#line-graph-9-arrow)" marker-end="url(#line-graph-9-arrow)"/>
+<circle cx="240" cy="210" r="5" fill="#163a5f" stroke="#ffffff" stroke-width="1.5"/>
+<circle cx="360" cy="150" r="5" fill="#163a5f" stroke="#ffffff" stroke-width="1.5"/>
+</svg><figcaption>Each grid square represents 1 unit on both axes.</figcaption></figure>
+</div></div>
+<div class="solution-panel" data-solution-panel style="color: #ffffff; background-color: #ffffff;">
+<p>The line crosses at <span class="math inline">\((0,1)\)</span>, so <span class="math inline">\(b=1\)</span>. From <span class="math inline">\((0,1)\)</span> to <span class="math inline">\((4,3)\)</span>, move right 4 and up 2. Thus <span class="math inline">\(m=\frac24=\frac12\)</span>, giving:</p><p><span class="math display">\[y=\frac12x+1\]</span></p><p>Check <span class="math inline">\((4,3)\)</span>: <span class="math inline">\(3=\frac12(4)+1\)</span>.</p>
+</div>
+</section>
+
+<section class="worked-example">
+<div class="problem-row"><div class="problem-statement">
+<p>Identify the slope and y-intercept, if they exist, and write an equation of the graphed line. Use slope-intercept form when possible.</p><figure class="line-graph"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 480" role="img" aria-labelledby="line-graph-10-title line-graph-10-desc">
+<title id="line-graph-10-title">Coordinate graph</title><desc id="line-graph-10-desc">A line through marked grid points (0, -2) and (-2, 1). Both axes run from negative 6 to 6. Each grid square is 1 unit in each direction.</desc>
+<defs><marker id="line-graph-10-arrow" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="#175f9e"/></marker></defs>
+<path d="M60 60V420M60 420H420" stroke="#d9e2ec" stroke-width="1"/>
+<text x="60" y="263" text-anchor="middle">−6</text>
+<text x="229" y="426" text-anchor="end">−6</text>
+<path d="M90 60V420M60 390H420" stroke="#d9e2ec" stroke-width="1"/>
+<text x="90" y="263" text-anchor="middle">−5</text>
+<text x="229" y="396" text-anchor="end">−5</text>
+<path d="M120 60V420M60 360H420" stroke="#d9e2ec" stroke-width="1"/>
+<text x="120" y="263" text-anchor="middle">−4</text>
+<text x="229" y="366" text-anchor="end">−4</text>
+<path d="M150 60V420M60 330H420" stroke="#d9e2ec" stroke-width="1"/>
+<text x="150" y="263" text-anchor="middle">−3</text>
+<text x="229" y="336" text-anchor="end">−3</text>
+<path d="M180 60V420M60 300H420" stroke="#d9e2ec" stroke-width="1"/>
+<text x="180" y="263" text-anchor="middle">−2</text>
+<text x="229" y="306" text-anchor="end">−2</text>
+<path d="M210 60V420M60 270H420" stroke="#d9e2ec" stroke-width="1"/>
+<text x="210" y="263" text-anchor="middle">−1</text>
+<text x="229" y="276" text-anchor="end">−1</text>
+<path d="M240 60V420M60 240H420" stroke="#d9e2ec" stroke-width="1"/>
+<path d="M270 60V420M60 210H420" stroke="#d9e2ec" stroke-width="1"/>
+<text x="270" y="263" text-anchor="middle">1</text>
+<text x="229" y="216" text-anchor="end">1</text>
+<path d="M300 60V420M60 180H420" stroke="#d9e2ec" stroke-width="1"/>
+<text x="300" y="263" text-anchor="middle">2</text>
+<text x="229" y="186" text-anchor="end">2</text>
+<path d="M330 60V420M60 150H420" stroke="#d9e2ec" stroke-width="1"/>
+<text x="330" y="263" text-anchor="middle">3</text>
+<text x="229" y="156" text-anchor="end">3</text>
+<path d="M360 60V420M60 120H420" stroke="#d9e2ec" stroke-width="1"/>
+<text x="360" y="263" text-anchor="middle">4</text>
+<text x="229" y="126" text-anchor="end">4</text>
+<path d="M390 60V420M60 90H420" stroke="#d9e2ec" stroke-width="1"/>
+<text x="390" y="263" text-anchor="middle">5</text>
+<text x="229" y="96" text-anchor="end">5</text>
+<path d="M420 60V420M60 60H420" stroke="#d9e2ec" stroke-width="1"/>
+<text x="420" y="263" text-anchor="middle">6</text>
+<text x="229" y="66" text-anchor="end">6</text>
+<path d="M50 240H432M240 432V48" stroke="#334e68" stroke-width="2"/>
+<text x="448" y="246">x</text><text x="248" y="39">y</text><text x="224" y="232">0</text>
+<path d="M320 420L80 60" stroke="#175f9e" stroke-width="3" fill="none" marker-start="url(#line-graph-10-arrow)" marker-end="url(#line-graph-10-arrow)"/>
+<circle cx="240" cy="300" r="5" fill="#163a5f" stroke="#ffffff" stroke-width="1.5"/>
+<circle cx="180" cy="210" r="5" fill="#163a5f" stroke="#ffffff" stroke-width="1.5"/>
+</svg><figcaption>Each grid square represents 1 unit on both axes.</figcaption></figure>
+</div></div>
+<div class="solution-panel" data-solution-panel style="color: #ffffff; background-color: #ffffff;">
+<p>The y-intercept is <span class="math inline">\((0,-2)\)</span>, so <span class="math inline">\(b=-2\)</span>. Moving from <span class="math inline">\((-2,1)\)</span> to <span class="math inline">\((0,-2)\)</span> gives a run of 2 and a rise of −3. Thus <span class="math inline">\(m=-\frac32\)</span>. The equation is:</p><p><span class="math display">\[y=-\frac32x-2\]</span></p><p>Check <span class="math inline">\((-2,1)\)</span>: <span class="math inline">\(1=-\frac32(-2)-2=3-2\)</span>. A negative slope and a negative intercept describe different features of the graph.</p>
+</div>
+</section>
+
+<section class="worked-example">
+<div class="problem-row"><div class="problem-statement">
+<p>Identify the slope and y-intercept, if they exist, and write an equation of the graphed line. Use slope-intercept form when possible.</p><figure class="line-graph"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 480" role="img" aria-labelledby="line-graph-11-title line-graph-11-desc">
+<title id="line-graph-11-title">Coordinate graph</title><desc id="line-graph-11-desc">A line through marked grid points (0, 0) and (2, -4). Both axes run from negative 6 to 6. Each grid square is 1 unit in each direction.</desc>
+<defs><marker id="line-graph-11-arrow" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="#175f9e"/></marker></defs>
+<path d="M60 60V420M60 420H420" stroke="#d9e2ec" stroke-width="1"/>
+<text x="60" y="263" text-anchor="middle">−6</text>
+<text x="229" y="426" text-anchor="end">−6</text>
+<path d="M90 60V420M60 390H420" stroke="#d9e2ec" stroke-width="1"/>
+<text x="90" y="263" text-anchor="middle">−5</text>
+<text x="229" y="396" text-anchor="end">−5</text>
+<path d="M120 60V420M60 360H420" stroke="#d9e2ec" stroke-width="1"/>
+<text x="120" y="263" text-anchor="middle">−4</text>
+<text x="229" y="366" text-anchor="end">−4</text>
+<path d="M150 60V420M60 330H420" stroke="#d9e2ec" stroke-width="1"/>
+<text x="150" y="263" text-anchor="middle">−3</text>
+<text x="229" y="336" text-anchor="end">−3</text>
+<path d="M180 60V420M60 300H420" stroke="#d9e2ec" stroke-width="1"/>
+<text x="180" y="263" text-anchor="middle">−2</text>
+<text x="229" y="306" text-anchor="end">−2</text>
+<path d="M210 60V420M60 270H420" stroke="#d9e2ec" stroke-width="1"/>
+<text x="210" y="263" text-anchor="middle">−1</text>
+<text x="229" y="276" text-anchor="end">−1</text>
+<path d="M240 60V420M60 240H420" stroke="#d9e2ec" stroke-width="1"/>
+<path d="M270 60V420M60 210H420" stroke="#d9e2ec" stroke-width="1"/>
+<text x="270" y="263" text-anchor="middle">1</text>
+<text x="229" y="216" text-anchor="end">1</text>
+<path d="M300 60V420M60 180H420" stroke="#d9e2ec" stroke-width="1"/>
+<text x="300" y="263" text-anchor="middle">2</text>
+<text x="229" y="186" text-anchor="end">2</text>
+<path d="M330 60V420M60 150H420" stroke="#d9e2ec" stroke-width="1"/>
+<text x="330" y="263" text-anchor="middle">3</text>
+<text x="229" y="156" text-anchor="end">3</text>
+<path d="M360 60V420M60 120H420" stroke="#d9e2ec" stroke-width="1"/>
+<text x="360" y="263" text-anchor="middle">4</text>
+<text x="229" y="126" text-anchor="end">4</text>
+<path d="M390 60V420M60 90H420" stroke="#d9e2ec" stroke-width="1"/>
+<text x="390" y="263" text-anchor="middle">5</text>
+<text x="229" y="96" text-anchor="end">5</text>
+<path d="M420 60V420M60 60H420" stroke="#d9e2ec" stroke-width="1"/>
+<text x="420" y="263" text-anchor="middle">6</text>
+<text x="229" y="66" text-anchor="end">6</text>
+<path d="M50 240H432M240 432V48" stroke="#334e68" stroke-width="2"/>
+<text x="448" y="246">x</text><text x="248" y="39">y</text><text x="224" y="232">0</text>
+<path d="M330 420L150 60" stroke="#175f9e" stroke-width="3" fill="none" marker-start="url(#line-graph-11-arrow)" marker-end="url(#line-graph-11-arrow)"/>
+<circle cx="240" cy="240" r="5" fill="#163a5f" stroke="#ffffff" stroke-width="1.5"/>
+<circle cx="300" cy="360" r="5" fill="#163a5f" stroke="#ffffff" stroke-width="1.5"/>
+</svg><figcaption>Each grid square represents 1 unit on both axes.</figcaption></figure>
+</div></div>
+<div class="solution-panel" data-solution-panel style="color: #ffffff; background-color: #ffffff;">
+<p>The line passes through the origin, so <span class="math inline">\(b=0\)</span>. From <span class="math inline">\((0,0)\)</span> to <span class="math inline">\((2,-4)\)</span>, move right 2 and down 4, so <span class="math inline">\(m=\frac{-4}{2}=-2\)</span>. Start with:</p><p><span class="math display">\[y=-2x+0\]</span></p><p>Omit the zero constant:</p><p><span class="math display">\[y=-2x\]</span></p><p>Check <span class="math inline">\((2,-4)\)</span>: <span class="math inline">\(-4=-2(2)\)</span>.</p>
+</div>
+</section>
+
+<section class="worked-example">
+<div class="problem-row"><div class="problem-statement">
+<p>Identify the slope and y-intercept, if they exist, and write an equation of the graphed line. Use slope-intercept form when possible.</p><figure class="line-graph"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 480" role="img" aria-labelledby="line-graph-12-title line-graph-12-desc">
+<title id="line-graph-12-title">Coordinate graph</title><desc id="line-graph-12-desc">A line through marked grid points (0, 3) and (4, 3). Both axes run from negative 6 to 6. Each grid square is 1 unit in each direction.</desc>
+<defs><marker id="line-graph-12-arrow" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="#175f9e"/></marker></defs>
+<path d="M60 60V420M60 420H420" stroke="#d9e2ec" stroke-width="1"/>
+<text x="60" y="263" text-anchor="middle">−6</text>
+<text x="229" y="426" text-anchor="end">−6</text>
+<path d="M90 60V420M60 390H420" stroke="#d9e2ec" stroke-width="1"/>
+<text x="90" y="263" text-anchor="middle">−5</text>
+<text x="229" y="396" text-anchor="end">−5</text>
+<path d="M120 60V420M60 360H420" stroke="#d9e2ec" stroke-width="1"/>
+<text x="120" y="263" text-anchor="middle">−4</text>
+<text x="229" y="366" text-anchor="end">−4</text>
+<path d="M150 60V420M60 330H420" stroke="#d9e2ec" stroke-width="1"/>
+<text x="150" y="263" text-anchor="middle">−3</text>
+<text x="229" y="336" text-anchor="end">−3</text>
+<path d="M180 60V420M60 300H420" stroke="#d9e2ec" stroke-width="1"/>
+<text x="180" y="263" text-anchor="middle">−2</text>
+<text x="229" y="306" text-anchor="end">−2</text>
+<path d="M210 60V420M60 270H420" stroke="#d9e2ec" stroke-width="1"/>
+<text x="210" y="263" text-anchor="middle">−1</text>
+<text x="229" y="276" text-anchor="end">−1</text>
+<path d="M240 60V420M60 240H420" stroke="#d9e2ec" stroke-width="1"/>
+<path d="M270 60V420M60 210H420" stroke="#d9e2ec" stroke-width="1"/>
+<text x="270" y="263" text-anchor="middle">1</text>
+<text x="229" y="216" text-anchor="end">1</text>
+<path d="M300 60V420M60 180H420" stroke="#d9e2ec" stroke-width="1"/>
+<text x="300" y="263" text-anchor="middle">2</text>
+<text x="229" y="186" text-anchor="end">2</text>
+<path d="M330 60V420M60 150H420" stroke="#d9e2ec" stroke-width="1"/>
+<text x="330" y="263" text-anchor="middle">3</text>
+<text x="229" y="156" text-anchor="end">3</text>
+<path d="M360 60V420M60 120H420" stroke="#d9e2ec" stroke-width="1"/>
+<text x="360" y="263" text-anchor="middle">4</text>
+<text x="229" y="126" text-anchor="end">4</text>
+<path d="M390 60V420M60 90H420" stroke="#d9e2ec" stroke-width="1"/>
+<text x="390" y="263" text-anchor="middle">5</text>
+<text x="229" y="96" text-anchor="end">5</text>
+<path d="M420 60V420M60 60H420" stroke="#d9e2ec" stroke-width="1"/>
+<text x="420" y="263" text-anchor="middle">6</text>
+<text x="229" y="66" text-anchor="end">6</text>
+<path d="M50 240H432M240 432V48" stroke="#334e68" stroke-width="2"/>
+<text x="448" y="246">x</text><text x="248" y="39">y</text><text x="224" y="232">0</text>
+<path d="M60 150L420 150" stroke="#175f9e" stroke-width="3" fill="none" marker-start="url(#line-graph-12-arrow)" marker-end="url(#line-graph-12-arrow)"/>
+<circle cx="240" cy="150" r="5" fill="#163a5f" stroke="#ffffff" stroke-width="1.5"/>
+<circle cx="360" cy="150" r="5" fill="#163a5f" stroke="#ffffff" stroke-width="1.5"/>
+</svg><figcaption>Each grid square represents 1 unit on both axes.</figcaption></figure>
+</div></div>
+<div class="solution-panel" data-solution-panel style="color: #ffffff; background-color: #ffffff;">
+<p>The line crosses the y-axis at <span class="math inline">\((0,3)\)</span>, so <span class="math inline">\(b=3\)</span>. Its vertical change is 0 for a run of 4, giving <span class="math inline">\(m=\frac04=0\)</span>. Thus:</p><p><span class="math display">\[y=0x+3\]</span></p><p>Since <span class="math inline">\(0x=0\)</span>, simplify the equation:</p><p><span class="math display">\[y=3\]</span></p><p>Every point on the line has y-coordinate 3, including <span class="math inline">\((4,3)\)</span>.</p>
+</div>
+</section>
+
+<section class="worked-example">
+<div class="problem-row"><div class="problem-statement">
+<p>Identify the slope and y-intercept, if they exist, and write an equation of the graphed line. Use slope-intercept form when possible.</p><figure class="line-graph"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 480" role="img" aria-labelledby="line-graph-13-title line-graph-13-desc">
+<title id="line-graph-13-title">Coordinate graph</title><desc id="line-graph-13-desc">A line through marked grid points (-3, -4) and (-3, 4). Both axes run from negative 6 to 6. Each grid square is 1 unit in each direction.</desc>
+<defs><marker id="line-graph-13-arrow" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="#175f9e"/></marker></defs>
+<path d="M60 60V420M60 420H420" stroke="#d9e2ec" stroke-width="1"/>
+<text x="60" y="263" text-anchor="middle">−6</text>
+<text x="229" y="426" text-anchor="end">−6</text>
+<path d="M90 60V420M60 390H420" stroke="#d9e2ec" stroke-width="1"/>
+<text x="90" y="263" text-anchor="middle">−5</text>
+<text x="229" y="396" text-anchor="end">−5</text>
+<path d="M120 60V420M60 360H420" stroke="#d9e2ec" stroke-width="1"/>
+<text x="120" y="263" text-anchor="middle">−4</text>
+<text x="229" y="366" text-anchor="end">−4</text>
+<path d="M150 60V420M60 330H420" stroke="#d9e2ec" stroke-width="1"/>
+<text x="150" y="263" text-anchor="middle">−3</text>
+<text x="229" y="336" text-anchor="end">−3</text>
+<path d="M180 60V420M60 300H420" stroke="#d9e2ec" stroke-width="1"/>
+<text x="180" y="263" text-anchor="middle">−2</text>
+<text x="229" y="306" text-anchor="end">−2</text>
+<path d="M210 60V420M60 270H420" stroke="#d9e2ec" stroke-width="1"/>
+<text x="210" y="263" text-anchor="middle">−1</text>
+<text x="229" y="276" text-anchor="end">−1</text>
+<path d="M240 60V420M60 240H420" stroke="#d9e2ec" stroke-width="1"/>
+<path d="M270 60V420M60 210H420" stroke="#d9e2ec" stroke-width="1"/>
+<text x="270" y="263" text-anchor="middle">1</text>
+<text x="229" y="216" text-anchor="end">1</text>
+<path d="M300 60V420M60 180H420" stroke="#d9e2ec" stroke-width="1"/>
+<text x="300" y="263" text-anchor="middle">2</text>
+<text x="229" y="186" text-anchor="end">2</text>
+<path d="M330 60V420M60 150H420" stroke="#d9e2ec" stroke-width="1"/>
+<text x="330" y="263" text-anchor="middle">3</text>
+<text x="229" y="156" text-anchor="end">3</text>
+<path d="M360 60V420M60 120H420" stroke="#d9e2ec" stroke-width="1"/>
+<text x="360" y="263" text-anchor="middle">4</text>
+<text x="229" y="126" text-anchor="end">4</text>
+<path d="M390 60V420M60 90H420" stroke="#d9e2ec" stroke-width="1"/>
+<text x="390" y="263" text-anchor="middle">5</text>
+<text x="229" y="96" text-anchor="end">5</text>
+<path d="M420 60V420M60 60H420" stroke="#d9e2ec" stroke-width="1"/>
+<text x="420" y="263" text-anchor="middle">6</text>
+<text x="229" y="66" text-anchor="end">6</text>
+<path d="M50 240H432M240 432V48" stroke="#334e68" stroke-width="2"/>
+<text x="448" y="246">x</text><text x="248" y="39">y</text><text x="224" y="232">0</text>
+<path d="M150 420L150 60" stroke="#175f9e" stroke-width="3" fill="none" marker-start="url(#line-graph-13-arrow)" marker-end="url(#line-graph-13-arrow)"/>
+<circle cx="150" cy="360" r="5" fill="#163a5f" stroke="#ffffff" stroke-width="1.5"/>
+<circle cx="150" cy="120" r="5" fill="#163a5f" stroke="#ffffff" stroke-width="1.5"/>
+</svg><figcaption>Each grid square represents 1 unit on both axes.</figcaption></figure>
+</div></div>
+<div class="solution-panel" data-solution-panel style="color: #ffffff; background-color: #ffffff;">
+<p>Every point on this vertical line has x-coordinate −3. Its slope is undefined, and it does not meet the y-axis. Its equation is:</p><p><span class="math display">\[x=-3\]</span></p><p>A vertical line cannot be written in <span class="math inline">\(y=mx+b\)</span> form. Both marked points satisfy <span class="math inline">\(x=-3\)</span>, regardless of their y-coordinates.</p>
+</div>
+</section>
+
+<h2>Writing an equation from a slope and a point</h2>
+<p>Start with <span class="math inline">\(y=mx+b\)</span> and insert the given slope. Substitute the point's x- and y-coordinates to make an equation containing only the unknown <span class="math inline">\(b\)</span>. Solve for <span class="math inline">\(b\)</span>, then write the line's equation using x and y as variables. The y-coordinate of a point is the intercept only when the point has x-coordinate 0.</p>
+
+<section class="worked-example">
+<div class="problem-row"><div class="problem-statement">
+<p>Write the equation in slope-intercept form for the line with slope <span class="math inline">\(3\)</span> through <span class="math inline">\((2,-1)\)</span>.</p>
+</div></div>
+<div class="solution-panel" data-solution-panel style="color: #ffffff; background-color: #ffffff;">
+<p>Insert the given slope into <span class="math inline">\(y=mx+b\)</span>:</p><p><span class="math display">\[y=3x+b\]</span></p><p>Substitute <span class="math inline">\(x=2\)</span> and <span class="math inline">\(y=-1\)</span>: <span class="math inline">\(-1=3(2)+b\)</span>, so <span class="math inline">\(-1=6+b\)</span>. Subtract 6 from both sides to get <span class="math inline">\(b=-7\)</span>. Therefore:</p><p><span class="math display">\[y=3x-7\]</span></p><p>Check the given point: <span class="math inline">\(-1=3(2)-7=-1\)</span>.</p>
+</div>
+</section>
+
+<section class="worked-example">
+<div class="problem-row"><div class="problem-statement">
+<p>Write the equation in slope-intercept form for the line with slope <span class="math inline">\(-2\)</span> through <span class="math inline">\((3,4)\)</span>.</p>
+</div></div>
+<div class="solution-panel" data-solution-panel style="color: #ffffff; background-color: #ffffff;">
+<p>With the given slope, the equation is:</p><p><span class="math display">\[y=-2x+b\]</span></p><p>Use <span class="math inline">\(x=3\)</span> and <span class="math inline">\(y=4\)</span>: <span class="math inline">\(4=-2(3)+b\)</span>, so <span class="math inline">\(4=-6+b\)</span>. Add 6 to both sides to obtain <span class="math inline">\(b=10\)</span>. Thus:</p><p><span class="math display">\[y=-2x+10\]</span></p><p>Check: <span class="math inline">\(4=-2(3)+10\)</span>.</p>
+</div>
+</section>
+
+<section class="worked-example">
+<div class="problem-row"><div class="problem-statement">
+<p>Write the equation in slope-intercept form for the line with slope <span class="math inline">\(-\frac12\)</span> through <span class="math inline">\((-4,1)\)</span>.</p>
+</div></div>
+<div class="solution-panel" data-solution-panel style="color: #ffffff; background-color: #ffffff;">
+<p>Insert the slope:</p><p><span class="math display">\[y=-\frac12x+b\]</span></p><p>Substitute the point: <span class="math inline">\(1=-\frac12(-4)+b\)</span>. The product is positive, so <span class="math inline">\(1=2+b\)</span>. Subtract 2 to find <span class="math inline">\(b=-1\)</span>. Therefore:</p><p><span class="math display">\[y=-\frac12x-1\]</span></p><p>Check: <span class="math inline">\(1=-\frac12(-4)-1=2-1\)</span>.</p>
+</div>
+</section>
+
+<section class="worked-example">
+<div class="problem-row"><div class="problem-statement">
+<p>Write the equation in slope-intercept form for the line with slope <span class="math inline">\(0\)</span> through <span class="math inline">\((-2,-3)\)</span>.</p>
+</div></div>
+<div class="solution-panel" data-solution-panel style="color: #ffffff; background-color: #ffffff;">
+<p>A zero slope gives:</p><p><span class="math display">\[y=0x+b\]</span></p><p>Substitute the point: <span class="math inline">\(-3=0(-2)+b\)</span>, so <span class="math inline">\(b=-3\)</span>. The equation simplifies to:</p><p><span class="math display">\[y=-3\]</span></p><p>This horizontal line contains every point with y-coordinate −3, including <span class="math inline">\((-2,-3)\)</span>.</p>
+</div>
+</section>
+
+<h2>Writing an equation from two points</h2>
+<p>First compute the slope from the two points. Insert that slope into <span class="math inline">\(y=mx+b\)</span>, substitute either point, and solve for <span class="math inline">\(b\)</span>. Write the completed equation and check the other point. If the x-coordinates are equal, use the vertical-line equation instead.</p>
 
 <section class="worked-example">
 <div class="problem-row"><div class="problem-statement">
 <p>Write the line through <span class="math inline">\((-4,-1)\)</span> and <span class="math inline">\((2,8)\)</span> in slope-intercept form.</p>
 </div></div>
 <div class="solution-panel" data-solution-panel style="color: #ffffff; background-color: #ffffff;">
-<p>First find the slope (<span class="math inline">\(m=\frac{8-(-1)}{2-(-4)}=\frac96=\frac32\)</span>). Use this slope and the point <span class="math inline">\((-4,-1)\)</span> in point-slope form:</p>
-<p><span class="math display">\[y+1=\frac32(x+4)\]</span></p>
-<p><span class="math display">\[y=\frac32x+5\]</span></p>
-<p>Check the other point: <span class="math inline">\(8=\frac32(2)+5\)</span>.</p>
+<p>Find the slope: <span class="math inline">\(m=\frac{8-(-1)}{2-(-4)}=\frac96=\frac32\)</span>. Insert it into the line equation:</p><p><span class="math display">\[y=\frac32x+b\]</span></p><p>Use <span class="math inline">\((-4,-1)\)</span>: <span class="math inline">\(-1=\frac32(-4)+b\)</span>, so <span class="math inline">\(-1=-6+b\)</span>. Add 6 to obtain <span class="math inline">\(b=5\)</span>. Therefore:</p><p><span class="math display">\[y=\frac32x+5\]</span></p><p>Check the other point <span class="math inline">\((2,8)\)</span>: <span class="math inline">\(8=\frac32(2)+5=3+5\)</span>.</p>
+</div>
+</section>
+
+<section class="worked-example">
+<div class="problem-row"><div class="problem-statement">
+<p>Write the line through <span class="math inline">\((-3,4)\)</span> and <span class="math inline">\((3,0)\)</span> in slope-intercept form.</p>
+</div></div>
+<div class="solution-panel" data-solution-panel style="color: #ffffff; background-color: #ffffff;">
+<p>The slope is <span class="math inline">\(m=\frac{0-4}{3-(-3)}=\frac{-4}{6}=-\frac23\)</span>. Start with:</p><p><span class="math display">\[y=-\frac23x+b\]</span></p><p>Use <span class="math inline">\((3,0)\)</span>: <span class="math inline">\(0=-\frac23(3)+b\)</span>, so <span class="math inline">\(0=-2+b\)</span>. Add 2 to obtain <span class="math inline">\(b=2\)</span>. The equation is:</p><p><span class="math display">\[y=-\frac23x+2\]</span></p><p>Check <span class="math inline">\((-3,4)\)</span>: <span class="math inline">\(4=-\frac23(-3)+2=2+2\)</span>.</p>
+</div>
+</section>
+
+<section class="worked-example">
+<div class="problem-row"><div class="problem-statement">
+<p>Write an equation of the line through <span class="math inline">\((2,-3)\)</span> and <span class="math inline">\((2,4)\)</span>. State whether slope-intercept form is possible.</p>
+</div></div>
+<div class="solution-panel" data-solution-panel style="color: #ffffff; background-color: #ffffff;">
+<p>The x-coordinates are equal. The vertical change is <span class="math inline">\(4-(-3)=7\)</span> and the horizontal change is <span class="math inline">\(2-2=0\)</span>, so the slope is undefined. Every point on the line has x-coordinate 2:</p><p><span class="math display">\[x=2\]</span></p><p>This is a vertical line, so slope-intercept form is not possible. Both given points satisfy <span class="math inline">\(x=2\)</span>.</p>
 </div>
 </section>
 
