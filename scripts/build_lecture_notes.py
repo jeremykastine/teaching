@@ -125,6 +125,35 @@ def math101_polynomial_scope(page):
   if "Descartes' rule of signs" in text:
    text.replace_with(str(text).replace("Descartes' rule of signs tells us there is one positive solution. ", ''))
 
+def math101_interest_scope(page, number):
+ """Exclude interest formulas without changing the licensed textbook snapshots."""
+ remove = {
+  '1.1': ['fs-id2170279'],
+  '6.1': ['fs-id1165137871708', 'fs-id1165135684369',
+          'fs-id1165135684377', 'Table_04_01_04',
+          'Example_04_01_11', 'fs-id1165137895295',
+          'fs-id1165137812323', 'eip-id1165134324899',
+          'eip-962', 'fs-id1165137827330'],
+  '6.4': ['fs-id1165137603580', 'fs-id1165137668181',
+          'CNX_Precalc_Figure_04_04_001'],
+ }
+ for element_id in remove.get(number, []):
+  element = page.find(id=element_id)
+  if element:
+   element.decompose()
+ if number == '6.1':
+  for objective in page.select('[data-type="abstract"] li'):
+   if 'interest' in objective.get_text().lower():
+    objective.decompose()
+  intro = page.find(id='fs-id1165137828146')
+  if intro:
+   intro.string = ('The natural base e is approximately 2.718282. It is an irrational '
+                   'number, so its decimal expansion never terminates or repeats. '
+                   'Like any positive base other than 1, e defines an exponential function.')
+  for link in list(page.select('a[href]')):
+   if 'compoundint' in link['href']:
+    (link.find_parent('li') or link).decompose()
+
 def convert(c,m):
  if c=='stats' and m['number']=='4.2':
   return (ROOT/'stats/notes-source/section-4-2.html').read_text()
@@ -136,6 +165,7 @@ def convert(c,m):
  if c=='101' and n=='2.4':
   return '<h2>The imaginary unit and standard form</h2><p>The imaginary unit satisfies i² = −1. For a positive real number a, √(−a) = i√a. A complex number has the form a + bi; a is its real part and b is its imaginary part. This course limits Section 2.4 to these ideas.</p>'+ex('Example 1 · Identify the parts','<p>Write √(−9) and 5 + √(−16) in standard form and identify their real and imaginary parts.</p>','<p>√(−9) = 3i = 0 + 3i: real part 0, imaginary part 3. The second number is 5 + 4i: real part 5, imaginary part 4.</p>')+ex('Try It 1 · Standard form','<p>Write √(−24) in standard form. Identify its real and imaginary parts.</p>','<p>√(−24) = i√(4·6) = 2i√6 = 0 + (2√6)i; real part 0 and imaginary part 2√6.</p>')+ex('Additional practice · Nonperfect squares','<p>Simplify √(−12), −√(−18), and 2 + √(−32).</p>','<p>√(−12) = i√(4·3) = 2i√3. Next, −√(−18) = −3i√2. Finally, 2 + √(−32) = 2 + 4i√2.</p>')+ex('Additional practice · A root versus an equation','<p>Evaluate √(−36). Then solve x² = −36. Explain why the answers differ.</p>','<p>The principal square root is √(−36) = 6i. The equation has two solutions, x = ±6i, because both (6i)² and (−6i)² equal −36.</p>')
  for x in page.select('[data-type="document-title"],.os-section-exercises-container'):x.decompose()
+ if c=='101':math101_interest_scope(page,n)
  if c=='101' and n=='5.5':math101_polynomial_scope(page)
  keys={}
  if c=='101':

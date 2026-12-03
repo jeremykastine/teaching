@@ -475,7 +475,7 @@ add('101','2.3',r'''
 What should you state before writing a model equation? | What each variable measures, including units.
 What distinguishes a model solution from a meaningful answer? | A meaningful answer also meets the context's restrictions.
 What equation describes constant-speed motion? | Distance = rate × time.
-What equation describes simple interest? | Interest = principal × annual rate × time in years.
+Why must the units in a model be consistent? | Both sides of an equation must describe the same kind of quantity in compatible units.
 How should a model answer be checked? | Substitute it and interpret its size, sign, and units in context.
 ---
 A taxi charges $4 plus $2 per mile. How many miles cost $18? | Let m be miles: 4 + 2m = 18. ~ Solve 2m = 14, so m = 7 miles. ~ Check: $4 + $14 = $18.
@@ -707,7 +707,7 @@ What is the basic exponential form? | f(x) = abˣ, with b > 0 and b ≠ 1.
 Which base values produce growth for a > 0? | b > 1.
 Which produce decay for a > 0? | 0 < b < 1.
 How does a constant percent change appear in an exponential model? | The output multiplies by the same factor for each equal input step.
-What is the compound-interest formula? | \(A=P(1+r/n)^{nt}\), with annual decimal rate r and n compoundings per year.
+What is the value of f(0) for an exponential function f(x) = abˣ? | f(0) = a because b⁰ = 1; the y-intercept is (0, a).
 ---
 For f(x) = 5(2ˣ), find f(0), f(3), and the growth factor. | f(0) = 5 and f(3) = 5 × 8 = 40. ~ Each increase of 1 in x multiplies the output by 2.
 A quantity starts at 200 and decreases 10% per step. Find its value after two steps. | The multiplier is 1 − 0.10 = 0.9. ~ Model: A(t) = 200(0.9)ᵗ. ~ A(2) = 200 × 0.81 = 162.

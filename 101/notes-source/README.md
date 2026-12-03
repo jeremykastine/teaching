@@ -1,5 +1,7 @@
 # College Algebra lecture-note sources
 
+Interest formulas and financial compounding applications are excluded from lecture notes and essentials reviews. The builder removes the simple-interest practice in 1.1, the interest objectives, formulas, and examples in 6.1, and the account-balance introduction in 6.4. Base e and general continuous growth and decay remain in scope. Original textbook snapshots are preserved.
+
 The manifest covers all 40 topics in the course coverage registry. Textbook snapshots are the page bodies of OpenStax *College Algebra 2e* (Jay Abramson, Rice University), retrieved October 27, 2026. Source URLs use the manifest slugs at https://openstax.org/books/college-algebra-2e/pages/ . The material is licensed CC BY-NC-SA 4.0: https://creativecommons.org/licenses/by-nc-sa/4.0/ . These adaptations use the same license.
 
 The builder retains exposition and the textbook's worked Example / Try It order, excludes the separate homework exercise bank, and pairs Try It exercises with the chapter answer key by exercise ID rather than displayed number. Key snapshots retain only the Try It solution areas. Some Try It keys give a final answer rather than full working; their preceding worked examples provide the method.

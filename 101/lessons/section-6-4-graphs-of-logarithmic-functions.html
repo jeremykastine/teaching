@@ -1,38 +1,10 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>6.4: Graphs of Logarithmic Functions | College Algebra Lecture Notes</title><link rel="stylesheet" href="../../tsm/styles.css"><link rel="stylesheet" href="../../stats/lecture-notes.css"><script defer src="../../tsm/solutions.js"></script></head><body><main class="lecture-notes"><nav class="topic-nav" aria-label="Lesson navigation"><a href="../essentials/section-6-4-graphs-of-logarithmic-functions.html">Essentials review</a><a href="../lecture-notes.html">Table of contents</a><a href="section-6-3-logarithmic-functions.html">Previous: 6.3</a><a href="section-6-5-logarithmic-properties.html">Next: 6.5</a><a href="https://openstax.org/books/college-algebra-2e/pages/6-4-graphs-of-logarithmic-functions">Textbook section</a></nav><p class="series-title">College Algebra Lecture Notes · OpenStax</p><h1>6.4: Graphs of Logarithmic Functions</h1><p class="solution-instructions">Double-click or double-tap a blank solution area to show or hide the answer. With a keyboard, focus the area and press Enter or Space.</p><p class="source-note">Follow the textbook’s sequence below. Historical datasets and supplied models are classroom exercises. Solutions may be concise; use the preceding worked problem as a method guide.</p><div class="ui-has-child-title" data-type="abstract"><header><h3 data-type="title">Learning Objectives</h3></header><section><p id="para-00001">In this section, you will:</p><ul id="list-00001">
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1" name="viewport"/><title>6.4: Graphs of Logarithmic Functions | College Algebra Lecture Notes</title><link href="../../tsm/styles.css" rel="stylesheet"/><link href="../../stats/lecture-notes.css" rel="stylesheet"/><script defer="" src="../../tsm/solutions.js"></script></head><body><main class="lecture-notes"><nav aria-label="Lesson navigation" class="topic-nav"><a href="../essentials/section-6-4-graphs-of-logarithmic-functions.html">Essentials review</a><a href="../lecture-notes.html">Table of contents</a><a href="section-6-3-logarithmic-functions.html">Previous: 6.3</a><a href="section-6-5-logarithmic-properties.html">Next: 6.5</a><a href="https://openstax.org/books/college-algebra-2e/pages/6-4-graphs-of-logarithmic-functions">Textbook section</a></nav><p class="series-title">College Algebra Lecture Notes · OpenStax</p><h1>6.4: Graphs of Logarithmic Functions</h1><p class="solution-instructions">Double-click or double-tap a blank solution area to show or hide the answer. With a keyboard, focus the area and press Enter or Space.</p><p class="source-note">Follow the textbook’s sequence below. Historical datasets and supplied models are classroom exercises. Solutions may be concise; use the preceding worked problem as a method guide.</p><div class="ui-has-child-title" data-type="abstract"><header><h3 data-type="title">Learning Objectives</h3></header><section><p id="para-00001">In this section, you will:</p><ul id="list-00001">
 <li>Identify the domain of a logarithmic function.</li>
 <li>Graph logarithmic functions.</li>
 </ul></section></div>
-<p id="fs-id1165135194555">In <a aria-label="Go to Graphs of Exponential Functions" data-page-fragment="" data-page-slug="6-2-graphs-of-exponential-functions" data-page-uuid="73c684c9-6dae-4f32-a1a1-5208b5bf59c2" href="https://openstax.org/books/college-algebra-2e/pages/6-2-graphs-of-exponential-functions">Graphs of Exponential Functions</a>, we saw how creating a graphical representation of an exponential model gives us another layer of insight for predicting future events. How do logarithmic graphs give us insight into situations? Because every logarithmic function is the inverse function of an exponential function, we can think of every output on a logarithmic graph as the input for the corresponding inverse exponential equation. In other words, logarithms give the <em data-effect="italics">cause</em> for an <em data-effect="italics">effect</em>.</p><p id="fs-id1165137603580">To illustrate, suppose we invest <span class="os-math-in-para"><span class="math-scroll inline-math"><math display="inline"><semantics><mrow>
-<mrow>
-<mtext>$</mtext><mn>2500</mn>
-</mrow>
-</mrow></semantics></math></span></span> in an account that offers an annual interest rate of <span class="os-math-in-para"><span class="math-scroll inline-math"><math display="inline"><semantics><mrow>
-<mrow>
-<mn>5</mn><mi>%</mi><mo>,</mo>
-</mrow>
-</mrow></semantics></math></span></span> compounded continuously. We already know that the balance in our account for any year <span class="os-math-in-para"><span class="math-scroll inline-math"><math display="inline"><semantics><mrow>
-<mrow>
-<mi>t</mi>
-</mrow>
-</mrow></semantics></math></span></span> can be found with the equation <span class="os-math-in-para"><span class="math-scroll inline-math"><math display="inline"><semantics><mrow>
-<mrow>
-<mi>A</mi><mo>=</mo><mn>2500</mn><msup>
-<mi>e</mi>
-<mrow>
-<mn>0.05</mn><mi>t</mi>
-</mrow>
-</msup>
-<mo>.</mo>
-</mrow>
-</mrow></semantics></math></span></span> </p><p id="fs-id1165137668181">But what if we wanted to know the year for any balance? We would need to create a corresponding new function by interchanging the input and the output; thus we would need to create a logarithmic model for this situation. By graphing the model, we can see the output (year) for any input (account balance). For instance, what if we wanted to know how many years it would take for our initial investment to double? <a aria-label="View Figure 1" class="autogenerated-content" href="https://openstax.org/books/college-algebra-2e/pages/6-4-graphs-of-logarithmic-functions#CNX_Precalc_Figure_04_04_001">Figure 1</a> shows this point on the logarithmic graph.</p>
-<div class="os-figure" id="CNX_Precalc_Figure_04_04_001"><figure class="ui-has-child-figcaption" data-id="CNX_Precalc_Figure_04_04_001">
-<span data-alt="A graph titled, “Logarithmic Model Showing Years as a Function of the Balance in the Account”. The x-axis is labeled, “Account Balance”, and the y-axis is labeled, “Years”. The line starts at $25,000 on the first year. The graph also notes that the balance reaches $5,000 near year 14." data-type="media" id="fs-id1165137437002">
-<img alt="A graph titled, “Logarithmic Model Showing Years as a Function of the Balance in the Account”. The x-axis is labeled, “Account Balance”, and the y-axis is labeled, “Years”. The line starts at $25,000 on the first year. The graph also notes that the balance reaches $5,000 near year 14." data-media-type="image/jpg" data-original-src="/apps/archive/20260604.144757/resources/f1e1f7f3b6ed6253cfff1f33b2584b421cf3e866" loading="lazy" src="../../notes-assets/282badafe8514948c9fa.svg"/>
-</span>
-<figcaption class="os-caption-container">
-<span class="os-title-label">Figure </span>
-<span class="os-number">1</span>
-</figcaption></figure></div>
+<p id="fs-id1165135194555">In <a aria-label="Go to Graphs of Exponential Functions" data-page-fragment="" data-page-slug="6-2-graphs-of-exponential-functions" data-page-uuid="73c684c9-6dae-4f32-a1a1-5208b5bf59c2" href="https://openstax.org/books/college-algebra-2e/pages/6-2-graphs-of-exponential-functions">Graphs of Exponential Functions</a>, we saw how creating a graphical representation of an exponential model gives us another layer of insight for predicting future events. How do logarithmic graphs give us insight into situations? Because every logarithmic function is the inverse function of an exponential function, we can think of every output on a logarithmic graph as the input for the corresponding inverse exponential equation. In other words, logarithms give the <em data-effect="italics">cause</em> for an <em data-effect="italics">effect</em>.</p>
+
 <p id="fs-id1165135161452">In this section we will discuss the values for which a logarithmic function is defined, and then turn our attention to graphing the family of logarithmic functions.</p>
 <section data-depth="1" id="fs-id1165137923503"><h3 data-type="title">Finding the Domain of a Logarithmic Function</h3>
 <p id="fs-id1165137748716">Before working with graphs, we will take a look at the domain (the set of input values) for which the logarithmic function is defined.</p>
@@ -1059,7 +1031,6 @@
 <span class="os-title-label" data-type="">Characteristics of the Graph of the Parent Function, <span class="math-scroll inline-math"><math display="inline">
 <semantics>
 <mrow> <mrow><mi>f</mi><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo><mo>=</mo><msub> <mrow> <mi>log</mi> </mrow> <mi>b</mi> </msub> <mrow><mo>(</mo> <mi>x</mi> <mo>)</mo></mrow><mo>:</mo> </mrow> </mrow>
-
 </semantics>
 </math></span> </span>
 </h3></header><section>
@@ -1441,7 +1412,6 @@
 <span class="os-title-label" data-type="">Horizontal Shifts of the Parent Function <span class="math-scroll inline-math"><math display="inline">
 <semantics>
 <mrow> <mrow><mi>f</mi><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo><mo>=</mo><msub> <mrow> <mi>log</mi> </mrow> <mi>b</mi> </msub> <mrow><mo>(</mo> <mrow> <mi>x</mi> </mrow> <mo>)</mo></mrow> </mrow> </mrow>
-
 </semantics>
 </math></span> </span>
 </h3></header><section>
@@ -1898,7 +1868,6 @@
 <span class="os-title-label" data-type="">Vertical Shifts of the Parent Function <span class="math-scroll inline-math"><math display="inline">
 <semantics>
 <mrow> <mrow><mi>y</mi><mo>=</mo> <msub> <mrow> <mi>log</mi> </mrow> <mrow> <mi>b</mi> </mrow> </msub> <mrow><mo>(</mo> <mi>x</mi> <mo>)</mo></mrow> </mrow> </mrow>
-
 </semantics>
 </math></span> </span>
 </h3></header><section>
@@ -2353,7 +2322,6 @@
 <span class="os-title-label" data-type="">Vertical Stretches and Compressions of the Parent Function <span class="math-scroll inline-math"><math display="inline">
 <semantics>
 <mrow> <mrow><mi>y</mi><mo>=</mo> <msub> <mrow> <mi>log</mi> </mrow> <mrow> <mi>b</mi> </mrow> </msub> <mrow><mo>(</mo> <mi>x</mi> <mo>)</mo></mrow> </mrow> </mrow>
-
 </semantics>
 </math></span> </span>
 </h3></header><section>
@@ -2937,7 +2905,6 @@
 <span class="os-title-label" data-type="">Reflections of the Parent Function <span class="math-scroll inline-math"><math display="inline">
 <semantics>
 <mrow> <mrow><mi>y</mi><mo>=</mo> <msub> <mrow> <mi>log</mi> </mrow> <mrow> <mi>b</mi> </mrow> </msub> <mrow><mo>(</mo> <mi>x</mi> <mo>)</mo></mrow> </mrow> </mrow>
-
 </semantics>
 </math></span> </span>
 </h3></header><section>
