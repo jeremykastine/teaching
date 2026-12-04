@@ -93,7 +93,10 @@ def verify(inventory=None, browser=False, browser_executable=None):
         assert "data-lecture-carousel" in text and "lecture-carousel.js" in text, name
         assert "/solutions.js" not in text and "Double-click or double-tap" not in text, name
         nav = re.search(r'<nav class="topic-nav"[^>]*>(.*?)</nav>', text, re.S)[1]
-        assert nav.count("<a ") == 1 and ">All Topics</a>" in nav, name
+        assert "<a " not in nav and "All Topics" not in text, name
+        assert "series-title" not in text and "unit-name" not in text, name
+        if name.startswith("master-documents/math101/"):
+            assert "<h1>MAT 101 - " in text, name
         notes_counts[name] = count
         totals["lecture examples"] += count
     parsed = {name: Page((ROOT / name).read_text()) for name in pages}

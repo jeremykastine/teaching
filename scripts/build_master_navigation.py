@@ -69,16 +69,13 @@ def build_course(course):
     for unit, topic in topics:
         path = ROOT / topic["file"]
         text = path.read_text(encoding="utf-8")
-        all_topics = course["plan"] if course.get("plan_layout") == "topic-pages" else course["index"]
-        links = [
-            f'<a href="{relative(all_topics, topic["file"])}">All Topics</a>',
-        ]
-        nav = '<nav class="topic-nav" aria-label="Lecture navigation">' + "".join(links) + "</nav>"
-        text = replace_one(r'<nav class="topic-nav"[^>]*>.*?</nav>', lambda _: nav, text, topic["file"])
+        nav = '<nav class="topic-nav" aria-label="Lecture navigation"></nav>'
+        text = replace_one(r'\s*<nav class="topic-nav"[^>]*>.*?</nav>\s*', lambda _: "", text, topic["file"])
         text = replace_one(r"<title>.*?</title>", lambda _: f'<title>{escape(topic["name"])} | {escape(course["name"])} Master Lecture Notes</title>', text, "title")
-        text = replace_one(r"<h1>.*?</h1>", lambda _: f'<h1>{escape(topic["name"])}</h1>', text, "heading")
+        label = "MAT 101" if course["name"] == "MATH 101" else course["name"]
+        text = replace_one(r"<h1>.*?</h1>", lambda _: f'<h1>{escape(label)} - {escape(topic["name"])}</h1>\n{nav}\n', text, "heading")
         text = re.sub(r'<p class="unit-name">.*?</p>\s*', "", text)
-        text = replace_one(r'<p class="series-title">.*?</p>', lambda _: f'<p class="series-title">{escape(course["name"])}</p>', text, "course name")
+        text = re.sub(r'<p class="series-title">.*?</p>\s*', "", text)
         text = re.sub(r'<p>These examples follow the .*?60-minute lecture plan</a>.*?</p>\s*', "", text, flags=re.S)
         if "plan_file" in topic:
             text = text.replace(

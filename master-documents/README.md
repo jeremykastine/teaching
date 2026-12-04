@@ -18,7 +18,11 @@ The topic's plan_file contains the full planned-example article, including exact
 
 ## Lecture carousels
 
-All active master lecture notes use lecture-carousel.js and lecture-carousel.css. Keep each original worked-example section with its problem-statement and solution-panel. The carousel presents the problem first, then its solution on the next slide, keeping any introductory or explanatory material as overview slides. MATH 101 notes end with alternating Essential Takeaway question/answer slides, followed by one slide per potential test-question type containing its specifications and examples. The narrow top bar contains only All Topics, Previous, the grouped slide selector, and Next. Solutions remain readable in the static fallback and in print. The navigation builder prepares all active master notes for the carousel; retired numbered URLs remain redirects.
+All active master lecture notes use lecture-carousel.js and lecture-carousel.css. Keep each original worked-example section with its problem-statement and solution-panel. The carousel presents the problem first, then its solution on the next slide, keeping any introductory or explanatory material as overview slides. MATH 101 notes end with alternating Essential Takeaway question/answer slides, followed by one slide per potential test-question type containing its specifications and examples.
+
+Use one regular text size throughout each lecture. The first line is the course label and topic name, with MAT 101 as the displayed College Algebra label. The next line contains only Previous, the slide selector, and Next. Do not add All Topics links, slide-count status text, numbered problem/solution labels, or bottom navigation. The flat dropdown uses Lecture Slide 1, Lecture Slide 2, and so on; Essential Takeaway Slide 1, Essential Takeaway Slide 2, and so on; and Potential Test Question 1, Potential Test Question 2, and so on. Each section numbers its own slides, including both question and answer slides.
+
+Solutions remain readable in the static fallback and in print. The navigation builder prepares all active master notes for the carousel; retired numbered URLs remain redirects.
 
 The older numbered lesson URLs are compatibility redirects. Link to descriptive lesson files and named plan anchors in new material.
 

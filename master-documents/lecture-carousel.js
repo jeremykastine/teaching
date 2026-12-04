@@ -43,18 +43,15 @@
   stage.id = "lecture-slides";
   const slides = [];
   let problemNumber = 0;
-  let overviewNumber = 0;
   let pending = [];
 
-  function slide(kind, label, part = "lecture") {
+  function slide(kind, part = "lecture") {
     const node = element("section", "lecture-slide");
     node.dataset.slideKind = kind;
-    node.dataset.slideLabel = label;
     node.dataset.lecturePart = part;
     node.setAttribute("role", "group");
     node.setAttribute("aria-roledescription", "slide");
     node.hidden = true;
-    node.append(element("p", "slide-label", label));
     slides.push(node);
     stage.append(node);
     return node;
@@ -66,10 +63,7 @@
       pending = [];
       return;
     }
-    overviewNumber += 1;
-    const headings = pending.filter(node => node.matches?.("h2,h3"));
-    const label = overviewNumber === 1 ? "Overview" : (headings[0]?.textContent || "Key ideas");
-    const panel = slide("overview", label);
+    const panel = slide("overview");
     panel.append(...pending);
     pending = [];
   }
@@ -78,14 +72,12 @@
     const solution = node.querySelector(".solution-panel");
     const problem = node.querySelector(".problem-statement");
     if (!problem || !solution) throw new Error("A lecture example has no paired problem and solution");
-    const questionLabel = part === "takeaways" ? "Essential Takeaway " + number : "Problem " + number;
-    const solutionLabel = part === "takeaways" ? questionLabel + " · Answer" : "Solution " + number;
-    const questionSlide = slide("problem", questionLabel, part);
+    const questionSlide = slide("problem", part);
     if (node.id) questionSlide.id = node.id;
     for (const child of [...node.childNodes]) {
       if (child !== solution) questionSlide.append(child);
     }
-    const solutionSlide = slide("solution", solutionLabel, part);
+    const solutionSlide = slide("solution", part);
     const context = element("div", "solution-context");
     for (const child of [...questionSlide.children]) {
       if (!child.classList.contains("slide-label")) {
@@ -108,6 +100,7 @@
       continue;
     }
     if (!contentStarted) continue;
+    if (node.matches?.("nav.topic-nav")) continue;
     if (node.matches?.("nav.bottom-nav,footer")) {
       flushOverview();
       if (node.matches("nav.bottom-nav")) node.remove();
@@ -122,7 +115,7 @@
         });
       } else if (node.dataset.reviewKind === "test-types") {
         [...node.querySelectorAll(".potential-test-type")].forEach((type, index) => {
-          const panel = slide("test-type", "Test Type " + (index + 1) + " · " + type.querySelector("h2").textContent, "test-types");
+          const panel = slide("test-type", "test-types");
           panel.append(type);
         });
       }
@@ -142,25 +135,18 @@
   if (!slides.length) return;
 
   let current = 0;
-  const status = element("p", "carousel-status");
-  status.setAttribute("aria-live", "polite");
-  status.setAttribute("aria-atomic", "true");
   const select = element("select", "slide-select");
   select.setAttribute("aria-label", "Jump to slide");
-  const groupNames = {"lecture":"Lecture", "takeaways":"Essential Takeaways", "test-types":"Potential Test Questions"};
-  const groups = new Map();
+  const prefixes = {"lecture":"Lecture Slide ", "takeaways":"Essential Takeaway Slide ", "test-types":"Potential Test Question "};
+  const counts = {"lecture":0, "takeaways":0, "test-types":0};
   slides.forEach((panel, index) => {
-    panel.setAttribute("aria-label", (index + 1) + " of " + slides.length + ": " + panel.dataset.slideLabel);
-    const option = element("option", "", (index + 1) + " · " + panel.dataset.slideLabel);
-    option.value = String(index);
     const part = panel.dataset.lecturePart;
-    if (!groups.has(part)) {
-      const group = element("optgroup");
-      group.label = groupNames[part];
-      groups.set(part, group);
-      select.append(group);
-    }
-    groups.get(part).append(option);
+    const label = prefixes[part] + (++counts[part]);
+    panel.dataset.slideLabel = label;
+    panel.setAttribute("aria-label", label);
+    const option = element("option", "", label);
+    option.value = String(index);
+    select.append(option);
   });
   const buttons = [];
   function controls() {
@@ -179,24 +165,24 @@
     previous.addEventListener("click", () => show(current - 1, true, true));
     next.addEventListener("click", () => show(current + 1, true, true));
     buttons.push({previous, next});
-    bar.append(previous, select, next, status);
+    bar.replaceChildren(previous, select, next);
     return bar;
   }
   function show(index, updateHash = true, scroll = false) {
     current = Math.max(0, Math.min(slides.length - 1, index));
     slides.forEach((panel, position) => { panel.hidden = position !== current; });
-    status.textContent = "Slide " + (current + 1) + " of " + slides.length + " · " + slides[current].dataset.slideLabel;
     select.value = String(current);
     for (const {previous, next} of buttons) {
       previous.disabled = current === 0;
       next.disabled = current === slides.length - 1;
-      next.title = current < slides.length - 1 ? "Next: " + slides[current + 1].dataset.slideLabel : "End of lecture";
     }
     if (updateHash) history.replaceState(null, "", "#slide-" + (current + 1));
     if (scroll) {
-      const bar = main.querySelector(".lecture-topbar");
-      if (bar.getBoundingClientRect().bottom < heading.getBoundingClientRect().bottom) return;
-      carousel.scrollIntoView({block:"start"});
+      const header = main.querySelector(".lecture-header");
+      if (carousel.getBoundingClientRect().top < header.getBoundingClientRect().bottom) {
+        carousel.style.scrollMarginTop = (header.getBoundingClientRect().height + 12) + "px";
+        carousel.scrollIntoView({block:"start"});
+      }
     }
   }
   select.addEventListener("change", () => show(Number(select.value)));
@@ -209,7 +195,10 @@
       show(moves[event.key]);
     }
   });
-  controls();
+  const bar = controls();
+  const header = element("header", "lecture-header");
+  heading.before(header);
+  header.append(heading, bar);
   carousel.append(stage);
   const bottomNav = main.querySelector("nav.bottom-nav,footer");
   main.insertBefore(carousel, bottomNav || null);
