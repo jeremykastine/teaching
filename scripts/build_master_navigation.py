@@ -88,6 +88,36 @@ def build_course(course):
 
     plan_path = ROOT / course["plan"]
     plan = plan_path.read_text(encoding="utf-8")
+    # The detailed MATH 101 plan uses stacked lessons so its example lists
+    # remain readable on phones. Other plans retain their assessment tables.
+    if '<section class="plan-unit"' in plan:
+        articles = {
+            slug: article
+            for article, slug in re.findall(
+                r'(<article\b[^>]*\bdata-topic="([^"]+)"[^>]*>.*?</article>)', plan, flags=re.S
+            )
+        }
+        if set(articles) != set(slugs):
+            raise ValueError(f"Plan topics differ from curriculum in {course['plan']}")
+        groups = []
+        for unit in course["units"]:
+            bodies = []
+            for topic in unit["topics"]:
+                heading = (
+                    f'<h3><a href="{relative(topic["file"], course["plan"])}">'
+                    f'{escape(topic["name"])}</a></h3>'
+                )
+                bodies.append(replace_one(r'<h3>.*?</h3>', lambda _: heading,
+                                          articles[topic["slug"]], "plan topic heading"))
+            groups.append(
+                f'<section class="plan-unit" id="{unit["slug"]}" data-unit="{unit["slug"]}">\n'
+                f'<h2>{escape(unit["name"])}</h2>\n' + "\n".join(bodies) + '\n</section>'
+            )
+        plan = replace_one(r'<!-- curriculum-start -->.*?<!-- curriculum-end -->',
+                           lambda _: '<!-- curriculum-start -->\n' + "\n".join(groups)
+                           + '\n<!-- curriculum-end -->', plan, "unit groups")
+        plan_path.write_text(plan, encoding="utf-8")
+        return len(topics)
     rows = {
         slug: row
         for row, slug in re.findall(
