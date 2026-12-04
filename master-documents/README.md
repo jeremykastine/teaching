@@ -4,11 +4,21 @@ Identify every topic by name and group topics into named units. The suggested te
 
 The shared curriculum.json registry defines the topic names, stable descriptive slugs, canonical lesson files, unit membership, and suggested sequence for TSM and MATH 101. Use the same names in lesson headings, contents pages, planning documents, and future homework or test-coverage references.
 
-Edit curriculum.json when changing names, units, or the suggested order. Edit lesson content directly in the descriptive HTML files. Maintain the corresponding topic rows and instructional coverage in the linked winter-2027 plans, then run this command from the repository root:
+Edit curriculum.json when changing names, units, or the suggested order. Edit lesson content directly in the descriptive HTML files. For TSM, maintain the corresponding topic rows in the linked winter-2027 plan. For MATH 101, edit each topic's planned questions in its plan_file, and maintain its Essential Takeaways and potential-test-example selections in math101/planning-questions.json. Then run this command from the repository root:
 
     python scripts/build_master_navigation.py
 
-The builder regenerates the contents pages and synchronizes lesson headings, unit labels, previous/next links, plan topic headings, and plan unit groups. It preserves the plan descriptions, assessment columns, and lesson bodies. New topics require both a lesson file and a matching plan row with a data-topic attribute equal to the topic's slug.
+The builder regenerates the contents pages and synchronizes lesson headings, unit labels, previous/next links, and plan unit groups. It preserves the TSM plan descriptions and assessment columns. A new TSM topic requires both a lesson file and a matching plan row with a data-topic attribute equal to the topic's slug.
+
+## MATH 101 planning
+
+The lecture and assessment plan is a unit overview with descriptions and linked topic names. Each topic has separate Planned Questions, Lecture Notes, Essential Takeaways, and Potential Test Questions pages. The curriculum records all four paths, so links follow the same topic identities and unit order. Keep old plan anchors on the overview for existing bookmarks.
+
+The topic's plan_file contains the full planned-example article, including exact questions, answers, graphs, and teaching times. These articles are edited directly and preserved by the builder. Essential Takeaways contains basic conceptual questions, procedure questions, and short prototypical problems with answers. Potential Test Questions uses selected planned examples, with the teaching times removed and answers available separately. The one-based test_examples values in planning-questions.json select examples from each topic's planned-question list.
+
+## Lecture carousels
+
+All active master lecture notes use lecture-carousel.js and lecture-carousel.css. Keep each original worked-example section with its problem-statement and solution-panel. The carousel presents the problem first, then its solution on the next slide, keeping any introductory or explanatory material as overview slides. Solutions remain readable in the static fallback and in print. The navigation builder prepares all active master notes for the carousel; retired numbered URLs remain redirects.
 
 The older numbered lesson URLs are compatibility redirects. Link to descriptive lesson files and named plan anchors in new material.
 

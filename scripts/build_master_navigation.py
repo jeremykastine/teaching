@@ -6,6 +6,8 @@ from pathlib import Path
 import json
 import posixpath
 import re
+from build_math101_planning import build_plan
+from build_master_carousels import prepare_carousels
 
 ROOT = Path(__file__).resolve().parents[1]
 REGISTRY = ROOT / "master-documents/curriculum.json"
@@ -67,9 +69,13 @@ def build_course(course):
     for position, (unit, topic) in enumerate(topics):
         path = ROOT / topic["file"]
         text = path.read_text(encoding="utf-8")
+        topic_plan = topic.get("plan_file", course["plan"])
+        topic_plan_href = relative(topic_plan, topic["file"])
+        if "plan_file" not in topic:
+            topic_plan_href += "#" + topic["slug"]
         links = [
             f'<a href="{relative(course["index"], topic["file"])}">Table of contents</a>',
-            f'<a href="{relative(course["plan"], topic["file"])}#{topic["slug"]}">Lecture and assessment plan</a>',
+            f'<a href="{topic_plan_href}">Lecture and assessment plan</a>',
         ]
         if position:
             previous = topics[position - 1][1]
@@ -84,7 +90,15 @@ def build_course(course):
         text = re.sub(r'\n<p class="unit-name">.*?</p>', "", text)
         unit_line = f'<p class="unit-name"><strong>Unit:</strong> <a href="{relative(course["index"], topic["file"])}#{unit["slug"]}">{escape(unit["name"])}</a></p>'
         text = replace_one(r'(<p class="series-title">.*?</p>)', lambda m: m.group(1) + "\n" + unit_line, text, "unit")
+        if "plan_file" in topic:
+            text = text.replace(
+                relative(course["plan"], topic["file"]) + "#" + topic["slug"],
+                relative(topic["plan_file"], topic["file"]),
+            )
         path.write_text(text, encoding="utf-8")
+
+    if course.get("plan_layout") == "topic-pages":
+        return build_plan(course)
 
     plan_path = ROOT / course["plan"]
     plan = plan_path.read_text(encoding="utf-8")
@@ -157,6 +171,7 @@ def main():
     for course in registry["courses"].values():
         count = build_course(course)
         print(f"{course['name']}: {len(course['units'])} named units, {count} named topics")
+    print(f"Master lecture carousels: {prepare_carousels(registry)}")
 
 
 if __name__ == "__main__":

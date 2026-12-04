@@ -1,0 +1,705 @@
+{
+  "description": "Basic recall and quick checks for each master topic, plus one-based selections from that topic's planned examples for potential test questions.",
+  "topics": {
+    "combining-like-terms-distribution-and-polynomial-products": {
+      "test_examples": [
+        2,
+        5,
+        6,
+        8
+      ],
+      "takeaways": [
+        {
+          "kind": "Concept",
+          "question": "What makes two terms like terms?",
+          "answer": "They have the same variables raised to the same powers; their coefficients may differ."
+        },
+        {
+          "kind": "Procedure",
+          "question": "How do you subtract an entire polynomial?",
+          "answer": "Distribute the minus sign to every term, then combine like terms."
+        },
+        {
+          "kind": "Quick problem",
+          "question": "Simplify \\(3x+2x-4\\).",
+          "answer": "\\(5x-4\\)."
+        },
+        {
+          "kind": "Quick problem",
+          "question": "Expand \\((x+2)(x-3)\\).",
+          "answer": "\\(x^2-x-6\\)."
+        },
+        {
+          "kind": "Concept",
+          "question": "Is \\((a+b)^2=a^2+b^2\\) an identity? State the correct identity.",
+          "answer": "No. \\((a+b)^2=a^2+2ab+b^2\\)."
+        }
+      ]
+    },
+    "factoring-and-polynomial-division": {
+      "test_examples": [
+        1,
+        3,
+        5,
+        8
+      ],
+      "takeaways": [
+        {
+          "kind": "Procedure",
+          "question": "What should you look for first when factoring a polynomial?",
+          "answer": "A greatest common factor shared by all terms."
+        },
+        {
+          "kind": "Quick problem",
+          "question": "Factor \\(x^2+5x+6\\).",
+          "answer": "\\((x+2)(x+3)\\)."
+        },
+        {
+          "kind": "Quick problem",
+          "question": "Factor \\(x^2-9\\).",
+          "answer": "\\((x-3)(x+3)\\)."
+        },
+        {
+          "kind": "Concept",
+          "question": "How are dividend \\(P\\), divisor \\(D\\), quotient \\(Q\\), and remainder \\(R\\) related?",
+          "answer": "\\(P=DQ+R\\), where \\(D\\ne0\\); a nonzero remainder has degree less than the divisor."
+        },
+        {
+          "kind": "Procedure",
+          "question": "How do you check a proposed quotient and remainder?",
+          "answer": "Multiply the divisor by the quotient and add the remainder; the result must equal the dividend."
+        }
+      ]
+    },
+    "quadratic-equations-by-factoring-and-formula": {
+      "test_examples": [
+        2,
+        5,
+        6,
+        8
+      ],
+      "takeaways": [
+        {
+          "kind": "Concept",
+          "question": "When does the zero-product property apply?",
+          "answer": "When a product equals zero; at least one factor must then equal zero."
+        },
+        {
+          "kind": "Procedure",
+          "question": "State the quadratic formula for \\(ax^2+bx+c=0\\), \\(a\\ne0\\).",
+          "answer": "\\(x=\\frac{-b\\pm\\sqrt{b^2-4ac}}{2a}\\)."
+        },
+        {
+          "kind": "Concept",
+          "question": "What does the discriminant tell you about real solutions?",
+          "answer": "Positive: two distinct real solutions. Zero: one distinct real solution. Negative: no real solution."
+        },
+        {
+          "kind": "Quick problem",
+          "question": "Solve \\(x(x-3)=0\\).",
+          "answer": "\\(x=0,3\\)."
+        },
+        {
+          "kind": "Quick problem",
+          "question": "Solve \\((x-1)^2=4\\).",
+          "answer": "\\(x=-1,3\\)."
+        }
+      ]
+    },
+    "solving-cubic-polynomials-using-the-rational-root-theorem": {
+      "test_examples": [
+        1,
+        4,
+        5,
+        7
+      ],
+      "takeaways": [
+        {
+          "kind": "Concept",
+          "question": "For an integer-coefficient polynomial with nonzero constant term, what does the Rational Root Theorem say about a reduced rational zero \\(p/q\\)?",
+          "answer": "\\(p\\) divides the constant term and \\(q\\) divides the leading coefficient, with \\(q>0\\)."
+        },
+        {
+          "kind": "Concept",
+          "question": "Is every rational candidate a zero? How do you check one?",
+          "answer": "No. Substitute the candidate into the polynomial; it is a zero exactly when the value is zero."
+        },
+        {
+          "kind": "Quick problem",
+          "question": "List the rational candidates for \\(2x^3+x^2-4x+1\\).",
+          "answer": "\\(\\pm1,\\pm\\frac12\\)."
+        },
+        {
+          "kind": "Concept",
+          "question": "If \\(P(2)=0\\), which linear factor can you divide out?",
+          "answer": "\\(x-2\\)."
+        },
+        {
+          "kind": "Procedure",
+          "question": "After dividing a cubic by a confirmed linear factor, how do you find its remaining real zeros?",
+          "answer": "Solve the quadratic quotient by factoring or the quadratic formula; keep all real zeros and record repeated roots."
+        }
+      ]
+    },
+    "linear-functions": {
+      "test_examples": [
+        2,
+        4,
+        7,
+        8
+      ],
+      "takeaways": [
+        {
+          "kind": "Concept",
+          "question": "In \\(y=mx+b\\), what do \\(m\\) and \\(b\\) represent?",
+          "answer": "\\(m\\) is the slope; \\(b\\) is the y-coordinate of the y-intercept \\((0,b)\\)."
+        },
+        {
+          "kind": "Procedure",
+          "question": "How do you find slope from two points with different x-coordinates?",
+          "answer": "\\(m=(y_2-y_1)/(x_2-x_1)\\)."
+        },
+        {
+          "kind": "Procedure",
+          "question": "Given a slope and a point, how do you find \\(b\\)?",
+          "answer": "Substitute the point into \\(y=mx+b\\) and solve for \\(b\\)."
+        },
+        {
+          "kind": "Quick problem",
+          "question": "Give the slopes of \\(y=4\\) and \\(x=4\\).",
+          "answer": "\\(0\\) and undefined, respectively."
+        },
+        {
+          "kind": "Quick problem",
+          "question": "Solve \\(y=x+1\\) and \\(x+y=5\\).",
+          "answer": "\\((x,y)=(2,3)\\)."
+        }
+      ]
+    },
+    "quadratic-functions": {
+      "test_examples": [
+        1,
+        2,
+        6,
+        7
+      ],
+      "takeaways": [
+        {
+          "kind": "Concept",
+          "question": "What are the vertex and axis of \\(y=a(x-h)^2+k\\), \\(a\\ne0\\)?",
+          "answer": "Vertex \\((h,k)\\); axis \\(x=h\\)."
+        },
+        {
+          "kind": "Procedure",
+          "question": "How do you find the vertex of \\(y=ax^2+bx+c\\), \\(a\\ne0\\)?",
+          "answer": "Compute \\(h=-b/(2a)\\), then \\(k=ah^2+bh+c\\)."
+        },
+        {
+          "kind": "Quick problem",
+          "question": "Give the vertex and opening direction of \\(y=-2(x-3)^2+1\\).",
+          "answer": "Vertex \\((3,1)\\); opens downward."
+        },
+        {
+          "kind": "Procedure",
+          "question": "How do you find x-intercepts and the y-intercept?",
+          "answer": "Set \\(y=0\\) and solve for x-intercepts; set \\(x=0\\) for the y-intercept."
+        },
+        {
+          "kind": "Quick problem",
+          "question": "Give the zeros of \\(y=(x-1)(x+2)\\).",
+          "answer": "\\(x=1,-2\\)."
+        }
+      ]
+    },
+    "polynomial-functions": {
+      "test_examples": [
+        1,
+        4,
+        5,
+        6
+      ],
+      "takeaways": [
+        {
+          "kind": "Concept",
+          "question": "What powers of \\(x\\) may occur in a polynomial?",
+          "answer": "Nonnegative integer powers, with real coefficients in this course."
+        },
+        {
+          "kind": "Concept",
+          "question": "Which two features determine a polynomial's end behavior?",
+          "answer": "The degree and the sign of its leading coefficient."
+        },
+        {
+          "kind": "Concept",
+          "question": "How does a real zero's multiplicity affect a polynomial graph there?",
+          "answer": "Even multiplicity: the graph touches without crossing. Odd multiplicity: the graph crosses."
+        },
+        {
+          "kind": "Quick problem",
+          "question": "Give the degree and leading coefficient of \\(-3x^4+2x-1\\).",
+          "answer": "Degree \\(4\\); leading coefficient \\(-3\\)."
+        },
+        {
+          "kind": "Quick problem",
+          "question": "Give the zeros and multiplicities of \\(y=(x+1)^2(x-3)\\).",
+          "answer": "\\(-1\\) has multiplicity \\(2\\); \\(3\\) has multiplicity \\(1\\)."
+        }
+      ]
+    },
+    "rational-zeros-holes-and-vertical-asymptotes": {
+      "test_examples": [
+        3,
+        4,
+        5,
+        8
+      ],
+      "takeaways": [
+        {
+          "kind": "Procedure",
+          "question": "When should you record a rational expression's excluded inputs?",
+          "answer": "Before cancellation, using every zero of the original denominator."
+        },
+        {
+          "kind": "Concept",
+          "question": "May you cancel individual terms across a fraction bar?",
+          "answer": "No. Cancellation applies to common nonzero factors of the entire numerator and denominator."
+        },
+        {
+          "kind": "Procedure",
+          "question": "After reducing a rational function, how do you distinguish a hole from a vertical asymptote at an originally excluded input?",
+          "answer": "If the reduced denominator is nonzero there, use the reduced value to locate a hole. If the reduced denominator is still zero there, it is a vertical asymptote."
+        },
+        {
+          "kind": "Quick problem",
+          "question": "Simplify \\((x^2-1)/(x-1)\\), keeping its restriction.",
+          "answer": "\\(x+1\\), with \\(x\\ne1\\)."
+        },
+        {
+          "kind": "Quick problem",
+          "question": "For \\(y=(x-2)/(x+1)\\), give the zero and vertical asymptote.",
+          "answer": "Zero \\(x=2\\); vertical asymptote \\(x=-1\\)."
+        }
+      ]
+    },
+    "rational-end-behavior-and-asymptotes": {
+      "test_examples": [
+        2,
+        3,
+        7,
+        8
+      ],
+      "takeaways": [
+        {
+          "kind": "Concept",
+          "question": "What is the horizontal asymptote when the numerator's degree is smaller than the denominator's?",
+          "answer": "\\(y=0\\)."
+        },
+        {
+          "kind": "Concept",
+          "question": "What is the horizontal asymptote when numerator and denominator have equal degree?",
+          "answer": "The ratio of their leading coefficients: \\(y=a/b\\)."
+        },
+        {
+          "kind": "Procedure",
+          "question": "How do you find a slant asymptote when the numerator's degree is exactly one greater than the denominator's?",
+          "answer": "Divide; the linear quotient gives the slant asymptote."
+        },
+        {
+          "kind": "Quick problem",
+          "question": "Give the horizontal asymptote of \\(y=(3x+1)/(2x-5)\\).",
+          "answer": "\\(y=3/2\\)."
+        },
+        {
+          "kind": "Procedure",
+          "question": "After clearing denominators in a rational equation, what must you check?",
+          "answer": "Reject any candidate excluded by the original denominators; verify retained candidates in the original equation."
+        }
+      ]
+    },
+    "diamonds-and-circles": {
+      "test_examples": [
+        3,
+        5,
+        7,
+        8
+      ],
+      "takeaways": [
+        {
+          "kind": "Concept",
+          "question": "What are the center and radius of \\((x-h)^2+(y-k)^2=r^2\\), with \\(r>0\\)?",
+          "answer": "Center \\((h,k)\\); radius \\(r\\)."
+        },
+        {
+          "kind": "Quick problem",
+          "question": "Give the center and radius of \\((x+2)^2+(y-1)^2=9\\).",
+          "answer": "Center \\((-2,1)\\); radius \\(3\\)."
+        },
+        {
+          "kind": "Concept",
+          "question": "What are the four vertices of \\(|x-h|/a+|y-k|/b=1\\), with \\(a,b>0\\)?",
+          "answer": "\\((h-a,k),(h+a,k),(h,k-b),(h,k+b)\\)."
+        },
+        {
+          "kind": "Quick problem",
+          "question": "Give the domain and range of \\(x^2+y^2=4\\).",
+          "answer": "Both are \\([-2,2]\\)."
+        },
+        {
+          "kind": "Procedure",
+          "question": "How do you solve a system consisting of a line written as \\(y=mx+b\\) and a circle?",
+          "answer": "Substitute \\(mx+b\\) for \\(y\\) in the circle, solve for \\(x\\), then find \\(y\\) for each real solution."
+        }
+      ]
+    },
+    "quadratic-and-absolute-value-graphs": {
+      "test_examples": [
+        2,
+        4,
+        7,
+        8
+      ],
+      "takeaways": [
+        {
+          "kind": "Concept",
+          "question": "Which parent graph is a parabola, and which is a V?",
+          "answer": "\\(y=x^2\\) is a parabola; \\(y=|x|\\) is a V."
+        },
+        {
+          "kind": "Quick problem",
+          "question": "Give the vertex of \\(y=|x-2|+3\\).",
+          "answer": "\\((2,3)\\)."
+        },
+        {
+          "kind": "Concept",
+          "question": "What does a negative multiplier outside a function do to its graph?",
+          "answer": "Reflects it across the x-axis; the multiplier's magnitude also determines vertical scaling."
+        },
+        {
+          "kind": "Quick problem",
+          "question": "Solve \\(|x|=3\\) and \\(|x|=-3\\).",
+          "answer": "First: \\(x=-3,3\\). Second: no real solution."
+        },
+        {
+          "kind": "Quick problem",
+          "question": "Solve \\(|x|\\le2\\) in interval notation.",
+          "answer": "\\([-2,2]\\)."
+        }
+      ]
+    },
+    "square-root-cubic-cube-root-and-reciprocal-graphs": {
+      "test_examples": [
+        2,
+        5,
+        7,
+        8
+      ],
+      "takeaways": [
+        {
+          "kind": "Concept",
+          "question": "What restriction applies to the radicand of a real square root?",
+          "answer": "It must be nonnegative."
+        },
+        {
+          "kind": "Quick problem",
+          "question": "Give the endpoint and domain of \\(y=\\sqrt{x-2}\\).",
+          "answer": "Endpoint \\((2,0)\\); domain \\([2,\\infty)\\)."
+        },
+        {
+          "kind": "Quick problem",
+          "question": "Evaluate \\(\\sqrt[3]{-8}\\).",
+          "answer": "\\(-2\\)."
+        },
+        {
+          "kind": "Quick problem",
+          "question": "Give both asymptotes of \\(y=1/(x-3)+2\\).",
+          "answer": "\\(x=3\\) and \\(y=2\\)."
+        },
+        {
+          "kind": "Procedure",
+          "question": "After isolating a square root and squaring an equation, what must you do with the candidates?",
+          "answer": "Check them in the original equation; squaring may introduce extraneous candidates."
+        }
+      ]
+    },
+    "function-notation-inputs-and-outputs": {
+      "test_examples": [
+        3,
+        5,
+        6,
+        9
+      ],
+      "takeaways": [
+        {
+          "kind": "Concept",
+          "question": "What makes a relation a function of its input?",
+          "answer": "Each input in its domain has exactly one output."
+        },
+        {
+          "kind": "Concept",
+          "question": "What do domain and range mean?",
+          "answer": "Domain: all allowed inputs. Range: all outputs actually attained."
+        },
+        {
+          "kind": "Quick problem",
+          "question": "For \\(f(x)=x^2-1\\), find \\(f(-2)\\).",
+          "answer": "\\(3\\)."
+        },
+        {
+          "kind": "Concept",
+          "question": "How do the tasks “find \\(f(2)\\)” and “solve \\(f(x)=2\\)” differ?",
+          "answer": "The first asks for the output at input \\(2\\); the second asks for every allowed input whose output is \\(2\\)."
+        },
+        {
+          "kind": "Quick problem",
+          "question": "Give the domain of \\(f(x)=1/(x-4)\\).",
+          "answer": "\\(\\mathbb R\\setminus\\{4\\}\\)."
+        }
+      ]
+    },
+    "combining-and-composing-functions": {
+      "test_examples": [
+        1,
+        3,
+        5,
+        6
+      ],
+      "takeaways": [
+        {
+          "kind": "Concept",
+          "question": "What is the difference between \\((fg)(x)\\) and \\((f\\circ g)(x)\\)?",
+          "answer": "\\((fg)(x)=f(x)g(x)\\); \\((f\\circ g)(x)=f(g(x))\\)."
+        },
+        {
+          "kind": "Procedure",
+          "question": "In \\(f(g(x))\\), which function acts first?",
+          "answer": "\\(g\\), the inner function; its output becomes the input to \\(f\\)."
+        },
+        {
+          "kind": "Quick problem",
+          "question": "For \\(f(x)=2x+1\\) and \\(g(x)=x^2\\), find \\(f(g(2))\\).",
+          "answer": "\\(9\\)."
+        },
+        {
+          "kind": "Concept",
+          "question": "Must \\(f(g(x))\\) equal \\(g(f(x))\\)?",
+          "answer": "No; composition generally depends on order."
+        },
+        {
+          "kind": "Procedure",
+          "question": "What conditions determine the domain of \\(f(g(x))\\)?",
+          "answer": "\\(x\\) must be in the domain of \\(g\\), and \\(g(x)\\) must be in the domain of \\(f\\)."
+        }
+      ]
+    },
+    "transformations-of-a-general-function": {
+      "test_examples": [
+        2,
+        4,
+        6,
+        8
+      ],
+      "takeaways": [
+        {
+          "kind": "Concept",
+          "question": "How does \\(g(x)=f(x-h)\\) move a graph when \\(h>0\\)?",
+          "answer": "Right by \\(h\\)."
+        },
+        {
+          "kind": "Concept",
+          "question": "How does \\(g(x)=f(x)+k\\) move a graph?",
+          "answer": "Every output increases by \\(k\\): up if \\(k>0\\), down if \\(k<0\\)."
+        },
+        {
+          "kind": "Quick problem",
+          "question": "If \\((2,5)\\) is on \\(f\\), give the corresponding point on \\(g(x)=f(x-3)+1\\).",
+          "answer": "\\((5,6)\\)."
+        },
+        {
+          "kind": "Quick problem",
+          "question": "If \\((2,5)\\) is on \\(f\\), give the corresponding point on \\(g(x)=-2f(x)\\).",
+          "answer": "\\((2,-10)\\)."
+        },
+        {
+          "kind": "Quick problem",
+          "question": "If \\((2,5)\\) is on \\(f\\), give the corresponding point on \\(g(x)=f(2x)\\).",
+          "answer": "\\((1,5)\\)."
+        }
+      ]
+    },
+    "inverse-functions-and-restricted-domains": {
+      "test_examples": [
+        3,
+        5,
+        6,
+        8
+      ],
+      "takeaways": [
+        {
+          "kind": "Concept",
+          "question": "What does an inverse function reverse?",
+          "answer": "It reverses the original function's input-output assignment."
+        },
+        {
+          "kind": "Quick problem",
+          "question": "If a one-to-one function has \\(f(2)=5\\), find \\(f^{-1}(5)\\).",
+          "answer": "\\(2\\)."
+        },
+        {
+          "kind": "Concept",
+          "question": "How are the domains and ranges of a function and its inverse related?",
+          "answer": "The inverse's domain is the original range, and the inverse's range is the original domain."
+        },
+        {
+          "kind": "Procedure",
+          "question": "Which graph test determines whether a function is one-to-one?",
+          "answer": "The horizontal line test: each horizontal line meets the graph at most once."
+        },
+        {
+          "kind": "Quick problem",
+          "question": "Find the inverse of \\(f(x)=2x+3\\) on \\(\\mathbb R\\).",
+          "answer": "\\(f^{-1}(x)=(x-3)/2\\), on \\(\\mathbb R\\)."
+        }
+      ]
+    },
+    "average-rate-of-change-and-local-function-behavior": {
+      "test_examples": [
+        3,
+        5,
+        6,
+        10
+      ],
+      "takeaways": [
+        {
+          "kind": "Procedure",
+          "question": "State the average rate of change from \\(a\\) to \\(b\\), \\(a<b\\).",
+          "answer": "\\((f(b)-f(a))/(b-a)\\)."
+        },
+        {
+          "kind": "Quick problem",
+          "question": "If \\(f(1)=3\\) and \\(f(4)=9\\), find the average rate of change on \\([1,4]\\).",
+          "answer": "\\(2\\)."
+        },
+        {
+          "kind": "Concept",
+          "question": "What does it mean for a function to increase on an interval?",
+          "answer": "Larger inputs within that interval give larger outputs."
+        },
+        {
+          "kind": "Concept",
+          "question": "How does a local maximum differ from an absolute maximum?",
+          "answer": "A local maximum compares with nearby allowed inputs; an absolute maximum compares with every input in the domain."
+        },
+        {
+          "kind": "Concept",
+          "question": "What slope does the derivative describe, when it exists?",
+          "answer": "The instantaneous slope approached by secant slopes as the second input approaches the first; graphically, the tangent slope."
+        }
+      ]
+    },
+    "exponential-and-logarithmic-graphs": {
+      "test_examples": [
+        2,
+        4,
+        7,
+        8
+      ],
+      "takeaways": [
+        {
+          "kind": "Concept",
+          "question": "For \\(b>0\\), \\(b\\ne1\\), what are the domain and range of \\(y=b^x\\)?",
+          "answer": "Domain \\(\\mathbb R\\); range \\((0,\\infty)\\)."
+        },
+        {
+          "kind": "Concept",
+          "question": "For the same base, what are the domain and range of \\(y=\\log_b x\\)?",
+          "answer": "Domain \\((0,\\infty)\\); range \\(\\mathbb R\\)."
+        },
+        {
+          "kind": "Concept",
+          "question": "When does \\(y=b^x\\) increase, and when does it decrease?",
+          "answer": "It increases for \\(b>1\\) and decreases for \\(0<b<1\\)."
+        },
+        {
+          "kind": "Quick problem",
+          "question": "Give the horizontal asymptote of \\(y=2^x+3\\).",
+          "answer": "\\(y=3\\)."
+        },
+        {
+          "kind": "Quick problem",
+          "question": "Give the domain and vertical asymptote of \\(y=\\log_2(x-4)\\).",
+          "answer": "Domain \\((4,\\infty)\\); vertical asymptote \\(x=4\\)."
+        }
+      ]
+    },
+    "properties-of-exponents-and-logarithms": {
+      "test_examples": [
+        1,
+        4,
+        6,
+        8
+      ],
+      "takeaways": [
+        {
+          "kind": "Concept",
+          "question": "What does \\(\\log_b a=c\\) mean?",
+          "answer": "\\(b^c=a\\), with \\(b>0\\), \\(b\\ne1\\), and \\(a>0\\)."
+        },
+        {
+          "kind": "Quick problem",
+          "question": "Evaluate \\(2^{-3}\\) and \\(16^{1/2}\\).",
+          "answer": "\\(1/8\\) and \\(4\\)."
+        },
+        {
+          "kind": "Quick problem",
+          "question": "Evaluate \\(\\log_2 8\\) and \\(\\log_3 1\\).",
+          "answer": "\\(3\\) and \\(0\\)."
+        },
+        {
+          "kind": "Procedure",
+          "question": "State the product and quotient logarithm rules for \\(M,N>0\\).",
+          "answer": "\\(\\log_b(MN)=\\log_b M+\\log_b N\\); \\(\\log_b(M/N)=\\log_b M-\\log_b N\\), for a valid base \\(b\\)."
+        },
+        {
+          "kind": "Concept",
+          "question": "Is there a logarithm rule that splits a sum inside the logarithm?",
+          "answer": "No. In general, \\(\\log_b(M+N)\\ne\\log_b M+\\log_b N\\)."
+        }
+      ]
+    },
+    "exponential-and-logarithmic-equations": {
+      "test_examples": [
+        1,
+        3,
+        8,
+        9
+      ],
+      "takeaways": [
+        {
+          "kind": "Procedure",
+          "question": "How do you solve an exponential equation when both sides can be written with the same valid base?",
+          "answer": "Rewrite both sides using that base, then set the exponents equal."
+        },
+        {
+          "kind": "Quick problem",
+          "question": "Solve \\(2^{x+1}=8\\).",
+          "answer": "\\(x=2\\)."
+        },
+        {
+          "kind": "Quick problem",
+          "question": "Solve \\(\\log_3 x=2\\).",
+          "answer": "\\(x=9\\)."
+        },
+        {
+          "kind": "Concept",
+          "question": "What must be true of every original logarithm argument in a real equation?",
+          "answer": "Each must be strictly positive."
+        },
+        {
+          "kind": "Procedure",
+          "question": "How can you express the solution of \\(2^x=7\\) exactly?",
+          "answer": "Take logarithms: \\(x=\\ln7/\\ln2\\)."
+        }
+      ]
+    }
+  }
+}
