@@ -6,6 +6,7 @@ from pathlib import Path
 import json
 import posixpath
 import re
+from urllib.parse import urlsplit
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -89,6 +90,81 @@ def answer(content):
     return f'<details class="answer-reveal"><summary>Answer</summary><div class="answer">{content}</div></details>'
 
 
+def test_type_html(question_type, planned, destination, source, heading_level=2):
+    """Render one assessment type, including its specification and examples."""
+    if not question_type["specifications"] or not question_type["examples"]:
+        raise ValueError(f"Incomplete test type: {question_type['slug']}")
+    title = f"h{heading_level}"
+    subheading = f"h{heading_level + 1}"
+    specs = "".join(f"<li>{escape(item)}</li>" for item in question_type["specifications"])
+    bodies = []
+    for position, number in enumerate(question_type["examples"], 1):
+        if not 1 <= number <= len(planned):
+            raise ValueError(f"Invalid example in {question_type['slug']}: {number}")
+        _, question, response = planned[number - 1]
+        markup = (
+            f'<div class="test-example" data-source-example="{number}">'
+            f'<{subheading}>Example {position}</{subheading}>'
+            f'<div class="question">{question}</div>'
+            '<details class="answer-reveal"><summary>Example answer</summary>'
+            f'<div class="answer">{response}</div></details></div>'
+        )
+        # An example graph may already occur earlier in the same lecture.
+        prefix = f"test-{question_type['slug']}-{position}-"
+        ids = re.findall(r'\bid="([^"]+)"', markup)
+        for identity in ids:
+            markup = markup.replace(f'id="{identity}"', f'id="{prefix}{identity}"')
+            markup = markup.replace(f'url(#{identity})', f'url(#{prefix}{identity})')
+            markup = markup.replace(f'href="#{identity}"', f'href="#{prefix}{identity}"')
+        def rebase(match):
+            attribute, href = match.groups()
+            url = urlsplit(href)
+            if url.scheme or url.netloc or href.startswith("#"):
+                return match[0]
+            target = posixpath.normpath(posixpath.join(posixpath.dirname(source), url.path))
+            result = relative(target, destination)
+            if url.fragment:
+                result += "#" + url.fragment
+            return f'{attribute}="{result}"'
+        markup = re.sub(r'\b(href|src)="([^"]+)"', rebase, markup)
+        bodies.append(markup)
+    return (
+        f'<section class="potential-test-type" id="test-{question_type["slug"]}" '
+        f'data-question-type="{question_type["slug"]}">'
+        f'<{title}>{escape(question_type["name"])}</{title}>'
+        f'<{subheading}>Problem specifications</{subheading}><ul class="problem-specifications">{specs}</ul>'
+        + "\n".join(bodies) + '</section>'
+    )
+
+
+def lecture_review_html(course, topic, record, planned):
+    rows = []
+    for number, item in enumerate(record["takeaways"], 1):
+        rows.append(
+            f'<section class="worked-example takeaway-example" data-takeaway="{number}">'
+            f'<h3>{escape(item["kind"])}</h3>'
+            f'<div class="problem-statement"><p>{escape(item["question"])}</p></div>'
+            f'<div class="solution-panel solution-visible"><p>{escape(item["answer"])}</p></div></section>'
+        )
+    takeaways = (
+        '<section class="lecture-review" id="essential-takeaways" data-review-kind="takeaways" '
+        'aria-labelledby="takeaways-heading">'
+        f'<h2 id="takeaways-heading">{escape(course["takeaways_label"])}</h2>'
+        + "\n".join(rows) + '</section>'
+    )
+    types = "\n".join(
+        test_type_html(item, planned, topic["file"], topic["plan_file"])
+        for item in record["test_types"]
+    )
+    tests = (
+        '<section class="lecture-review" id="potential-test-questions" data-review-kind="test-types" '
+        'aria-labelledby="test-types-heading">'
+        '<h2 id="test-types-heading">Potential Test Questions</h2>'
+        + types + '</section>'
+    )
+    return '<!-- lecture-review-start -->\n' + takeaways + "\n" + tests + '\n<!-- lecture-review-end -->'
+
+
 def build_plan(course):
     data = json.loads((ROOT / course["planning_questions"]).read_text(encoding="utf-8"))
     plan = (ROOT / course["plan"]).read_text(encoding="utf-8")
@@ -137,23 +213,20 @@ def build_plan(course):
             )
             write(topic["takeaways_file"], document(topic["takeaways_file"], topic["name"] + " · " + course["takeaways_label"], body))
 
-            selected = data["topics"][slug]["test_examples"]
-            if len(set(selected)) != len(selected):
-                raise ValueError(f"Duplicate test example in {slug}")
+            selected = data["topics"][slug]["test_types"]
+            identities = [item["slug"] for item in selected]
+            if len(set(identities)) != len(identities):
+                raise ValueError(f"Duplicate test type in {slug}")
             test_rows = []
-            for number in selected:
-                if not 1 <= number <= len(planned):
-                    raise ValueError(f"Invalid test example in {slug}: {number}")
-                purpose, question, response = planned[number - 1]
+            for question_type in selected:
                 test_rows.append(
-                    f'<li data-source-example="{number}"><h3>{purpose}</h3>'
-                    f'<div class="question">{question}</div>{answer(response)}</li>'
+                    '<li>' + test_type_html(question_type, planned, topic["test_questions_file"], topic["plan_file"], 3) + '</li>'
                 )
             body = header(course, unit, topic, topic["test_questions_file"], "Potential Test Questions")
             body += (
                 '\n<section aria-labelledby="test-questions"><h2 id="test-questions">Potential Test Questions</h2>'
-                '<p>These questions illustrate ways this topic could be assessed. '
-                'Try each question before opening its answer.</p>'
+                '<p>Each question type includes its problem specifications and example questions. '
+                'Try the examples before opening their answers.</p>'
                 '<ol class="question-list test-questions">' + "\n".join(test_rows) + '</ol></section>'
             )
             write(topic["test_questions_file"], document(topic["test_questions_file"], topic["name"] + " · Potential Test Questions", body))

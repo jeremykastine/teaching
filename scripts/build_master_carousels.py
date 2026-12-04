@@ -5,6 +5,7 @@ from pathlib import Path
 import json
 import posixpath
 import re
+from build_math101_planning import examples, lecture_review_html
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -12,10 +13,15 @@ ROOT = Path(__file__).resolve().parents[1]
 def prepare_carousels(registry):
     count = 0
     for course in registry["courses"].values():
+        review_data = (
+            json.loads((ROOT / course["planning_questions"]).read_text(encoding="utf-8"))
+            if "planning_questions" in course else None
+        )
         for unit in course["units"]:
             for topic in unit["topics"]:
                 path = ROOT / topic["file"]
                 text = path.read_text(encoding="utf-8")
+                text = re.sub(r'\n?<!-- lecture-review-start -->.*?<!-- lecture-review-end -->\n?', "", text, flags=re.S)
                 problems = len(re.findall(r'class="problem-statement"', text))
                 solutions = len(re.findall(r'class="solution-panel(?: solution-visible)?"', text))
                 if not problems or problems != solutions:
@@ -39,6 +45,11 @@ def prepare_carousels(registry):
                     )
                     if replacements != 1:
                         raise ValueError(f"Missing MathJax script in {topic['file']}")
+                if review_data:
+                    plan = (ROOT / topic["plan_file"]).read_text(encoding="utf-8")
+                    article = re.search(r'<article\b.*?</article>', plan, re.S)[0]
+                    review = lecture_review_html(course, topic, review_data["topics"][topic["slug"]], examples(article))
+                    text = text.replace("</main>", "\n" + review + "\n</main>")
                 path.write_text(text, encoding="utf-8")
                 count += 1
     return count

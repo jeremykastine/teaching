@@ -46,10 +46,11 @@
   let overviewNumber = 0;
   let pending = [];
 
-  function slide(kind, label) {
+  function slide(kind, label, part = "lecture") {
     const node = element("section", "lecture-slide");
     node.dataset.slideKind = kind;
     node.dataset.slideLabel = label;
+    node.dataset.lecturePart = part;
     node.setAttribute("role", "group");
     node.setAttribute("aria-roledescription", "slide");
     node.hidden = true;
@@ -60,7 +61,8 @@
   }
 
   function flushOverview() {
-    if (!pending.some(node => node.nodeType === Node.ELEMENT_NODE || node.textContent.trim())) {
+    if (!pending.some(node => node.nodeType === Node.ELEMENT_NODE
+        || (node.nodeType === Node.TEXT_NODE && node.textContent.trim()))) {
       pending = [];
       return;
     }
@@ -70,6 +72,31 @@
     const panel = slide("overview", label);
     panel.append(...pending);
     pending = [];
+  }
+
+  function addExample(node, number, part = "lecture") {
+    const solution = node.querySelector(".solution-panel");
+    const problem = node.querySelector(".problem-statement");
+    if (!problem || !solution) throw new Error("A lecture example has no paired problem and solution");
+    const questionLabel = part === "takeaways" ? "Essential Takeaway " + number : "Problem " + number;
+    const solutionLabel = part === "takeaways" ? questionLabel + " · Answer" : "Solution " + number;
+    const questionSlide = slide("problem", questionLabel, part);
+    if (node.id) questionSlide.id = node.id;
+    for (const child of [...node.childNodes]) {
+      if (child !== solution) questionSlide.append(child);
+    }
+    const solutionSlide = slide("solution", solutionLabel, part);
+    const context = element("div", "solution-context");
+    for (const child of [...questionSlide.children]) {
+      if (!child.classList.contains("slide-label")) {
+        context.append(copyContext(child, part + "-solution-" + number + "-"));
+      }
+    }
+    solution.classList.add("solution-visible");
+    solution.removeAttribute("style");
+    solutionSlide.append(context, solution);
+    node.remove();
+    return questionSlide;
   }
 
   const heading = main.querySelector("h1");
@@ -83,6 +110,24 @@
     if (!contentStarted) continue;
     if (node.matches?.("nav.bottom-nav,footer")) {
       flushOverview();
+      if (node.matches("nav.bottom-nav")) node.remove();
+      continue;
+    }
+    if (node.matches?.(".lecture-review")) {
+      flushOverview();
+      const before = slides.length;
+      if (node.dataset.reviewKind === "takeaways") {
+        [...node.querySelectorAll(".takeaway-example")].forEach((example, index) => {
+          addExample(example, index + 1, "takeaways");
+        });
+      } else if (node.dataset.reviewKind === "test-types") {
+        [...node.querySelectorAll(".potential-test-type")].forEach((type, index) => {
+          const panel = slide("test-type", "Test Type " + (index + 1) + " · " + type.querySelector("h2").textContent, "test-types");
+          panel.append(type);
+        });
+      }
+      if (slides.length > before) slides[before].id = node.id;
+      node.remove();
       continue;
     }
     if (!node.matches?.(".worked-example")) {
@@ -91,25 +136,7 @@
     }
     flushOverview();
     problemNumber += 1;
-    const solution = node.querySelector(".solution-panel");
-    const problem = node.querySelector(".problem-statement");
-    if (!problem || !solution) throw new Error("A lecture example has no paired problem and solution");
-    const questionSlide = slide("problem", "Problem " + problemNumber);
-    if (node.id) questionSlide.id = node.id;
-    for (const child of [...node.childNodes]) {
-      if (child !== solution) questionSlide.append(child);
-    }
-    const solutionSlide = slide("solution", "Solution " + problemNumber);
-    const context = element("div", "solution-context");
-    for (const child of [...questionSlide.children]) {
-      if (!child.classList.contains("slide-label")) {
-        context.append(copyContext(child, "solution-" + problemNumber + "-"));
-      }
-    }
-    solution.classList.add("solution-visible");
-    solution.removeAttribute("style");
-    solutionSlide.append(context, solution);
-    node.remove();
+    addExample(node, problemNumber);
   }
   flushOverview();
   if (!slides.length) return;
@@ -120,26 +147,39 @@
   status.setAttribute("aria-atomic", "true");
   const select = element("select", "slide-select");
   select.setAttribute("aria-label", "Jump to slide");
+  const groupNames = {"lecture":"Lecture", "takeaways":"Essential Takeaways", "test-types":"Potential Test Questions"};
+  const groups = new Map();
   slides.forEach((panel, index) => {
     panel.setAttribute("aria-label", (index + 1) + " of " + slides.length + ": " + panel.dataset.slideLabel);
     const option = element("option", "", (index + 1) + " · " + panel.dataset.slideLabel);
     option.value = String(index);
-    select.append(option);
+    const part = panel.dataset.lecturePart;
+    if (!groups.has(part)) {
+      const group = element("optgroup");
+      group.label = groupNames[part];
+      groups.set(part, group);
+      select.append(group);
+    }
+    groups.get(part).append(option);
   });
   const buttons = [];
-  function controls(bottom = false) {
-    const bar = element("div", bottom ? "carousel-controls bottom-controls" : "carousel-controls");
+  function controls() {
+    let bar = main.querySelector("nav.topic-nav");
+    if (!bar) {
+      bar = element("nav");
+      main.prepend(bar);
+    }
+    bar.className = "topic-nav lecture-topbar";
     const previous = element("button", "carousel-previous", "Previous");
     const next = element("button", "carousel-next", "Next");
     for (const button of [previous, next]) {
       button.type = "button";
       button.setAttribute("aria-controls", stage.id);
     }
-    previous.addEventListener("click", () => show(current - 1, true, bottom));
-    next.addEventListener("click", () => show(current + 1, true, bottom));
+    previous.addEventListener("click", () => show(current - 1, true, true));
+    next.addEventListener("click", () => show(current + 1, true, true));
     buttons.push({previous, next});
-    bar.append(previous, next);
-    if (!bottom) bar.append(select);
+    bar.append(previous, select, next, status);
     return bar;
   }
   function show(index, updateHash = true, scroll = false) {
@@ -150,11 +190,14 @@
     for (const {previous, next} of buttons) {
       previous.disabled = current === 0;
       next.disabled = current === slides.length - 1;
-      const nextKind = slides[current + 1]?.dataset.slideKind;
-      next.textContent = nextKind ? "Next: " + (nextKind === "overview" ? "key ideas" : nextKind) : "Next";
+      next.title = current < slides.length - 1 ? "Next: " + slides[current + 1].dataset.slideLabel : "End of lecture";
     }
     if (updateHash) history.replaceState(null, "", "#slide-" + (current + 1));
-    if (scroll) carousel.scrollIntoView({block:"start"});
+    if (scroll) {
+      const bar = main.querySelector(".lecture-topbar");
+      if (bar.getBoundingClientRect().bottom < heading.getBoundingClientRect().bottom) return;
+      carousel.scrollIntoView({block:"start"});
+    }
   }
   select.addEventListener("change", () => show(Number(select.value)));
   main.addEventListener("keydown", event => {
@@ -166,7 +209,8 @@
       show(moves[event.key]);
     }
   });
-  carousel.append(controls(), status, stage, controls(true));
+  controls();
+  carousel.append(stage);
   const bottomNav = main.querySelector("nav.bottom-nav,footer");
   main.insertBefore(carousel, bottomNav || null);
   main.dataset.carouselReady = "true";

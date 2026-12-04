@@ -74,8 +74,16 @@ def verify(inventory=None, browser=False, browser_executable=None):
             assert takeaways.count("details", "answer-reveal") == len(questions["topics"][topic["slug"]]["takeaways"])
             totals["essential takeaways"] += takeaways.count("details", "answer-reveal")
             candidates = Page((ROOT / topic["test_questions_file"]).read_text())
-            assert candidates.count("details", "answer-reveal") == len(questions["topics"][topic["slug"]]["test_examples"])
-            totals["potential test questions"] += candidates.count("details", "answer-reveal")
+            types = questions["topics"][topic["slug"]]["test_types"]
+            assert candidates.count(class_name="potential-test-type") == len(types)
+            assert candidates.count("details", "answer-reveal") == sum(len(t["examples"]) for t in types)
+            totals["potential test types"] += len(types)
+            note = Page((ROOT / topic["file"]).read_text())
+            assert note.count(class_name="takeaway-example") == len(questions["topics"][topic["slug"]]["takeaways"])
+            assert note.count(class_name="potential-test-type") == len(types)
+            markup = (ROOT / topic["file"]).read_text()
+            assert markup.index('id="essential-takeaways"') < markup.index('id="potential-test-questions"')
+            assert markup.index('id="essential-takeaways"') > markup.rindex('class="worked-example"', 0, markup.index('id="essential-takeaways"'))
     for name in notes:
         text = (ROOT / name).read_text()
         page = Page(text)
@@ -84,6 +92,8 @@ def verify(inventory=None, browser=False, browser_executable=None):
         assert count == page.count(class_name="solution-visible"), name
         assert "data-lecture-carousel" in text and "lecture-carousel.js" in text, name
         assert "/solutions.js" not in text and "Double-click or double-tap" not in text, name
+        nav = re.search(r'<nav class="topic-nav"[^>]*>(.*?)</nav>', text, re.S)[1]
+        assert nav.count("<a ") == 1 and ">All Topics</a>" in nav, name
         notes_counts[name] = count
         totals["lecture examples"] += count
     parsed = {name: Page((ROOT / name).read_text()) for name in pages}

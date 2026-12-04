@@ -1,13 +1,7 @@
 {
-  "description": "Basic recall and quick checks for each master topic, plus one-based selections from that topic's planned examples for potential test questions.",
+  "description": "Essential Takeaways and potential test-question types, with authoring specifications and one-based references to planned examples.",
   "topics": {
     "combining-like-terms-distribution-and-polynomial-products": {
-      "test_examples": [
-        2,
-        5,
-        6,
-        8
-      ],
       "takeaways": [
         {
           "kind": "Concept",
@@ -34,15 +28,59 @@
           "question": "Is \\((a+b)^2=a^2+b^2\\) an identity? State the correct identity.",
           "answer": "No. \\((a+b)^2=a^2+2ab+b^2\\)."
         }
+      ],
+      "test_types": [
+        {
+          "slug": "subtract-an-entire-polynomial",
+          "name": "Subtract an entire polynomial",
+          "specifications": [
+            "Give two polynomials of degree at most four, with an overall subtraction between them.",
+            "Include missing powers and both positive and negative coefficients so signs must be handled across the entire second polynomial.",
+            "Ask for one simplified polynomial, with like terms combined and powers in descending order."
+          ],
+          "examples": [
+            2
+          ]
+        },
+        {
+          "slug": "multiply-two-binomials",
+          "name": "Multiply two binomials",
+          "specifications": [
+            "Give two linear binomials with small integer coefficients.",
+            "Use nonzero constant terms and coefficients that require distribution rather than an immediate difference-of-squares shortcut.",
+            "Ask for the expanded polynomial with like terms combined."
+          ],
+          "examples": [
+            5
+          ]
+        },
+        {
+          "slug": "recognize-the-middle-term-of-a-square",
+          "name": "Recognize the middle term of a square",
+          "specifications": [
+            "Give the square of a linear binomial with small integer coefficients.",
+            "Vary the sign of the constant term and allow a leading coefficient greater than one.",
+            "Ask for an expanded quadratic, including the correct middle term."
+          ],
+          "examples": [
+            6
+          ]
+        },
+        {
+          "slug": "distribute-across-a-polynomial-of-higher-degree",
+          "name": "Distribute across a polynomial of higher degree",
+          "specifications": [
+            "Give a linear binomial multiplied by a quadratic trinomial.",
+            "Keep coefficients small and choose terms that combine after distribution.",
+            "Ask for the expanded cubic in descending powers."
+          ],
+          "examples": [
+            8
+          ]
+        }
       ]
     },
     "factoring-and-polynomial-division": {
-      "test_examples": [
-        1,
-        3,
-        5,
-        8
-      ],
       "takeaways": [
         {
           "kind": "Procedure",
@@ -69,15 +107,59 @@
           "question": "How do you check a proposed quotient and remainder?",
           "answer": "Multiply the divisor by the quotient and add the remainder; the result must equal the dividend."
         }
+      ],
+      "test_types": [
+        {
+          "slug": "factor-the-gcf-before-other-patterns",
+          "name": "Factor the GCF before other patterns",
+          "specifications": [
+            "Give a cubic with a nontrivial greatest common factor and a factorable quadratic remaining after that factor is removed.",
+            "Limit the remaining quadratic to a small factor-pair search.",
+            "Ask for a complete factorization over the real numbers."
+          ],
+          "examples": [
+            1
+          ]
+        },
+        {
+          "slug": "factor-a-nonmonic-trinomial",
+          "name": "Factor a nonmonic trinomial",
+          "specifications": [
+            "Give a primitive nonmonic quadratic with small integer coefficients.",
+            "Ensure it factors into two integer-coefficient linear factors without a large search.",
+            "Ask for the factored form."
+          ],
+          "examples": [
+            3
+          ]
+        },
+        {
+          "slug": "factor-a-cubic-by-grouping",
+          "name": "Factor a cubic by grouping",
+          "specifications": [
+            "Give a four-term cubic that factors by grouping into a common binomial and a difference of squares.",
+            "Use integer coefficients and small square factors.",
+            "Ask for a complete factorization into real linear factors."
+          ],
+          "examples": [
+            5
+          ]
+        },
+        {
+          "slug": "handle-a-nonmonic-linear-divisor",
+          "name": "Handle a nonmonic linear divisor",
+          "specifications": [
+            "Give a cubic and a nonmonic linear divisor, both with integer coefficients.",
+            "Choose an integer-coefficient quotient and a small nonzero constant remainder; missing powers may occur.",
+            "Ask for the quotient and remainder as final outputs."
+          ],
+          "examples": [
+            8
+          ]
+        }
       ]
     },
     "quadratic-equations-by-factoring-and-formula": {
-      "test_examples": [
-        2,
-        5,
-        6,
-        8
-      ],
       "takeaways": [
         {
           "kind": "Concept",
@@ -104,15 +186,59 @@
           "question": "Solve \\((x-1)^2=4\\).",
           "answer": "\\(x=-1,3\\)."
         }
+      ],
+      "test_types": [
+        {
+          "slug": "rearrange-and-retain-the-zero-root",
+          "name": "Rearrange and retain the zero root",
+          "specifications": [
+            "Give a quadratic equation with terms on both sides and no constant term after rearrangement.",
+            "Ensure zero is a solution and the other solution is an integer or simple fraction.",
+            "Ask for the complete real solution set."
+          ],
+          "examples": [
+            2
+          ]
+        },
+        {
+          "slug": "take-both-square-roots",
+          "name": "Take both square roots",
+          "specifications": [
+            "Give an equation in the form \\(a(x-h)^2=k\\), with a positive value of \\(k/a\\).",
+            "Use a small perfect square or a simple nonsquare so both real roots can be written exactly.",
+            "Ask for both real solutions, simplified."
+          ],
+          "examples": [
+            5
+          ]
+        },
+        {
+          "slug": "use-the-quadratic-formula-with-a-nonsquare-discriminant",
+          "name": "Use the quadratic formula with a nonsquare discriminant",
+          "specifications": [
+            "Give a quadratic with small integer coefficients and a positive nonsquare discriminant.",
+            "Keep radical simplification manageable with a basic calculator.",
+            "Ask for both exact real solutions."
+          ],
+          "examples": [
+            6
+          ]
+        },
+        {
+          "slug": "recognize-no-real-solution",
+          "name": "Recognize no real solution",
+          "specifications": [
+            "Give a quadratic with small integer coefficients and a negative discriminant.",
+            "Keep the discriminant easy to calculate; complex arithmetic is outside this course's scope.",
+            "Ask for the real solution set; the discriminant may be a separate requested output."
+          ],
+          "examples": [
+            8
+          ]
+        }
       ]
     },
     "solving-cubic-polynomials-using-the-rational-root-theorem": {
-      "test_examples": [
-        1,
-        4,
-        5,
-        7
-      ],
       "takeaways": [
         {
           "kind": "Concept",
@@ -139,15 +265,59 @@
           "question": "After dividing a cubic by a confirmed linear factor, how do you find its remaining real zeros?",
           "answer": "Solve the quadratic quotient by factoring or the quadratic formula; keep all real zeros and record repeated roots."
         }
+      ],
+      "test_types": [
+        {
+          "slug": "generate-rational-candidates",
+          "name": "Generate rational candidates",
+          "specifications": [
+            "Give an integer-coefficient cubic with nonzero leading and constant coefficients.",
+            "Choose coefficients with a short list of distinct rational candidates, including fractional candidates when the leading coefficient permits them.",
+            "Ask for all possible rational zeros, with duplicate candidates removed."
+          ],
+          "examples": [
+            1
+          ]
+        },
+        {
+          "slug": "divide-out-a-given-factor",
+          "name": "Divide out a given factor",
+          "specifications": [
+            "Give an integer-coefficient cubic and identify one genuine linear factor.",
+            "Choose the remaining quadratic to factor with small integers.",
+            "Ask for every real zero."
+          ],
+          "examples": [
+            4
+          ]
+        },
+        {
+          "slug": "find-a-fractional-rational-zero",
+          "name": "Find a fractional rational zero",
+          "specifications": [
+            "Give an integer-coefficient cubic with a simple noninteger rational zero.",
+            "Choose a quadratic quotient with real roots expressible by small exact radicals.",
+            "Ask for all real zeros, using simplified fractions and radicals."
+          ],
+          "examples": [
+            5
+          ]
+        },
+        {
+          "slug": "stop-at-an-irreducible-real-quadratic",
+          "name": "Stop at an irreducible real quadratic",
+          "specifications": [
+            "Give a cubic with one easily checked rational zero and a quadratic quotient having no real zeros.",
+            "Keep the candidate list and quadratic discriminant small.",
+            "Ask for all real zeros only."
+          ],
+          "examples": [
+            7
+          ]
+        }
       ]
     },
     "linear-functions": {
-      "test_examples": [
-        2,
-        4,
-        7,
-        8
-      ],
       "takeaways": [
         {
           "kind": "Concept",
@@ -174,15 +344,59 @@
           "question": "Solve \\(y=x+1\\) and \\(x+y=5\\).",
           "answer": "\\((x,y)=(2,3)\\)."
         }
+      ],
+      "test_types": [
+        {
+          "slug": "write-a-line-from-two-points",
+          "name": "Write a line from two points",
+          "specifications": [
+            "Give two distinct points with different x-coordinates.",
+            "Use integer coordinates that produce an integer or simple fractional slope and manageable intercepts.",
+            "Ask for the line's slope, its equation in \\(y=mx+b\\) form, and any specified intercepts."
+          ],
+          "examples": [
+            2
+          ]
+        },
+        {
+          "slug": "read-an-equation-from-a-supplied-graph",
+          "name": "Read an equation from a supplied graph",
+          "specifications": [
+            "Supply an actual line graph with two clearly readable points, preferably including its y-intercept.",
+            "Use a grid and exact coordinates supporting a small rise/run ratio.",
+            "Ask for the equation in \\(y=mx+b\\) form."
+          ],
+          "examples": [
+            4
+          ]
+        },
+        {
+          "slug": "use-elimination-and-recognize-exceptional-systems",
+          "name": "Use elimination and recognize exceptional systems",
+          "specifications": [
+            "Give short two-variable linear systems with small integer coefficients.",
+            "Across examples include a unique solution, parallel distinct lines, and equivalent equations; keep the unique solution exact and simple.",
+            "Ask for each solution set, including no solution or infinitely many solutions when appropriate."
+          ],
+          "examples": [
+            7
+          ]
+        },
+        {
+          "slug": "solve-a-compound-inequality-including-sign-reversal",
+          "name": "Solve a compound inequality, including sign reversal",
+          "specifications": [
+            "Give a compound linear inequality with at most one short distribution or isolation step.",
+            "Include a negative coefficient in some variants and vary strict versus inclusive endpoints.",
+            "Ask for the solution set in interval notation."
+          ],
+          "examples": [
+            8
+          ]
+        }
       ]
     },
     "quadratic-functions": {
-      "test_examples": [
-        1,
-        2,
-        6,
-        7
-      ],
       "takeaways": [
         {
           "kind": "Concept",
@@ -209,15 +423,59 @@
           "question": "Give the zeros of \\(y=(x-1)(x+2)\\).",
           "answer": "\\(x=1,-2\\)."
         }
+      ],
+      "test_types": [
+        {
+          "slug": "read-vertex-form-and-intercepts",
+          "name": "Read vertex form and intercepts",
+          "specifications": [
+            "Give a quadratic in vertex form \\(y=a(x-h)^2+k\\).",
+            "Choose parameters so intercepts and the range can be found exactly without extensive arithmetic.",
+            "Ask for the vertex, axis of symmetry, intercepts, and range."
+          ],
+          "examples": [
+            1
+          ]
+        },
+        {
+          "slug": "rewrite-standard-form-without-a-separate-completing-square-algorithm",
+          "name": "Rewrite standard form without a separate completing-square algorithm",
+          "specifications": [
+            "Give a quadratic in standard form with small integer coefficients.",
+            "Choose an integer or simple fractional vertex; the vertex formula and expansion suffice to verify vertex form.",
+            "Ask for vertex form, the vertex, and the range."
+          ],
+          "examples": [
+            2
+          ]
+        },
+        {
+          "slug": "write-a-quadratic-from-a-supplied-graph",
+          "name": "Write a quadratic from a supplied graph",
+          "specifications": [
+            "Supply an actual parabola graph with its vertex and one additional point clearly marked.",
+            "Use coordinates that give a small integer or simple fractional vertical multiplier.",
+            "Ask for the equation in vertex form."
+          ],
+          "examples": [
+            6
+          ]
+        },
+        {
+          "slug": "solve-a-line-parabola-system",
+          "name": "Solve a line–parabola system",
+          "specifications": [
+            "Give one quadratic and one line, written as equations in \\(x\\) and \\(y\\).",
+            "Choose two real intersections with small exact coordinates; related examples may have one or no intersection.",
+            "Ask for all intersection points as ordered pairs."
+          ],
+          "examples": [
+            7
+          ]
+        }
       ]
     },
     "polynomial-functions": {
-      "test_examples": [
-        1,
-        4,
-        5,
-        6
-      ],
       "takeaways": [
         {
           "kind": "Concept",
@@ -244,15 +502,59 @@
           "question": "Give the zeros and multiplicities of \\(y=(x+1)^2(x-3)\\).",
           "answer": "\\(-1\\) has multiplicity \\(2\\); \\(3\\) has multiplicity \\(1\\)."
         }
+      ],
+      "test_types": [
+        {
+          "slug": "recognize-polynomials-and-leading-terms",
+          "name": "Recognize polynomials and leading terms",
+          "specifications": [
+            "Give a short mixture of polynomial expressions and expressions with a fractional or negative variable exponent.",
+            "Include a polynomial written out of descending order.",
+            "Ask which expressions are polynomials and give each polynomial's degree and leading coefficient."
+          ],
+          "examples": [
+            1
+          ]
+        },
+        {
+          "slug": "recognize-a-flattened-crossing",
+          "name": "Recognize a flattened crossing",
+          "specifications": [
+            "Give a polynomial in factored form with an odd repeated real factor and an even repeated real factor.",
+            "Keep factors linear with small integer zeros.",
+            "Ask for degree, leading term, zeros and multiplicities, and crossing or touching behavior."
+          ],
+          "examples": [
+            4
+          ]
+        },
+        {
+          "slug": "construct-a-polynomial-from-an-actual-graph",
+          "name": "Construct a polynomial from an actual graph",
+          "specifications": [
+            "Supply an actual polynomial graph showing real zeros, crossing or touching behavior, and one nonzero point.",
+            "State the intended degree so the factor multiplicities and scale determine a unique equation.",
+            "Ask for a factored equation and end behavior."
+          ],
+          "examples": [
+            5
+          ]
+        },
+        {
+          "slug": "construct-with-a-different-degree-and-scale",
+          "name": "Construct with a different degree and scale",
+          "specifications": [
+            "Give the zeros, crossing or touching behavior, and one nonzero point of a least-degree polynomial.",
+            "Use distinct small integer zeros and a scale factor that is an integer or simple fraction.",
+            "Ask for a factored equation of the least possible degree."
+          ],
+          "examples": [
+            6
+          ]
+        }
       ]
     },
     "rational-zeros-holes-and-vertical-asymptotes": {
-      "test_examples": [
-        3,
-        4,
-        5,
-        8
-      ],
       "takeaways": [
         {
           "kind": "Procedure",
@@ -279,15 +581,59 @@
           "question": "For \\(y=(x-2)/(x+1)\\), give the zero and vertical asymptote.",
           "answer": "Zero \\(x=2\\); vertical asymptote \\(x=-1\\)."
         }
+      ],
+      "test_types": [
+        {
+          "slug": "divide-and-exclude-zeros-of-the-divisor",
+          "name": "Divide and exclude zeros of the divisor",
+          "specifications": [
+            "Give a division of two rational expressions requiring manageable polynomial factorization.",
+            "Include a cancellation and a zero of the original divisor that must remain excluded.",
+            "Ask for the simplified expression and every original excluded input."
+          ],
+          "examples": [
+            3
+          ]
+        },
+        {
+          "slug": "add-and-subtract-with-unlike-denominators",
+          "name": "Add and subtract with unlike denominators",
+          "specifications": [
+            "Give a sum or difference of two rational expressions with related linear-factor denominators.",
+            "Keep the least common denominator short and avoid a difficult final nonmonic factorization.",
+            "Ask for a single simplified rational expression and all original excluded inputs."
+          ],
+          "examples": [
+            4
+          ]
+        },
+        {
+          "slug": "separate-a-hole-an-asymptote-and-a-zero",
+          "name": "Separate a hole, an asymptote, and a zero",
+          "specifications": [
+            "Give a factored rational function containing a canceled linear factor and an uncanceled denominator factor.",
+            "Choose coefficients that make the hole and intercepts easy to evaluate exactly.",
+            "Ask for the original domain, hole coordinates, vertical asymptote, and intercepts."
+          ],
+          "examples": [
+            5
+          ]
+        },
+        {
+          "slug": "clear-denominators-solve-and-reject-an-excluded-result",
+          "name": "Clear denominators, solve, and reject an excluded result",
+          "specifications": [
+            "Give a short rational equation with related denominators.",
+            "Choose algebraic candidates that are all excluded by the original equation, and keep the resulting equation readily factorable.",
+            "Ask for original restrictions and the valid real solution set."
+          ],
+          "examples": [
+            8
+          ]
+        }
       ]
     },
     "rational-end-behavior-and-asymptotes": {
-      "test_examples": [
-        2,
-        3,
-        7,
-        8
-      ],
       "takeaways": [
         {
           "kind": "Concept",
@@ -314,15 +660,59 @@
           "question": "After clearing denominators in a rational equation, what must you check?",
           "answer": "Reject any candidate excluded by the original denominators; verify retained candidates in the original equation."
         }
+      ],
+      "test_types": [
+        {
+          "slug": "equal-degrees-use-the-ratio-of-leading-coefficients",
+          "name": "Equal degrees use the ratio of leading coefficients",
+          "specifications": [
+            "Give a rational function whose numerator and denominator have equal degree.",
+            "Allow a common factor so the original domain restrictions still matter after simplification.",
+            "Ask for the horizontal asymptote and original excluded inputs."
+          ],
+          "examples": [
+            2
+          ]
+        },
+        {
+          "slug": "find-a-slant-asymptote-by-division",
+          "name": "Find a slant asymptote by division",
+          "specifications": [
+            "Give a quadratic numerator divided by a linear denominator, with a nonzero remainder.",
+            "Choose a manageable linear quotient and exact intercepts.",
+            "Ask for the quotient, remainder, slant and vertical asymptotes, and specified intercepts."
+          ],
+          "examples": [
+            3
+          ]
+        },
+        {
+          "slug": "reject-a-zero-candidate-excluded-by-the-original-equation",
+          "name": "Reject a zero candidate excluded by the original equation",
+          "specifications": [
+            "Give a short rational equation that produces both a valid candidate and an excluded candidate after denominators are cleared.",
+            "Use related denominators and a small factorable polynomial.",
+            "Ask for the original excluded inputs and the valid solution set."
+          ],
+          "examples": [
+            7
+          ]
+        },
+        {
+          "slug": "recognize-an-identity-on-a-restricted-domain",
+          "name": "Recognize an identity on a restricted domain",
+          "specifications": [
+            "Give a rational equation that simplifies to an identity after a common factor is canceled.",
+            "Ensure at least one input is excluded by the original denominator.",
+            "Ask for the entire solution set with the original exclusion retained."
+          ],
+          "examples": [
+            8
+          ]
+        }
       ]
     },
     "diamonds-and-circles": {
-      "test_examples": [
-        3,
-        5,
-        7,
-        8
-      ],
       "takeaways": [
         {
           "kind": "Concept",
@@ -349,15 +739,59 @@
           "question": "How do you solve a system consisting of a line written as \\(y=mx+b\\) and a circle?",
           "answer": "Substitute \\(mx+b\\) for \\(y\\) in the circle, solve for \\(x\\), then find \\(y\\) for each real solution."
         }
+      ],
+      "test_types": [
+        {
+          "slug": "scale-and-translate-a-circle",
+          "name": "Scale and translate a circle",
+          "specifications": [
+            "Give a circle's center and positive radius.",
+            "Use small integer coordinates and radius.",
+            "Ask for its equation, domain, and range."
+          ],
+          "examples": [
+            3
+          ]
+        },
+        {
+          "slug": "write-an-equation-from-a-supplied-diamond-graph",
+          "name": "Write an equation from a supplied diamond graph",
+          "specifications": [
+            "Supply an actual axis-aligned diamond graph with all four vertices marked.",
+            "Choose integer center coordinates and small positive horizontal and vertical half-widths.",
+            "Ask for an equation using absolute values."
+          ],
+          "examples": [
+            5
+          ]
+        },
+        {
+          "slug": "solve-a-line-circle-system-with-two-intersections",
+          "name": "Solve a line–circle system with two intersections",
+          "specifications": [
+            "Give a circle and a line with two intersections.",
+            "Choose coefficients that produce a small factorable quadratic and exact coordinates.",
+            "Ask for all intersection points."
+          ],
+          "examples": [
+            7
+          ]
+        },
+        {
+          "slug": "recognize-tangency-and-no-intersection",
+          "name": "Recognize tangency and no intersection",
+          "specifications": [
+            "Give a circle and a line in configurations producing tangency or no intersection.",
+            "Use exact parameters, including a simple radical when needed, and state each system completely.",
+            "Ask for every real intersection point, or the empty set."
+          ],
+          "examples": [
+            8
+          ]
+        }
       ]
     },
     "quadratic-and-absolute-value-graphs": {
-      "test_examples": [
-        2,
-        4,
-        7,
-        8
-      ],
       "takeaways": [
         {
           "kind": "Concept",
@@ -384,15 +818,59 @@
           "question": "Solve \\(|x|\\le2\\) in interval notation.",
           "answer": "\\([-2,2]\\)."
         }
+      ],
+      "test_types": [
+        {
+          "slug": "reflect-and-stretch",
+          "name": "Reflect and stretch",
+          "specifications": [
+            "Give a translated absolute-value function with a negative vertical multiplier.",
+            "Use small integer parameters and manageable intercepts.",
+            "Ask for the graph, vertex, intercepts, domain, and range."
+          ],
+          "examples": [
+            2
+          ]
+        },
+        {
+          "slug": "write-an-absolute-value-equation-from-a-supplied-graph",
+          "name": "Write an absolute-value equation from a supplied graph",
+          "specifications": [
+            "Supply an actual V graph with its vertex and one additional point marked.",
+            "Choose coordinates giving a small integer vertical multiplier and simple exact zeros.",
+            "Ask for the absolute-value equation and its zeros."
+          ],
+          "examples": [
+            4
+          ]
+        },
+        {
+          "slug": "read-a-bounded-inequality-from-a-v",
+          "name": "Read a bounded inequality from a V",
+          "specifications": [
+            "Give an absolute-value inequality with a positive bound and a less-than or less-than-or-equal sign.",
+            "Allow one short isolation step and an inner linear expression with small coefficients.",
+            "Ask for the bounded solution interval, with correct endpoints."
+          ],
+          "examples": [
+            7
+          ]
+        },
+        {
+          "slug": "read-an-outside-inequality-from-a-v",
+          "name": "Read an outside inequality from a V",
+          "specifications": [
+            "Give an absolute-value inequality with a positive bound and a greater-than or greater-than-or-equal sign.",
+            "Use a short inner linear expression and manageable endpoints.",
+            "Ask for a union of two intervals with correct endpoint inclusion."
+          ],
+          "examples": [
+            8
+          ]
+        }
       ]
     },
     "square-root-cubic-cube-root-and-reciprocal-graphs": {
-      "test_examples": [
-        2,
-        5,
-        7,
-        8
-      ],
       "takeaways": [
         {
           "kind": "Concept",
@@ -419,15 +897,59 @@
           "question": "After isolating a square root and squaring an equation, what must you do with the candidates?",
           "answer": "Check them in the original equation; squaring may introduce extraneous candidates."
         }
+      ],
+      "test_types": [
+        {
+          "slug": "reflect-and-stretch-a-square-root-graph",
+          "name": "Reflect and stretch a square-root graph",
+          "specifications": [
+            "Give a translated square-root function with a negative vertical multiplier.",
+            "Choose a simple endpoint and an additional point with a perfect-square radicand.",
+            "Ask for a sketch, endpoint, one additional point, domain, and range."
+          ],
+          "examples": [
+            2
+          ]
+        },
+        {
+          "slug": "track-reciprocal-asymptotes-and-branches",
+          "name": "Track reciprocal asymptotes and branches",
+          "specifications": [
+            "Give a shifted reciprocal function \\(y=a/(x-h)+k\\), with \\(a\\ne0\\).",
+            "Use small integer parameters and simple points on both branches.",
+            "Ask for both asymptotes, domain, range, and one point on each branch."
+          ],
+          "examples": [
+            5
+          ]
+        },
+        {
+          "slug": "solve-one-radical-and-reject-an-extraneous-candidate",
+          "name": "Solve one radical and reject an extraneous candidate",
+          "specifications": [
+            "Give an equation with one square root that becomes a small factorable quadratic after squaring.",
+            "Choose exactly one valid real solution and at least one extraneous algebraic candidate.",
+            "Ask for the valid real solution set."
+          ],
+          "examples": [
+            7
+          ]
+        },
+        {
+          "slug": "solve-one-radical-with-two-valid-candidates",
+          "name": "Solve one radical with two valid candidates",
+          "specifications": [
+            "Give an equation with one square root that becomes a small factorable quadratic after squaring.",
+            "Choose two algebraic candidates that both satisfy the original equation.",
+            "Ask for both valid real solutions."
+          ],
+          "examples": [
+            8
+          ]
+        }
       ]
     },
     "function-notation-inputs-and-outputs": {
-      "test_examples": [
-        3,
-        5,
-        6,
-        9
-      ],
       "takeaways": [
         {
           "kind": "Concept",
@@ -454,15 +976,59 @@
           "question": "Give the domain of \\(f(x)=1/(x-4)\\).",
           "answer": "\\(\\mathbb R\\setminus\\{4\\}\\)."
         }
+      ],
+      "test_types": [
+        {
+          "slug": "substitute-expressions-as-inputs",
+          "name": "Substitute expressions as inputs",
+          "specifications": [
+            "Give a short quadratic rule and symbolic inputs such as \\(a+h\\) or \\(2a\\).",
+            "Use small integer coefficients and at most one binomial square per input.",
+            "Ask for the simplified output expression for each input."
+          ],
+          "examples": [
+            3
+          ]
+        },
+        {
+          "slug": "read-open-and-closed-endpoints-from-an-actual-graph",
+          "name": "Read open and closed endpoints from an actual graph",
+          "specifications": [
+            "Supply an actual graph with clearly marked open and closed endpoints and exact coordinates.",
+            "Use a few line segments so specified outputs and level sets can be read exactly.",
+            "Ask for a specified function value, all inputs giving a specified output, domain, and range."
+          ],
+          "examples": [
+            5
+          ]
+        },
+        {
+          "slug": "determine-restrictions-from-formulas",
+          "name": "Determine restrictions from formulas",
+          "specifications": [
+            "Give simple formulas containing a denominator, an even radical, or both.",
+            "Keep restrictions linear so their intersection can be expressed easily.",
+            "Ask for each real domain in interval or set notation."
+          ],
+          "examples": [
+            6
+          ]
+        },
+        {
+          "slug": "distinguish-a-restricted-function-from-its-unrestricted-formula",
+          "name": "Distinguish a restricted function from its unrestricted formula",
+          "specifications": [
+            "Give a familiar function with an explicitly restricted interval domain.",
+            "Choose a restriction that changes its range and excludes a solution of the unrestricted formula.",
+            "Ask for the restricted range and the allowed inputs giving a specified output."
+          ],
+          "examples": [
+            9
+          ]
+        }
       ]
     },
     "combining-and-composing-functions": {
-      "test_examples": [
-        1,
-        3,
-        5,
-        6
-      ],
       "takeaways": [
         {
           "kind": "Concept",
@@ -489,15 +1055,59 @@
           "question": "What conditions determine the domain of \\(f(g(x))\\)?",
           "answer": "\\(x\\) must be in the domain of \\(g\\), and \\(g(x)\\) must be in the domain of \\(f\\)."
         }
+      ],
+      "test_types": [
+        {
+          "slug": "add-subtract-multiply-and-divide-outputs",
+          "name": "Add, subtract, multiply, and divide outputs",
+          "specifications": [
+            "Give two short polynomial functions.",
+            "Include sum, difference, product, and quotient variants; choose a quotient with a cancelable factor and an original excluded input.",
+            "Ask for the resulting rules and their domains."
+          ],
+          "examples": [
+            1
+          ]
+        },
+        {
+          "slug": "form-and-evaluate-a-composition",
+          "name": "Form and evaluate a composition",
+          "specifications": [
+            "Give an outer quadratic function and an inner linear function.",
+            "Use small integer coefficients and an input giving an exact value.",
+            "Ask for the simplified composition rule and a specified composition value."
+          ],
+          "examples": [
+            3
+          ]
+        },
+        {
+          "slug": "recognize-inside-and-outside-in-multiple-choice",
+          "name": "Recognize inside and outside in multiple choice",
+          "specifications": [
+            "Give a nested expression and four candidate inside/outside function pairs.",
+            "Make exactly one pair produce the target composition; distractors may reverse order or misplace constants.",
+            "Ask for the correct option only."
+          ],
+          "examples": [
+            5
+          ]
+        },
+        {
+          "slug": "impose-restrictions-before-simplifying",
+          "name": "Impose restrictions before simplifying",
+          "specifications": [
+            "Give an outer reciprocal function and an inner square-root function.",
+            "Choose a domain that must satisfy the radical restriction and exclude an input where the outer denominator is zero.",
+            "Ask for the composition rule and its full real domain."
+          ],
+          "examples": [
+            6
+          ]
+        }
       ]
     },
     "transformations-of-a-general-function": {
-      "test_examples": [
-        2,
-        4,
-        6,
-        8
-      ],
       "takeaways": [
         {
           "kind": "Concept",
@@ -524,15 +1134,59 @@
           "question": "If \\((2,5)\\) is on \\(f\\), give the corresponding point on \\(g(x)=f(2x)\\).",
           "answer": "\\((1,5)\\)."
         }
+      ],
+      "test_types": [
+        {
+          "slug": "recognize-translations-from-two-actual-graphs",
+          "name": "Recognize translations from two actual graphs",
+          "specifications": [
+            "Supply an asymmetric graph and a translated copy with readable corresponding points.",
+            "Use translations only in this type, and offer four plausible formulas with sign or direction distractors.",
+            "Ask for the formula relating the two graphs."
+          ],
+          "examples": [
+            2
+          ]
+        },
+        {
+          "slug": "recognize-vertical-scaling-reflection-from-graphs",
+          "name": "Recognize vertical scaling/reflection from graphs",
+          "specifications": [
+            "Supply an asymmetric graph and a vertically scaled or reflected copy.",
+            "Keep x-coordinates fixed and use an integer or simple fractional output multiplier; do not add translations.",
+            "Ask for the correct formula from four options."
+          ],
+          "examples": [
+            4
+          ]
+        },
+        {
+          "slug": "recognize-horizontal-scaling-reflection-from-graphs",
+          "name": "Recognize horizontal scaling/reflection from graphs",
+          "specifications": [
+            "Supply an asymmetric graph and a horizontally scaled or reflected copy.",
+            "Keep output values fixed, use readable corresponding inputs, and do not add translations.",
+            "Ask for the correct formula from four options."
+          ],
+          "examples": [
+            6
+          ]
+        },
+        {
+          "slug": "apply-horizontal-stretching-to-tabular-data",
+          "name": "Apply horizontal stretching to tabular data",
+          "specifications": [
+            "Supply a short complete table of input/output pairs and a horizontal-stretch rule.",
+            "Choose a simple positive stretch factor and retain all tabulated outputs.",
+            "Ask for the transformed input/output pairs."
+          ],
+          "examples": [
+            8
+          ]
+        }
       ]
     },
     "inverse-functions-and-restricted-domains": {
-      "test_examples": [
-        3,
-        5,
-        6,
-        8
-      ],
       "takeaways": [
         {
           "kind": "Concept",
@@ -559,15 +1213,59 @@
           "question": "Find the inverse of \\(f(x)=2x+3\\) on \\(\\mathbb R\\).",
           "answer": "\\(f^{-1}(x)=(x-3)/2\\), on \\(\\mathbb R\\)."
         }
+      ],
+      "test_types": [
+        {
+          "slug": "keep-a-bounded-original-domain",
+          "name": "Keep a bounded original domain",
+          "specifications": [
+            "Give a nonconstant linear function on a closed bounded interval.",
+            "Use parameters giving simple exact endpoint outputs and an easy inverse rule.",
+            "Ask for the inverse formula and its domain and range."
+          ],
+          "examples": [
+            3
+          ]
+        },
+        {
+          "slug": "distinguish-inverse-from-reciprocal",
+          "name": "Distinguish inverse from reciprocal",
+          "specifications": [
+            "Give a nonconstant linear function.",
+            "Choose a simple inverse formula and one excluded input for the reciprocal.",
+            "Ask separately for the inverse function and reciprocal function, including their domains."
+          ],
+          "examples": [
+            5
+          ]
+        },
+        {
+          "slug": "select-the-positive-square-root-branch",
+          "name": "Select the positive square-root branch",
+          "specifications": [
+            "Give a quadratic in vertex form restricted to the right-hand branch.",
+            "Use simple parameters and a stated domain that selects the positive square-root branch of the inverse.",
+            "Ask for the inverse rule, domain, and range."
+          ],
+          "examples": [
+            6
+          ]
+        },
+        {
+          "slug": "reflect-an-actual-graph-across-y-x",
+          "name": "Reflect an actual graph across y=x",
+          "specifications": [
+            "Supply an actual one-to-one piecewise-linear graph with marked closed endpoints and vertices.",
+            "Use a short sequence of exact points whose reflected coordinates are easy to read.",
+            "Ask for the inverse vertices in order and its domain and range."
+          ],
+          "examples": [
+            8
+          ]
+        }
       ]
     },
     "average-rate-of-change-and-local-function-behavior": {
-      "test_examples": [
-        3,
-        5,
-        6,
-        10
-      ],
       "takeaways": [
         {
           "kind": "Procedure",
@@ -594,15 +1292,59 @@
           "question": "What slope does the derivative describe, when it exists?",
           "answer": "The instantaneous slope approached by secant slopes as the second input approaches the first; graphically, the tangent slope."
         }
+      ],
+      "test_types": [
+        {
+          "slug": "use-unequal-input-spacing-in-tabular-data",
+          "name": "Use unequal input spacing in tabular data",
+          "specifications": [
+            "Supply exact function values at a few inputs with unequal spacing.",
+            "Choose differences that produce integers or simple fractional average rates.",
+            "Ask for average rates of change on specified intervals."
+          ],
+          "examples": [
+            3
+          ]
+        },
+        {
+          "slug": "partition-the-domain-into-increasing-decreasing-and-constant-portions",
+          "name": "Partition the domain into increasing, decreasing, and constant portions",
+          "specifications": [
+            "Supply a bounded piecewise-linear graph with rising, falling, and constant portions.",
+            "Clearly label breakpoints and endpoint inclusion; use at most four segments.",
+            "Ask for open intervals of increase, decrease, and constancy."
+          ],
+          "examples": [
+            5
+          ]
+        },
+        {
+          "slug": "distinguish-local-from-absolute-extrema-including-endpoints",
+          "name": "Distinguish local from absolute extrema, including endpoints",
+          "specifications": [
+            "Supply a bounded graph with clearly marked interior local extrema and endpoint absolute extrema.",
+            "Make the domain and endpoint inclusion explicit, and specify that local extrema refer to interior points.",
+            "Ask for the local and absolute extremum values and the inputs where they occur."
+          ],
+          "examples": [
+            6
+          ]
+        },
+        {
+          "slug": "approach-the-derivative-through-shrinking-secants",
+          "name": "Approach the derivative through shrinking secants",
+          "specifications": [
+            "Give a simple quadratic and a base input for an informal shrinking-secant comparison.",
+            "Use small exact nonzero increments from both sides; require no differentiation rules or formal limit proof.",
+            "Ask for the simplified difference quotient, specified secant slopes, the slope approached, and the tangent line."
+          ],
+          "examples": [
+            10
+          ]
+        }
       ]
     },
     "exponential-and-logarithmic-graphs": {
-      "test_examples": [
-        2,
-        4,
-        7,
-        8
-      ],
       "takeaways": [
         {
           "kind": "Concept",
@@ -629,15 +1371,59 @@
           "question": "Give the domain and vertical asymptote of \\(y=\\log_2(x-4)\\).",
           "answer": "Domain \\((4,\\infty)\\); vertical asymptote \\(x=4\\)."
         }
+      ],
+      "test_types": [
+        {
+          "slug": "match-four-actual-curves-by-coefficient-and-base",
+          "name": "Match four actual curves by coefficient and base",
+          "specifications": [
+            "Supply four actual exponential curves and four candidate formulas.",
+            "Vary positive output scale and growth versus decay so each curve is identified by its intercept and direction.",
+            "Ask for one complete curve-to-formula matching."
+          ],
+          "examples": [
+            2
+          ]
+        },
+        {
+          "slug": "translate-an-exponential-graph",
+          "name": "Translate an exponential graph",
+          "specifications": [
+            "Give an exponential function with a horizontal and vertical translation.",
+            "Use an integer base and parameters giving simple exact intercept values.",
+            "Ask for domain, range, horizontal asymptote, and intercepts."
+          ],
+          "examples": [
+            4
+          ]
+        },
+        {
+          "slug": "analyze-a-shifted-logarithm-exactly",
+          "name": "Analyze a shifted logarithm exactly",
+          "specifications": [
+            "Give a horizontally and vertically shifted logarithmic function with base greater than one.",
+            "Choose parameters giving a simple exact zero and a clear argument restriction.",
+            "Ask for domain, range, vertical asymptote, intercepts, and end behavior."
+          ],
+          "examples": [
+            7
+          ]
+        },
+        {
+          "slug": "track-a-reflected-log-domain-and-approach-direction",
+          "name": "Track a reflected log domain and approach direction",
+          "specifications": [
+            "Give a logarithmic function with a reflected input, such as \\(\\log_b(h-x)\\) for \\(b>1\\).",
+            "Use a small integer base and shift so intercepts remain exact.",
+            "Ask for domain, range, vertical asymptote, intercepts, and approach behavior."
+          ],
+          "examples": [
+            8
+          ]
+        }
       ]
     },
     "properties-of-exponents-and-logarithms": {
-      "test_examples": [
-        1,
-        4,
-        6,
-        8
-      ],
       "takeaways": [
         {
           "kind": "Concept",
@@ -664,15 +1450,59 @@
           "question": "Is there a logarithm rule that splits a sum inside the logarithm?",
           "answer": "No. In general, \\(\\log_b(M+N)\\ne\\log_b M+\\log_b N\\)."
         }
+      ],
+      "test_types": [
+        {
+          "slug": "use-negative-and-rational-exponents",
+          "name": "Use negative and rational exponents",
+          "specifications": [
+            "Give a short set of negative-exponent, rational-exponent, and radical expressions.",
+            "Use small perfect powers or a simple square-factor extraction; allow an unrestricted real variable under an even radical.",
+            "Ask for exact simplified values or expressions, including an absolute value where required."
+          ],
+          "examples": [
+            1
+          ]
+        },
+        {
+          "slug": "expand-a-product-quotient-and-power",
+          "name": "Expand a product, quotient, and power",
+          "specifications": [
+            "Give the logarithm of a product and quotient of powers.",
+            "State that variable factors are positive so expansion preserves the stated domain.",
+            "Ask for a sum and difference of logarithms with powers written as multipliers."
+          ],
+          "examples": [
+            4
+          ]
+        },
+        {
+          "slug": "condense-without-losing-the-original-domain",
+          "name": "Condense without losing the original domain",
+          "specifications": [
+            "Give a short linear combination of logarithms sharing the same base.",
+            "Include a variable argument and a shifted argument so the original domain must be retained.",
+            "Ask for one condensed logarithm and the original domain."
+          ],
+          "examples": [
+            6
+          ]
+        },
+        {
+          "slug": "use-power-and-change-of-base-properties-exactly",
+          "name": "Use power and change-of-base properties exactly",
+          "specifications": [
+            "Give an exact change-of-base or same-base logarithm ratio expression.",
+            "Choose powers of a common small integer when an exact numeric value is requested; otherwise allow a natural-log ratio.",
+            "Ask for the simplified exact value or equivalent natural-log expression."
+          ],
+          "examples": [
+            8
+          ]
+        }
       ]
     },
     "exponential-and-logarithmic-equations": {
-      "test_examples": [
-        1,
-        3,
-        8,
-        9
-      ],
       "takeaways": [
         {
           "kind": "Procedure",
@@ -698,6 +1528,56 @@
           "kind": "Procedure",
           "question": "How can you express the solution of \\(2^x=7\\) exactly?",
           "answer": "Take logarithms: \\(x=\\ln7/\\ln2\\)."
+        }
+      ],
+      "test_types": [
+        {
+          "slug": "rewrite-different-bases-as-powers-of-one-base",
+          "name": "Rewrite different bases as powers of one base",
+          "specifications": [
+            "Give an exponential equation with different bases that are powers of one small common base.",
+            "Use linear exponents and parameters producing an integer or simple fractional solution.",
+            "Ask for the exact real solution."
+          ],
+          "examples": [
+            1
+          ]
+        },
+        {
+          "slug": "write-an-exact-logarithmic-solution",
+          "name": "Write an exact logarithmic solution",
+          "specifications": [
+            "Give an equation with an isolated or readily isolated exponential expression.",
+            "Choose a positive target that need not be an exact power of the base; avoid numerical logarithm approximations.",
+            "Ask for the exact logarithmic solution."
+          ],
+          "examples": [
+            3
+          ]
+        },
+        {
+          "slug": "product-property-leading-to-a-quadratic-and-domain-rejection",
+          "name": "Product property leading to a quadratic and domain rejection",
+          "specifications": [
+            "Give a sum of two same-base logarithms that combines to produce a small factorable quadratic.",
+            "Choose original arguments that exclude one algebraic candidate.",
+            "Ask for the valid real solution set."
+          ],
+          "examples": [
+            8
+          ]
+        },
+        {
+          "slug": "power-property-and-domain-rejection",
+          "name": "Power property and domain rejection",
+          "specifications": [
+            "Give a logarithmic equation with a small integer multiplier on a logarithm.",
+            "Choose arguments so the resulting quadratic has one valid real solution and one candidate excluded by an original argument.",
+            "Ask for the valid real solution set."
+          ],
+          "examples": [
+            9
+          ]
         }
       ]
     }
