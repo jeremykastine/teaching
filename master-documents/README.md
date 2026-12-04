@@ -13,3 +13,7 @@ The builder regenerates the contents pages and synchronizes lesson headings, uni
 The older numbered lesson URLs are compatibility redirects. Link to descriptive lesson files and named plan anchors in new material.
 
 Problem and question numbers, homework-assignment numbers, test numbers, course numbers, and calendar labels remain available. This master-document policy does not renumber current-quarter courses.
+
+## Shared policies
+
+Attendance, absences, participation extra credit, and makeup oral quizzes are in `attendance-and-participation.html`. Grading and weekly homework check-ins are in `class-policies.html`. Keep these as separate policy documents and link both from the Master Documents section of the Teaching page.
