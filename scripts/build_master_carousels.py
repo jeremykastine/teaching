@@ -33,6 +33,13 @@ def prepare_carousels(registry):
                 text = re.sub(r'\s*style="color:#fff;background-color:#fff"', "", text)
                 if "data-lecture-carousel" not in text:
                     text = text.replace('<main class="lecture-notes">', '<main class="lecture-notes" data-lecture-carousel>')
+                if course["name"] == "MATH 101":
+                    text = text.replace('data-lecture-carousel>', 'data-lecture-carousel data-course="math101">')
+                    # Start the classroom presentation with the first problem.
+                    # Assessment scope stays in the separate planning resources.
+                    first = text.index('<section class="worked-example"')
+                    nav_end = text.index('</nav>') + len('</nav>')
+                    text = text[:nav_end] + '\n' + text[first:]
                 css = posixpath.relpath("master-documents/lecture-carousel.css", posixpath.dirname(topic["file"]))
                 js = posixpath.relpath("master-documents/lecture-carousel.js", posixpath.dirname(topic["file"]))
                 if "lecture-carousel.css" not in text:

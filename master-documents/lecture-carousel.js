@@ -42,6 +42,7 @@
   const stage = element("div", "lecture-stage");
   stage.id = "lecture-slides";
   const slides = [];
+  const questionPairs = [];
   let problemNumber = 0;
   let pending = [];
 
@@ -78,15 +79,28 @@
       if (child !== solution) questionSlide.append(child);
     }
     const solutionSlide = slide("solution", part);
-    const context = element("div", "solution-context");
-    for (const child of [...questionSlide.children]) {
-      if (!child.classList.contains("slide-label")) {
-        context.append(copyContext(child, part + "-solution-" + number + "-"));
-      }
-    }
+    const math101 = main.dataset.course === "math101";
     solution.classList.add("solution-visible");
     solution.removeAttribute("style");
-    solutionSlide.append(context, solution);
+    if (math101) {
+      // Move the same rendered question between its two slides. Independently
+      // typesetting two copies can subtly change formula height or wrapping.
+      const block = element("div", "slide-question");
+      block.append(...questionSlide.childNodes);
+      questionSlide.append(block);
+      const copy = copyContext(block, part + "-fallback-" + number + "-");
+      solutionSlide.append(copy, element("p", "solution-heading", "Solution"));
+      questionPairs.push({questionSlide, solutionSlide, block, copy});
+    } else {
+      const context = element("div", "solution-context");
+      for (const child of [...questionSlide.children]) {
+        if (!child.classList.contains("slide-label")) {
+          context.append(copyContext(child, part + "-solution-" + number + "-"));
+        }
+      }
+      solutionSlide.append(context);
+    }
+    solutionSlide.append(solution);
     node.remove();
     return questionSlide;
   }
@@ -170,6 +184,14 @@
   }
   function show(index, updateHash = true, scroll = false) {
     current = Math.max(0, Math.min(slides.length - 1, index));
+    for (const pair of questionPairs) {
+      const target = slides[current] === pair.solutionSlide ? pair.solutionSlide : pair.questionSlide;
+      if (pair.block.parentNode !== target) {
+        const previous = pair.block.parentNode;
+        pair.copy.replaceWith(pair.block);
+        previous.prepend(pair.copy);
+      }
+    }
     slides.forEach((panel, position) => { panel.hidden = position !== current; });
     select.value = String(current);
     for (const {previous, next} of buttons) {

@@ -75,9 +75,17 @@ def verify(inventory=None, browser=False, browser_executable=None):
             totals["essential takeaways"] += takeaways.count("details", "answer-reveal")
             candidates = Page((ROOT / topic["test_questions_file"]).read_text())
             types = questions["topics"][topic["slug"]]["test_types"]
+            for question_type in types:
+                assert 5 <= len(question_type["examples"]) <= 10, question_type["slug"]
+                authored = [e for e in question_type["examples"] if isinstance(e, dict)]
+                assert len({e["question_html"] for e in authored}) == len(authored), question_type["slug"]
+                for example in authored:
+                    assert example["coverage"], question_type["slug"]
+                    assert example["solution_html"].count("<p>") >= 2, question_type["slug"]
             assert candidates.count(class_name="potential-test-type") == len(types)
             assert candidates.count("details", "answer-reveal") == sum(len(t["examples"]) for t in types)
             totals["potential test types"] += len(types)
+            totals["potential test examples"] += sum(len(t["examples"]) for t in types)
             note = Page((ROOT / topic["file"]).read_text())
             assert note.count(class_name="takeaway-example") == len(questions["topics"][topic["slug"]]["takeaways"])
             assert note.count(class_name="potential-test-type") == len(types)
@@ -97,6 +105,9 @@ def verify(inventory=None, browser=False, browser_executable=None):
         assert "series-title" not in text and "unit-name" not in text, name
         if name.startswith("master-documents/math101/"):
             assert "<h1>MAT 101 - " in text, name
+            assert 'data-course="math101"' in text, name
+            before_problem = text.split('<section class="worked-example"', 1)[0]
+            assert "Assessment coverage" not in before_problem and "Overview" not in before_problem, name
         notes_counts[name] = count
         totals["lecture examples"] += count
     parsed = {name: Page((ROOT / name).read_text()) for name in pages}
@@ -147,10 +158,19 @@ def verify_browser(math, notes_counts, browser_executable=None):
                 first = kinds.index("problem")
                 page.get_by_label("Jump to slide").select_option(str(first))
                 assert page.locator(".lecture-slide:visible").get_attribute("data-slide-kind") == "problem"
+                if name.startswith("master-documents/math101/"):
+                    page.locator(".lecture-slide:visible .problem-statement").evaluate("e => e.dataset.pairTest = 'original'")
+                    bounds = page.locator(".lecture-slide:visible .problem-statement").bounding_box()
                 page.locator(".carousel-next").first.click()
                 active = page.locator(".lecture-slide:visible")
                 assert active.get_attribute("data-slide-kind") == "solution", name
                 assert active.locator(".solution-panel").evaluate("(p) => getComputedStyle(p).color") != "rgb(255, 255, 255)", name
+                if name.startswith("master-documents/math101/"):
+                    assert active.locator(".problem-statement").get_attribute("data-pair-test") == "original", name
+                    assert active.locator(".solution-heading").inner_text() == "Solution", name
+                    assert active.evaluate("e => getComputedStyle(e).borderTopWidth") == "0px", name
+                    after = active.locator(".problem-statement").bounding_box()
+                    assert all(abs(bounds[key] - after[key]) < 1 for key in ("width", "height")), name
                 page.locator(".carousel-previous").first.click()
                 assert page.locator(".lecture-slide:visible").get_attribute("data-slide-kind") == "problem"
                 page.locator(".carousel-next").first.focus()

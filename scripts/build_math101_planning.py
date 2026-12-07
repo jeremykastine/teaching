@@ -73,7 +73,7 @@ def examples(article):
     for minutes, body in re.findall(r'<li data-minutes="(\d+)">(.*?)</li>', article, re.S):
         match = re.fullmatch(
             r'<strong>(.*?)</strong>\s*(.*?)'
-            r'<span class="answer"><strong>Answer:</strong>\s*(.*?)</span>\s*',
+            r'<(?:span|div) class="answer"><strong>Answer:</strong>\s*(.*?)</(?:span|div)>\s*',
             body, re.S,
         )
         if not match:
@@ -87,7 +87,7 @@ def examples(article):
 
 
 def answer(content):
-    return f'<details class="answer-reveal"><summary>Answer</summary><div class="answer">{content}</div></details>'
+    return f'<details class="answer-reveal"><summary>Solution</summary><div class="answer">{content}</div></details>'
 
 
 def test_type_html(question_type, planned, destination, source, heading_level=2):
@@ -99,14 +99,19 @@ def test_type_html(question_type, planned, destination, source, heading_level=2)
     specs = "".join(f"<li>{escape(item)}</li>" for item in question_type["specifications"])
     bodies = []
     for position, number in enumerate(question_type["examples"], 1):
-        if not 1 <= number <= len(planned):
-            raise ValueError(f"Invalid example in {question_type['slug']}: {number}")
-        _, question, response = planned[number - 1]
+        if isinstance(number, dict):
+            question, response = number["question_html"], number["solution_html"]
+            provenance = 'authored'
+        else:
+            if not 1 <= number <= len(planned):
+                raise ValueError(f"Invalid example in {question_type['slug']}: {number}")
+            _, question, response = planned[number - 1]
+            provenance = str(number)
         markup = (
-            f'<div class="test-example" data-source-example="{number}">'
+            f'<div class="test-example" data-source-example="{provenance}">'
             f'<{subheading}>Example {position}</{subheading}>'
             f'<div class="question">{question}</div>'
-            '<details class="answer-reveal"><summary>Example answer</summary>'
+            '<details class="answer-reveal"><summary>Worked solution</summary>'
             f'<div class="answer">{response}</div></details></div>'
         )
         # An example graph may already occur earlier in the same lecture.

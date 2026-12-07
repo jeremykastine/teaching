@@ -30,6 +30,11 @@ main[data-lecture-carousel] .lecture-header h1 { margin:0 0 6px; }
 .solution-context { padding:14px 18px; margin-bottom:22px; background:#f1f5f9; border-left:3px solid #9fb3c8; }
 .solution-context p:last-child { margin-bottom:0; }
 .solution-context .lecture-graph { max-width:350px; }
+main[data-course="math101"] .lecture-slide { border:0; border-radius:0; padding:24px 0; }
+main[data-course="math101"] .solution-panel { padding:0; margin:0; }
+main[data-course="math101"] .solution-heading { margin:20px 0 12px; }
+main[data-course="math101"] .solution-panel > :first-child { margin-top:0; }
+main[data-course="math101"] .slide-question { display:flow-root; }
 .problem-specifications { padding-left:24px; margin:12px 0 18px; }
 .problem-specifications li { margin-bottom:6px; }
 .test-example { border-top:1px solid #d9e2ec; padding-top:14px; margin-top:16px; }
