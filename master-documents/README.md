@@ -33,3 +33,13 @@ Problem and question numbers, homework-assignment numbers, test numbers, course 
 ## Shared policies
 
 Attendance, absences, participation extra credit, and makeup oral quizzes are in `attendance-and-participation.html`. Grading and weekly homework check-ins are in `class-policies.html`. Keep these as separate policy documents and link both from the Master Documents section of the Teaching page.
+
+## Master test specifications
+
+`test-specifications.html` is the controlling specification for future master-document TSM 098/099 and MATH 101 assessments. Keep general rules first, course instructions second, and instructor-defined named test plans last. Link it from the Teaching page's Master Documents section. Statistics is outside this document's scope.
+
+Store formatting, scoring, versioning, verification, PDF packaging, and question-selection instructions here. Keep detailed problem construction rules and worked examples in the lecture documents' Potential Test Questions sections. Named test selections link directly to descriptive question-type anchors and record counts, eligible pools, mixtures, weights, and any explicit exceptions. Never reuse exact examples as generated test items. No new named master-test selection plans have been approved yet; do not infer them from proposed unit groupings or historical question maps.
+
+The MATH 101 topic lookup links to the ending Potential Test Questions sections. Maintain these links when topic identities change. TSM master lecture pages do not yet contain Potential Test Question specifications; author those as the instructor defines new TSM test plans rather than treating lecture examples as approved pools.
+
+Retain `docs/algebra-test-format.md`, `docs/test-presentation.md`, `tsm/specifications/TSM_Test_Specs.md`, and the two MATH 101 assessment specification files for background and existing current-quarter materials. Do not silently use their old banks as future master-test coverage. Do not regenerate existing tests solely to adopt the new document.

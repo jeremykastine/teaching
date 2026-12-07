@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Shared test generation and formatting rules, course instructions, and named test plans for TSM and MATH 101.">
+  <title>Test Specifications · Master Documents</title>
+  <style>
+    :root { color-scheme: light; --ink: #14232d; --accent: #185f72; --muted: #52616b; --line: #c7d2d7; }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: #f5f7f8; color: var(--ink); font: 17px/1.6 system-ui, sans-serif; }
+    main { max-width: 900px; margin: auto; padding: 48px 28px 64px; }
+    a { color: var(--accent); text-underline-offset: 4px; }
+    a:focus-visible { outline: 3px solid #b05819; outline-offset: 4px; }
+    h1 { margin: 14px 0 16px; font-size: clamp(2.25rem, 7vw, 3.5rem); line-height: 1.1; letter-spacing: -.035em; }
+    h2 { color: var(--accent); font-size: 1.5rem; line-height: 1.3; }
+    h3 { margin-top: 28px; font-size: 1.15rem; }
+    h4 { font-size: 1rem; }
+    p { margin: 0 0 14px; }
+    section { border-top: 1px solid var(--line); margin-top: 28px; padding-top: 12px; }
+    ul, ol { padding-left: 24px; }
+    li + li { margin-top: 8px; }
+    nav { margin: 20px 0; }
+    summary { color: var(--accent); cursor: pointer; padding: 8px 0; }
+    .updated { color: var(--muted); }
+    :target { scroll-margin-top: 20px; }
+    @media (max-width: 520px) { main { padding: 32px 20px 48px; } }
+    @media print { body { background: white; color: black; } main { max-width: none; padding: 0; } nav { display: none; } h2, h3, h4 { break-after: avoid; } }
+  </style>
+</head>
+<body>
+<main>
+  <header>
+    <p><a href="../index.html#master-documents">Teaching · Master Documents</a></p>
+    <h1>Test Specifications</h1>
+    <p>Standing instructions for generating future TSM 098, TSM 099, and MATH 101 tests, retakes, practice tests, diagnostics, and finals. Read from general rules to course instructions to the applicable named test plan.</p>
+    <p>Problem construction specifications and worked examples belong in the <strong>Potential Test Questions</strong> sections of the master lecture documents. This page holds shared rules and test selection instructions that link to those specifications.</p>
+    <p class="updated">Updated December 7, 2026.</p>
+    <nav aria-label="Test specifications contents"><a href="#general-rules">General rules</a> · <a href="#course-instructions">Course instructions</a> · <a href="#named-test-instructions">Named test instructions</a></nav>
+  </header>
+
+  <section aria-labelledby="general-rules">
+    <h2 id="general-rules">General rules for all tests</h2>
+    <h3 id="authority">Sources and instruction priority</h3>
+    <p>A later explicit instructor instruction controls. Otherwise, apply the named test instructions, then the course instructions, then the general rules on this page. The linked Potential Test Question specifications control each selected problem's form and allowed variations. A selection rule identifies which types may be used; it does not silently relax their construction requirements. If requirements cannot be satisfied together, ask about the specific conflict before generating the test.</p>
+    <p>Use named topics, named units, and descriptive links. Identify a question type by its topic and descriptive type name; its displayed question number may be included as a convenience. Do not use a lecture's position in the teaching sequence as its identity.</p>
+    <p>This page controls future master-document assessments. The retained older specifications are historical references, not automatic sources of question selections for new tests. Do not revise specifications while generating a test or silently import an old question map.</p>
+
+    <h3 id="requests">Using a named test plan</h3>
+    <p>A request such as “Give me a 20-version PDF of [course and test name]” uses the saved plan for that course and test. Read this page and the current linked question specifications before generation. Apply selection counts, allowed pools, mixture requirements, scoring, timing, and ordering independently to every version.</p>
+    <p>If the request supplies a new plan or changes an existing plan, record the instructor's instructions under that named test below for reuse. If the named test has no saved plan, ask for the missing selections rather than inventing them. Do not ask again for instructions already recorded. Generate only the assessments requested; diagnostics and finals are separate assessment sets unless explicitly designated as interchangeable.</p>
+
+    <h3 id="question-generation">Fresh problems from the linked specifications</h3>
+    <ul>
+      <li>Use the selected question type's specifications and examples as structural models. Never use an exact example question from a lecture page, its companion Potential Test Questions page, or a retained specification as a generated test question.</li>
+      <li>Create closely similar problems by changing numerical values, coefficients, constants, signs, coordinates, or graph data within the allowed forms. Preserve the algebraic structure, intended skill, number of meaningful steps, reading burden, answer class, and approximate difficulty.</li>
+      <li>Preserve every applicable restriction: degree, term count, factorability, denominator structure, permitted cancellation, domain complications, number and kind of solutions, and exceptional cases. A number change must not accidentally change the intended case or introduce another skill.</li>
+      <li>Use genuinely new numerical content across versions. Reordering the same problems, changing variable names, or rewriting an equivalent expression alone does not create a new version. Avoid duplicate questions, repeated graph data, equivalent coefficient sets, and predictable answer patterns.</li>
+      <li>When a plan says to choose multiple types, choose distinct types without replacement within that selection unless repetition is explicitly allowed. Distinguish the number of types from the number of problems drawn from each type. Keep every pool's eligibility and any overlap restrictions intact.</li>
+      <li>Distribute permitted types, example forms, and variants as evenly as practical across a batch, subject to the named plan's weights and constraints. A per-version count must hold on every version; a batch distribution cannot substitute for it.</li>
+      <li>For specifically matched practice/actual or original/retake sets, retain corresponding subtypes and workloads with fresh numbers. Balance difficulty across the whole test and across versions; avoid concentrating the hardest allowed variants on one version.</li>
+    </ul>
+
+    <h3 id="mathematical-quality">Mathematical quality and workload</h3>
+    <p>Independently solve and verify every problem before delivery. Check all applicable operations, factorizations, domains, excluded values, candidate solutions, discriminants, intersections, graph features, and final answers. Use conventional, unambiguous notation and exact answers. Prefer manageable integers and reduced fractions; use decimals or approximations only when the linked specification or instructor explicitly permits them. Follow the linked source's answer-form and radical-simplification requirements.</p>
+    <p>Keep arithmetic secondary to the intended skill and compatible with a basic four-function calculator. Do not add assessed skills, unnecessary stages, bonus questions, extra independent drills, or additional feature inventories. Treat a numbered main question as one unit even when it has lettered parts; keep its related parts together. Internal solution methods and checks do not become student-facing work requirements.</p>
+
+    <h3 id="scoring">Scoring and student directions</h3>
+    <p>Grade the requested final answers in the response areas. Do not ask students to show work, show substitution or checks, explain a calculation method, use a prescribed solution method, or display intermediate steps. Do not award or withhold points for shown work or use of a particular method. A requested mathematical object, such as a quotient, graph, or candidate list, may itself be a final answer when it is the explicitly assessed output.</p>
+    <p>Subpart points must sum to the main-question value and main-question values to the test total. Weight the requested outputs sensibly. Prefer whole-number point values; half-points are acceptable when necessary for a sensible division. Put points only at the bottom of the corresponding response areas and matched key areas, never beside question headings. A single-part question needs no invented part label.</p>
+
+    <h3 id="student-layout">Student test layout</h3>
+    <ul>
+      <li>Use US Letter portrait with at least 0.5-inch print-safe side margins. Prefer the student test on the front of one sheet; allow additional pages for readable questions, graphs, and answer spaces. Use natural content heights. Do not stretch rows to fill a page or shrink type to force a page count.</li>
+      <li>Put the course and test name at the upper left and the version identifier at the upper right. Beneath them, provide Name and Date lines. Omit a course-section field.</li>
+      <li>Print: <strong>Students may use a basic, non-scientific calculator only. No notes or other technology.</strong> Scientific, graphing, CAS, and calculator-app functions are not permitted.</li>
+      <li>Print: <strong>Write final answers in the space provided in the right column.</strong> Specify exact answers and any required answer form in concise prompts as needed.</li>
+      <li>Use the left two-thirds of the printable width for questions and the right third for vertically matched final-answer areas. There is no separate student answer sheet. Keep each main question and its responses together.</li>
+      <li>Place supplied interpretation graphs with the question. Place blank grids students complete in the response area. Preserve exact scales, clear labels, visible defining features, and sufficient space to answer.</li>
+      <li>Use solid rules between main questions and a vertical question/response divider. Light dotted or dashed rules may separate internal parts, but add none after the final part or inside a single-part response. Leave response areas open without writing baselines.</li>
+      <li>Use only the question number, necessary matching part labels, and points in response areas. Put the task and answer form in the prompt. Omit redundant captions such as “Value,” “Result,” “Solution,” “Equation,” “Polynomial,” or “Factored form.” Retain essential tables and graph structures.</li>
+      <li>Student pages must contain no hidden, white, transparent, or recolored answers. Omit answer content entirely. Keep internal type identifiers, institutional roles, archetype labels, verification notes, and unrequested method hints off student copies.</li>
+    </ul>
+
+    <h3 id="version-identifiers">Version identifiers</h3>
+    <p>For each new version, independently choose a random five-digit integer from 10000 through 99999. Do not use timestamps, sequential numbering, lettered identifiers, or batch suffixes. Duplicate identifiers are acceptable; no uniqueness registry or numerical sorting is required. Match the identifier on the student test, its key, and any requested report, and use it in an individual-version filename when practical. Preserve existing identifiers and filenames when only reformatting existing versions.</p>
+
+    <h3 id="instructor-keys">Instructor keys and shared geometry</h3>
+    <ul>
+      <li>The key header contains only the matching five-digit version number, large, bold, and horizontally centered. Omit course/test names, “Answer key,” “Instructor key,” total points, student fields, and explanatory header notes.</li>
+      <li>Use one compact column per student test page, labeled <strong>TEST PAGE 1</strong>, <strong>TEST PAGE 2</strong>, and so on. Start at the left margin, use only the width the answers need, and leave unused page width blank. Do not expand a single column across the page.</li>
+      <li>Compute the key layout first and generate both views from shared vertical geometry. Each key column must match its student page's question/subpart boundaries, row heights, answer positions, labels, and point baselines exactly. Wrap long answers and increase both views' row heights rather than shrinking notation or scaling the key.</li>
+      <li>Aim for one key page with up to three page-matching columns. Longer tests may have additional key pages. Student and key page counts need not match. Include completed graphs when graphs are the requested answers.</li>
+      <li>Keep the key concise, with actual final answers, matching labels, points, and essential grading information. Retain full solutions, checks, rejected candidates, and construction evidence in the internal record. Include extended worked solutions only when requested.</li>
+    </ul>
+
+    <h3 id="footers">Footers</h3>
+    <p>Do not print routine footers, page numbers, course names, version numbers, key labels, or other bottom metadata. Only a student page followed by another student page gets a continuation prompt. On an odd student page print <strong>Test continues on the other side of the sheet.</strong> On an even student page print <strong>Test continues on the next sheet.</strong> The last student page, key pages, and padding pages have no footer. A key is not a continuation of the student test.</p>
+
+    <h3 id="pdf-packaging">PDF batches and duplex printing</h3>
+    <p>Unless the request specifies otherwise, generate 20 fresh versions per requested assessment in one combined PDF. Honor an explicitly requested version count, separate files, or alternate packaging.</p>
+    <p>Each version packet contains its student page or pages, a completely blank padding page if needed, and then its matched instructor key. Both the student test and key start on odd-numbered PDF pages, on fresh fronts. Insert one blank page before the key when the student test has an odd number of pages; insert none when it has an even number. Pad the end of every packet, including the last, so another packet could start on a fresh front. Padding pages have no text or marks. Print duplex, long-edge flip, actual size.</p>
+    <p>Do not add covers, compliance reports, generation audits, institutional mapping reports, or worked-solution pages automatically. If a report is requested, place it after the key on a fresh front and keep it instructor-only. Maintain seeds, source links, selected type/example identifiers, generated values, ordering, scoring, mathematical checks, and page geometry in a separate reproduction record.</p>
+    <p>Store instructor batches under <code>_instructor/assessments/</code> without adding them to student navigation or course resource indexes. This test-specifications page belongs in Master Documents. Retain existing assessment files unless explicitly asked to regenerate them.</p>
+
+    <h3 id="verification">Required verification before delivery</h3>
+    <p>Verify assessment names, version count, identifiers, pool eligibility, distinct-type counts, batch mixtures, actual numerical variation, required question/subpart counts, order, workload, point totals, and all answers. Where multiple choice is expressly selected, verify exactly one defensible correct option and the answer mapping after shuffling.</p>
+    <p>Check shared student/key row coordinates, all labels and point baselines, graph accuracy and legibility, readable notation, margins, continuation text, absence of student answers or internal metadata, truly blank padding, and odd-page test/key starts. Render and inspect every nonblank PDF page. Keep temporary inspection images out of committed course content. Complete all checks even when no audit is requested; regenerate any item that fails a requirement rather than quietly relaxing it.</p>
+  </section>
+
+  <section aria-labelledby="course-instructions">
+    <h2 id="course-instructions">Course-specific instructions</h2>
+    <h3 id="tsm">TSM 098 and TSM 099</h3>
+    <p>Use the <a href="tsm-lecture-notes.html">TSM master lecture notes</a> and <a href="../winter-2027/tsm-plan.html">TSM lecture and assessment plan</a> to identify named topics and course eligibility. Respect TSM 098 versus TSM 099 assessment labels; shared instruction does not make every problem type eligible for both courses. Use real-number answers and “no real solution” where appropriate. Let the linked question specifications define problem forms and answer simplification.</p>
+    <p>Unless a named plan changes the architecture, unit tests have five main questions worth 20 points each, totaling 100 points, with a 30-minute student design limit. Randomize main-question order independently for every version and keep multipart questions together. Use free response unless the instructor selects a multiple-choice type.</p>
+    <p>Diagnostics, practice finals, and official finals default to ten main questions worth 10 points each, totaling 100 points. Preserve six institutional items, three for each of the two assessed student learning outcomes, plus four supplemental items for broader coverage. Keep diagnostic, practice-final, and final forms parallel in constructs, workload, and difficulty, with distinct numerical content.</p>
+    <p>Choose supplemental items from the named plan's linked eligible pools to fill gaps left by the institutional items. Avoid substantially duplicated skills and use at least three distinct topic families among the four supplemental items when possible. Target two meaningful mathematical decisions or transformations per item; three are acceptable. Reject one-step items, items ordinarily needing four or more major transformations, and exceptional tricks. Routine arithmetic within a transformation does not count as another meaningful step. Keep a multipart item's total workload comparable to one ordinary two- or three-step item, and verify the step count internally.</p>
+    <p>Diagnostics and practice finals default to randomized order. Official finals require the instructor-approved ten-position map, including supplemental-family assignments. Do not infer the map from institutional identifiers, legacy bank order, or an existing randomized PDF. If it is unavailable, ask for it. The existing exporter uses <code>tsm/specifications/official-final-order.json</code>; do not fabricate that file.</p>
+    <p>For institutional reporting, maintain an internal mapping from each institutional identifier to the linked question type, example archetype, actual printed item number, learning outcome, answer, and binary correct/incorrect criterion. Judge final answers; the four supplemental items are not institutional reporting items unless designated. Expose the mapping only in an explicitly requested report. A new institutional test plan must explicitly link eligible lecture question types and preserve the reporting constraints.</p>
+    <p>The TSM master lecture pages currently have no Potential Test Question sections. Their lecture examples are not automatically approved question pools. Add and link the relevant specifications when defining a new named TSM test; do not silently substitute the historical bank.</p>
+
+    <h3 id="math101">MATH 101 · College Algebra</h3>
+    <p>Use the <a href="math101-lecture-notes.html">MATH 101 master lecture notes</a>, their ending Potential Test Questions sections, and the <a href="../winter-2027/math101-plan.html">MATH 101 lecture and assessment plan</a>. The topic lookup below links directly to those ending sections. Companion Potential Test Questions pages present the same maintained specifications and examples.</p>
+    <p>Follow the current master plan's real-number scope and exact-answer policy. Exclude word problems, contextual applications, modeling, regression, optimization applications, interest formulas, Descartes' Rule of Signs, the Remainder Theorem as an evaluation method, and complex-number operations. Use “no real solution” where appropriate. Do not carry older current-quarter problem maps or radical-simplification requirements into a new test when they conflict with the master question specifications.</p>
+    <p>Unless a named plan changes the architecture, unit tests have five main questions worth 20 points each, totaling 100 points. Randomize the main questions independently per version, keeping related parts together. Default to free response except where the selected type specifies recognition, matching, or multiple choice. Multiple-choice items need exactly one defensible correct answer and four plausible options unless the linked type specifies a different matching structure.</p>
+    <p>Thirty minutes is the unit-test design limit for student work. Target 24–25 minutes of questions, including reading and recording answers, leaving 5–6 minutes for directions and checking. Use at most three top-level response parts per main question, with explicit whole-number scoring for every requested output. Workload estimates are authoring estimates, not observed student timings. If a version is overloaded, regenerate within its approved types rather than adding time, dropping required selections, or changing scoring.</p>
+    <p>Cumulative diagnostics and finals default to ten main questions worth 10 points each, totaling 100 points, with randomized order unless explicitly fixed. Keep each question's parts within one topic. Their exact coverage must be supplied in the named test plan using the current lecture question types; the historical ten-family map is not a new master-test plan.</p>
+    <details id="math101-question-lookup">
+      <summary>Look up Potential Test Questions by named MATH 101 topic</summary>
+      <h4>Polynomial Expressions and Equations</h4>
+      <ul>
+        <li><a href="math101/combining-like-terms-distribution-and-polynomial-products.html#potential-test-questions">Combining Like Terms, the Distributive Property, and Multiplying Polynomials</a></li>
+        <li><a href="math101/factoring-and-polynomial-division.html#potential-test-questions">Factoring and Polynomial Division</a></li>
+        <li><a href="math101/quadratic-equations-by-factoring-and-formula.html#potential-test-questions">Solving Quadratic Equations by Factoring and the Quadratic Formula</a></li>
+        <li><a href="math101/solving-cubic-polynomials-using-the-rational-root-theorem.html#potential-test-questions">Solving Cubic Polynomials Using the Rational Root Theorem</a></li>
+      </ul>
+      <h4>Linear, Quadratic, Polynomial, and Rational Functions</h4>
+      <ul>
+        <li><a href="math101/linear-functions.html#potential-test-questions">Linear Functions</a></li>
+        <li><a href="math101/quadratic-functions.html#potential-test-questions">Quadratic Functions</a></li>
+        <li><a href="math101/polynomial-functions.html#potential-test-questions">Polynomial Functions</a></li>
+        <li><a href="math101/rational-zeros-holes-and-vertical-asymptotes.html#potential-test-questions">Rational Functions: Zeros, Holes, and Vertical Asymptotes</a></li>
+        <li><a href="math101/rational-end-behavior-and-asymptotes.html#potential-test-questions">Rational End Behavior: Horizontal and Slant Asymptotes</a></li>
+      </ul>
+      <h4>Graph Transformations</h4>
+      <ul>
+        <li><a href="math101/diamonds-and-circles.html#potential-test-questions">Diamonds and Circles</a></li>
+        <li><a href="math101/quadratic-and-absolute-value-graphs.html#potential-test-questions">Quadratic and Absolute Value Graphs</a></li>
+        <li><a href="math101/square-root-cubic-cube-root-and-reciprocal-graphs.html#potential-test-questions">Square Root, Cubic, Cube Root, and Reciprocal Graphs</a></li>
+      </ul>
+      <h4>Functions in General</h4>
+      <ul>
+        <li><a href="math101/function-notation-inputs-and-outputs.html#potential-test-questions">Function Notation, Inputs, and Outputs</a></li>
+        <li><a href="math101/combining-and-composing-functions.html#potential-test-questions">Combining and Composing Functions</a></li>
+        <li><a href="math101/transformations-of-a-general-function.html#potential-test-questions">Transformations of a General Function</a></li>
+        <li><a href="math101/inverse-functions-and-restricted-domains.html#potential-test-questions">Inverse Functions and Restricted Domains</a></li>
+        <li><a href="math101/average-rate-of-change-and-local-function-behavior.html#potential-test-questions">Average Rate of Change and Local Function Behavior</a></li>
+      </ul>
+      <h4>Exponential and Logarithmic Functions</h4>
+      <ul>
+        <li><a href="math101/exponential-and-logarithmic-graphs.html#potential-test-questions">Exponential and Logarithmic Graphs</a></li>
+        <li><a href="math101/properties-of-exponents-and-logarithms.html#potential-test-questions">Properties of Exponents and Logarithms</a></li>
+        <li><a href="math101/exponential-and-logarithmic-equations.html#potential-test-questions">Exponential and Logarithmic Equations</a></li>
+      </ul>
+    </details>
+
+    <details id="historical-specifications">
+      <summary>Retained specifications for background reference</summary>
+      <p>The earlier documents remain at their existing paths so older tests, institutional requirements, and unresolved details can be consulted. Their detailed banks and old coverage maps have not been copied into this page. They continue to support existing current-quarter materials; future master tests use this page and the explicitly linked question specifications.</p>
+      <ul>
+        <li><a href="../docs/algebra-test-format.md">Earlier algebra formatting specification</a></li>
+        <li><a href="../docs/test-presentation.md">Earlier shared presentation specification</a></li>
+        <li><a href="../tsm/specifications/TSM_Test_Specs.md">Earlier TSM assessment specification and banks</a></li>
+        <li><a href="../101/unit-test-specifications.md">Earlier MATH 101 unit-test specifications</a></li>
+        <li><a href="../101/final-exam-specifications.md">Earlier MATH 101 diagnostic and final specifications</a></li>
+      </ul>
+    </details>
+  </section>
+
+  <section aria-labelledby="named-test-instructions">
+    <h2 id="named-test-instructions">Named test-specific instructions</h2>
+    <p>No new master-test selection plans have been defined yet. Add them here as the instructor specifies them, grouped by course and identified by a stable descriptive test name and anchor. Proposed unit groupings in the lecture plans are planning context; they do not establish exact question mixtures.</p>
+    <p>Each named entry records the course, test name, purpose, question count, total points, time limit, ordering, and any explicit exceptions to the rules above. For each selection, link directly to the named lecture topic and the relevant Potential Test Question type anchor. List the eligible type names and state how many distinct types to choose, how many fresh problems to generate from each, and whether repetition or overlap is permitted.</p>
+    <p>Record required per-version mixtures separately from batch weights or rotation targets. Include subpart scoring, fixed positions when needed, institutional mappings when applicable, and any matched practice/actual requirements. If a rule applies to several tests, place it at the course or general level rather than duplicating it.</p>
+    <p>A selection can be expressed as: “On each version, choose two distinct types from [linked eligible types in the named topic], and generate one fresh problem of each selected type.” This illustrates the selection format only; it is not an approved test plan. Store links and selection rules here; keep problem specifications and example questions on the linked lecture pages.</p>
+    <!-- Add instructor-defined named test entries below, with descriptive IDs and direct question-type links. -->
+  </section>
+</main>
+</body>
+</html>
