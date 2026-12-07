@@ -28,76 +28,350 @@ or systems and interprets the resulting values in context.</p>
 relationship the unknowns must satisfy. Model: an equation or system
 representing a situation. Solution in context: a numerical solution that
 also makes sense for the stated situation.</p>
-<h2>Building an equation from words</h2>
-<p>Read for quantities, units, totals, differences, and rates. Define
-the variable before writing an equation. After solving, answer the
-question in words and check that the result is reasonable in the
-original situation.</p>
-<p>Keep units beside important numbers, use one variable for one clearly
-defined quantity, and avoid rounding until the final step. A negative
-count or an impossible time usually signals an incorrect
-translation.</p>
-<h2>Common relationships</h2>
-<p>Consecutive even integers differ by <span
-class="math inline">\(2\)</span>. If the smaller integer is <span
-class="math inline">\(n\)</span>, the next is <span
-class="math inline">\(n + 2\)</span>. Translate any condition using
-those expressions before solving.</p>
-<p>Mixture problems usually need one equation for total amount and
-another for total value or concentration. Ticket problems use total
-tickets and total revenue. Motion problems use <span
-class="math inline">\(d = rt\)</span>; objects traveling toward each
-other cover a combined distance, while objects moving in the same
-direction often involve a difference of distances.</p>
-<section class="worked-example">
-<div class="problem-row">
-<div class="problem-statement">
-<p>Thirty coins are quarters and half-dollars with a total value of
-$10.50. How many of each coin are there?</p>
-</div>
-
-</div>
-<div class="solution-panel" data-solution-panel style="color: #ffffff; background-color: #ffffff;">
-<p>Let <span class="math inline">\(q\)</span> be the number of quarters and <span class="math inline">\(h\)</span> the number of half-dollars. Both counts must be nonnegative integers. The count and value give two conditions:</p>
-<p><span class="math display">\[\begin{cases}q+h=30\\0.25q+0.50h=10.50\end{cases}\]</span></p>
-<p>Solve the count equation for q and substitute into the value equation, keeping both conditions.</p>
-<p><span class="math display">\[\begin{cases}q=30-h\\0.25(30-h)+0.50h=10.50\end{cases}\]</span></p>
-<p><span class="math display">\[\begin{cases}q=30-h\\7.50+0.25h=10.50\end{cases}\]</span></p>
-<p>Subtract 7.50 and divide by 0.25 in the second equation, then find q.</p>
-<p><span class="math display">\[\begin{cases}q=18\\h=12\end{cases}\]</span></p>
-<p>There are 18 quarters and 12 half-dollars. Both totals check (<span class="math inline">\(18+12=30\)</span> and <span class="math inline">\(0.25(18)+0.50(12)=10.50\)</span>).</p>
-</div>
-</section>
-<section class="worked-example">
-<div class="problem-row">
-<div class="problem-statement">
-<p>Two players have 246 hits in total. One has 14 more hits than the other. Find each player’s number of hits.</p>
-</div>
-</div>
-<div class="solution-panel" data-solution-panel style="color: #ffffff; background-color: #ffffff;">
-<p>Two players have a total of <span class="math inline">\(246\)</span>
-hits. One has <span class="math inline">\(14\)</span> more hits than the
-other. Let <span class="math inline">\(s\)</span> be the smaller number
-of hits. Then the larger number is <span class="math inline">\(s +
-14\)</span>.</p>
-<p><span class="math display">\[s + (s + 14) = 246\]</span></p>
-<p><span class="math display">\[2s + 14 = 246\]</span></p>
-<p><span class="math display">\[s = 116.\]</span></p>
-<p>The other player has <span class="math inline">\(130\)</span> hits.
-The check is <span class="math inline">\(116 + 130 = 246\)</span> and
-<span class="math inline">\(130 - 116 = 14\)</span>.</p>
-</div>
-</section>
-
+<h2>Totals, differences, and multiples</h2>
+<p>Define a variable for one quantity. Express the other quantities using that same variable when possible. A total adds the quantities; a difference or a multiple describes how they relate. Counts must be nonnegative integers.</p>
 <section class="worked-example">
 <div class="problem-row"><div class="problem-statement">
-<p>Two concert groups visit 178 cities in total, counting each group’s visits separately. One visits 96 more cities than the other. How many does each visit?</p>
+<p>Two players have 246 hits in total. One has 14 more hits than the other. Find each player's number of hits.</p>
 </div></div>
 <div class="solution-panel" data-solution-panel style="color: #ffffff; background-color: #ffffff;">
-<p>Let n be the smaller count; the larger is n+96.</p>
+<p>Let <span class="math inline">\(s\)</span> be the smaller number of hits. The larger number is <span class="math inline">\(s+14\)</span>.</p>
+<p><span class="math display">\[s+(s+14)=246\]</span></p>
+<p><span class="math display">\[2s+14=246\]</span></p>
+<p><span class="math display">\[2s=232\]</span></p>
+<p><span class="math display">\[s=116\]</span></p>
+<p>The players have 116 and 130 hits. Check: <span class="math inline">\(116+130=246\)</span> and <span class="math inline">\(130-116=14\)</span>.</p>
+</div>
+</section>
+<section class="worked-example">
+<div class="problem-row"><div class="problem-statement">
+<p>A baseball team plays 93 games with no ties. It wins 13 more than three times the number it loses. How many games does it win and lose?</p>
+</div></div>
+<div class="solution-panel" data-solution-panel style="color: #ffffff; background-color: #ffffff;">
+<p>Let <span class="math inline">\(l\)</span> be losses. Wins are <span class="math inline">\(3l+13\)</span>. Their sum is all 93 games.</p>
+<p><span class="math display">\[l+(3l+13)=93\]</span></p>
+<p><span class="math display">\[4l+13=93\]</span></p>
+<p><span class="math display">\[4l=80\]</span></p>
+<p><span class="math display">\[l=20\]</span></p>
+<p>There are 20 losses and <span class="math inline">\(3(20)+13=73\)</span> wins. Check: <span class="math inline">\(20+73=93\)</span>.</p>
+</div>
+</section>
+<section class="worked-example">
+<div class="problem-row"><div class="problem-statement">
+<p>In a hypothetical 100-member senate, only two parties are represented. There are 14 more Democrats than Republicans. How many members belong to each party?</p>
+</div></div>
+<div class="solution-panel" data-solution-panel style="color: #ffffff; background-color: #ffffff;">
+<p>Let <span class="math inline">\(r\)</span> be Republicans. Democrats number <span class="math inline">\(r+14\)</span>.</p>
+<p><span class="math display">\[r+(r+14)=100\]</span></p>
+<p><span class="math display">\[2r=86\]</span></p>
+<p><span class="math display">\[r=43\]</span></p>
+<p>There are 43 Republicans and 57 Democrats. Check: <span class="math inline">\(43+57=100\)</span> and <span class="math inline">\(57-43=14\)</span>.</p>
+</div>
+</section>
+<section class="worked-example">
+<div class="problem-row"><div class="problem-statement">
+<p>A baseball team plays 73 games with no ties. It wins 13 more than twice the number it loses. How many games does it win and lose?</p>
+</div></div>
+<div class="solution-panel" data-solution-panel style="color: #ffffff; background-color: #ffffff;">
+<p>Let <span class="math inline">\(l\)</span> be losses; wins are <span class="math inline">\(2l+13\)</span>.</p>
+<p><span class="math display">\[l+(2l+13)=73\]</span></p>
+<p><span class="math display">\[3l+13=73\]</span></p>
+<p><span class="math display">\[3l=60\]</span></p>
+<p><span class="math display">\[l=20\]</span></p>
+<p>The team loses 20 games and wins <span class="math inline">\(2(20)+13=53\)</span>. Check: <span class="math inline">\(20+53=73\)</span>.</p>
+</div>
+</section>
+<section class="worked-example">
+<div class="problem-row"><div class="problem-statement">
+<p>Erica receives 11 packages. Speedy delivers four times as many as Ralph's Express, while Ralph's Express delivers one more than SendQuick. How many packages does each service deliver?</p>
+</div></div>
+<div class="solution-panel" data-solution-panel style="color: #ffffff; background-color: #ffffff;">
+<p>Let <span class="math inline">\(s\)</span> be SendQuick packages. Ralph's Express delivers <span class="math inline">\(s+1\)</span>, and Speedy delivers <span class="math inline">\(4(s+1)\)</span>. The parentheses matter: Speedy delivers four times Ralph's entire count.</p>
+<p><span class="math display">\[s+(s+1)+4(s+1)=11\]</span></p>
+<p><span class="math display">\[s+s+1+4s+4=11\]</span></p>
+<p><span class="math display">\[6s+5=11\]</span></p>
+<p><span class="math display">\[6s=6\]</span></p>
+<p><span class="math display">\[s=1\]</span></p>
+<p>SendQuick delivers 1 package, Ralph's Express 2, and Speedy 8. Check: <span class="math inline">\(1+2+8=11\)</span>, <span class="math inline">\(8=4(2)\)</span>, and <span class="math inline">\(2=1+1\)</span>.</p>
+</div>
+</section>
+<section class="worked-example">
+<div class="problem-row"><div class="problem-statement">
+<p>A music competition awards 31 ribbons. The number of blue ribbons is 2 less than the number of white ribbons. The number of red ribbons is 3 more than the number of white ribbons. How many of each color are awarded?</p>
+</div></div>
+<div class="solution-panel" data-solution-panel style="color: #ffffff; background-color: #ffffff;">
+<p>Let <span class="math inline">\(w\)</span> be white ribbons. Blue ribbons number <span class="math inline">\(w-2\)</span>, and red ribbons number <span class="math inline">\(w+3\)</span>.</p>
+<p><span class="math display">\[w+(w-2)+(w+3)=31\]</span></p>
+<p><span class="math display">\[3w+1=31\]</span></p>
+<p><span class="math display">\[3w=30\]</span></p>
+<p><span class="math display">\[w=10\]</span></p>
+<p>There are 10 white, 8 blue, and 13 red ribbons. Check: <span class="math inline">\(10+8+13=31\)</span>, <span class="math inline">\(8=10-2\)</span>, and <span class="math inline">\(13=10+3\)</span>.</p>
+</div>
+</section>
+<section class="worked-example">
+<div class="problem-row"><div class="problem-statement">
+<p>Two concert groups visit 178 cities in total, counting each group's visits separately. One visits 96 more cities than the other. How many does each visit?</p>
+</div></div>
+<div class="solution-panel" data-solution-panel style="color: #ffffff; background-color: #ffffff;">
+<p>Let <span class="math inline">\(n\)</span> be the smaller count. The larger is <span class="math inline">\(n+96\)</span>.</p>
 <p><span class="math display">\[n+(n+96)=178\]</span></p>
-<p><span class="math display">\[2n=82\quad\Rightarrow\quad n=41\]</span></p>
+<p><span class="math display">\[2n+96=178\]</span></p>
+<p><span class="math display">\[2n=82\]</span></p>
+<p><span class="math display">\[n=41\]</span></p>
 <p>The groups visit 41 and 137 cities. Check: <span class="math inline">\(41+137=178\)</span> and <span class="math inline">\(137-41=96\)</span>.</p>
+</div>
+</section>
+<section class="worked-example">
+<div class="problem-row"><div class="problem-statement">
+<p>Two baseball games earn $3,276 in total. Friday's game earns $468 less than Sunday's game. How much is earned at each game?</p>
+</div></div>
+<div class="solution-panel" data-solution-panel style="color: #ffffff; background-color: #ffffff;">
+<p>Let <span class="math inline">\(s\)</span> be Sunday's revenue in dollars. Friday's revenue is <span class="math inline">\(s-468\)</span>.</p>
+<p><span class="math display">\[s+(s-468)=3276\]</span></p>
+<p><span class="math display">\[2s-468=3276\]</span></p>
+<p><span class="math display">\[2s=3744\]</span></p>
+<p><span class="math display">\[s=1872\]</span></p>
+<p>Sunday earns $1,872 and Friday earns $1,404. Check: <span class="math inline">\(1872+1404=3276\)</span> and <span class="math inline">\(1872-1404=468\)</span>.</p>
+</div>
+</section>
+<h2>Consecutive integers</h2>
+<p>Consecutive integers differ by 1; consecutive even integers differ by 2. Express the second number in terms of the first, then translate the stated relationship. Check both the equation and the consecutive-number condition.</p>
+<section class="worked-example">
+<div class="problem-row"><div class="problem-statement">
+<p>Find two consecutive even integers such that the smaller plus five times the larger is 82.</p>
+</div></div>
+<div class="solution-panel" data-solution-panel style="color: #ffffff; background-color: #ffffff;">
+<p>Let <span class="math inline">\(n\)</span> be the smaller even integer; the larger is <span class="math inline">\(n+2\)</span>.</p>
+<p><span class="math display">\[n+5(n+2)=82\]</span></p>
+<p><span class="math display">\[n+5n+10=82\]</span></p>
+<p><span class="math display">\[6n=72\]</span></p>
+<p><span class="math display">\[n=12\]</span></p>
+<p>The integers are 12 and 14. They are consecutive even integers, and <span class="math inline">\(12+5(14)=82\)</span>.</p>
+</div>
+</section>
+<section class="worked-example">
+<div class="problem-row"><div class="problem-statement">
+<p>The page numbers on two facing pages of a book add to 85. What are the page numbers?</p>
+</div></div>
+<div class="solution-panel" data-solution-panel style="color: #ffffff; background-color: #ffffff;">
+<p>Let <span class="math inline">\(n\)</span> be the smaller page number; the next is <span class="math inline">\(n+1\)</span>.</p>
+<p><span class="math display">\[n+(n+1)=85\]</span></p>
+<p><span class="math display">\[2n+1=85\]</span></p>
+<p><span class="math display">\[2n=84\]</span></p>
+<p><span class="math display">\[n=42\]</span></p>
+<p>The pages are 42 and 43. They are consecutive, and <span class="math inline">\(42+43=85\)</span>.</p>
+</div>
+</section>
+<h2>Solving for an input in a formula</h2>
+<p>A formula may supply the model directly. Identify which variable is known and which is requested. Substitute the known output and solve for the input. If a model is restricted to a range of years, check that the result lies within that range.</p>
+<section class="worked-example">
+<div class="problem-row"><div class="problem-statement">
+<p>A historical model estimates the number of hospitals with more than 100 beds as <span class="math inline">\(H=-39x+79854\)</span>, where <span class="math inline">\(x\)</span> is the calendar year from 2002 through 2008. For what year does the model give 1,737 hospitals?</p>
+</div></div>
+<div class="solution-panel" data-solution-panel style="color: #ffffff; background-color: #ffffff;">
+<p>Substitute <span class="math inline">\(1737\)</span> for <span class="math inline">\(H\)</span>. The unknown <span class="math inline">\(x\)</span> is the year itself, not the number of years since 2002.</p>
+<p><span class="math display">\[1737=-39x+79854\]</span></p>
+<p><span class="math display">\[-78117=-39x\]</span></p>
+<p><span class="math display">\[x=2003\]</span></p>
+<p>The model gives 1,737 hospitals in 2003. Check: <span class="math inline">\(-39(2003)+79854=1737\)</span>. The year is within 2002 through 2008.</p>
+</div>
+</section>
+<section class="worked-example">
+<div class="problem-row"><div class="problem-statement">
+<p>A historical model estimates the number of hospitals with more than 100 beds as <span class="math inline">\(H=-37x+76578\)</span>, where <span class="math inline">\(x\)</span> is the calendar year from 2002 through 2008. For what year does the model give 2,356 hospitals?</p>
+</div></div>
+<div class="solution-panel" data-solution-panel style="color: #ffffff; background-color: #ffffff;">
+<p>Substitute <span class="math inline">\(2356\)</span> for <span class="math inline">\(H\)</span>. The unknown <span class="math inline">\(x\)</span> is the year itself, not the number of years since 2002.</p>
+<p><span class="math display">\[2356=-37x+76578\]</span></p>
+<p><span class="math display">\[-74222=-37x\]</span></p>
+<p><span class="math display">\[x=2006\]</span></p>
+<p>The model gives 2,356 hospitals in 2006. Check: <span class="math inline">\(-37(2006)+76578=2356\)</span>. The year is within 2002 through 2008.</p>
+</div>
+</section>
+<h2>Break-even and target profit</h2>
+<p>Revenue is money received; cost includes fixed expenses plus the cost per item times the number of items. Profit equals revenue minus cost. At break-even, profit is zero. A target profit requires revenue to exceed cost by the specified amount.</p>
+<section class="worked-example">
+<div class="problem-row"><div class="problem-statement">
+<p>A manufacturer pays $6,210 per week in fixed costs and $1 per handle produced. Each handle sells for $4. Assuming all produced handles sell, how many must be sold each week to break even?</p>
+</div></div>
+<div class="solution-panel" data-solution-panel style="color: #ffffff; background-color: #ffffff;">
+<p>Let <span class="math inline">\(n\)</span> be the weekly number of handles, a nonnegative integer. Revenue is <span class="math inline">\(4n\)</span> dollars, and cost is <span class="math inline">\(6210+n\)</span> dollars. At break-even they are equal.</p>
+<p><span class="math display">\[4n=6210+n\]</span></p>
+<p><span class="math display">\[3n=6210\]</span></p>
+<p><span class="math display">\[n=2070\]</span></p>
+<p>The company breaks even at 2,070 handles. Check: revenue is <span class="math inline">\(4(2070)=8280\)</span> dollars and cost is <span class="math inline">\(6210+2070=8280\)</span> dollars.</p>
+</div>
+</section>
+<section class="worked-example">
+<div class="problem-row"><div class="problem-statement">
+<p>A delivery service pays $425 per day in fixed costs and $1.90 for each package delivered. It charges $6.90 per package. How many packages must it deliver in one day to make a profit of $90?</p>
+</div></div>
+<div class="solution-panel" data-solution-panel style="color: #ffffff; background-color: #ffffff;">
+<p>Let <span class="math inline">\(n\)</span> be the daily number of packages. Revenue is <span class="math inline">\(6.90n\)</span> dollars and cost is <span class="math inline">\(425+1.90n\)</span> dollars. Profit is revenue minus the entire cost.</p>
+<p><span class="math display">\[6.90n-(425+1.90n)=90\]</span></p>
+<p><span class="math display">\[5n-425=90\]</span></p>
+<p><span class="math display">\[5n=515\]</span></p>
+<p><span class="math display">\[n=103\]</span></p>
+<p>It must deliver 103 packages. Check: revenue is $710.70, cost is $620.70, and the difference is $90. Do not set revenue equal to $90; that would ignore expenses.</p>
+</div>
+</section>
+<h2>Counts and total value</h2>
+<p>Coins, bills, purchases, and ticket sales often provide two relationships: a count and a total value. Use one consistent money unit. A system keeps both relationships explicit; substitution can reduce it to one equation. Count answers must be nonnegative integers.</p>
+<section class="worked-example">
+<div class="problem-row"><div class="problem-statement">
+<p>Thirty coins are quarters and half-dollars with a total value of $10.50. How many of each coin are there?</p>
+</div></div>
+<div class="solution-panel" data-solution-panel style="color: #ffffff; background-color: #ffffff;">
+<p>Let <span class="math inline">\(q\)</span> be quarters and <span class="math inline">\(h\)</span> half-dollars. Both are nonnegative integer counts. Model total coins and total dollars.</p>
+<p><span class="math display">\[\begin{cases}q+h=30\\0.25q+0.50h=10.50\end{cases}\]</span></p>
+<p><span class="math display">\[\begin{cases}q=30-h\\0.25(30-h)+0.50h=10.50\end{cases}\]</span></p>
+<p><span class="math display">\[\begin{cases}q=30-h\\7.50+0.25h=10.50\end{cases}\]</span></p>
+<p>Subtract 7.50 and divide by <span class="math inline">\(0.25\)</span> in the value equation, then find <span class="math inline">\(q\)</span> from the count equation.</p>
+<p><span class="math display">\[\begin{cases}q=18\\h=12\end{cases}\]</span></p>
+<p>There are 18 quarters and 12 half-dollars. Check: <span class="math inline">\(18+12=30\)</span> and <span class="math inline">\(0.25(18)+0.50(12)=10.50\)</span>.</p>
+</div>
+</section>
+<section class="worked-example">
+<div class="problem-row"><div class="problem-statement">
+<p>A collection of 39 dimes and quarters is worth $6.90. How many of each coin are there?</p>
+</div></div>
+<div class="solution-panel" data-solution-panel style="color: #ffffff; background-color: #ffffff;">
+<p>Let <span class="math inline">\(q\)</span> be quarters. There are <span class="math inline">\(39-q\)</span> dimes. Use cents throughout, so dimes are worth 10 cents and quarters 25 cents.</p>
+<p><span class="math display">\[25q+10(39-q)=690\]</span></p>
+<p><span class="math display">\[25q+390-10q=690\]</span></p>
+<p><span class="math display">\[15q=300\]</span></p>
+<p><span class="math display">\[q=20\]</span></p>
+<p>There are 20 quarters and 19 dimes. Check: <span class="math inline">\(20+19=39\)</span> and <span class="math inline">\(25(20)+10(19)=690\)</span> cents.</p>
+</div>
+</section>
+<section class="worked-example">
+<div class="problem-row"><div class="problem-statement">
+<p>Andy has 20 coins made up of quarters and half-dollars. Their total value is $6.50. How many of each coin does he have?</p>
+</div></div>
+<div class="solution-panel" data-solution-panel style="color: #ffffff; background-color: #ffffff;">
+<p>Let <span class="math inline">\(q\)</span> be quarters; half-dollars number <span class="math inline">\(20-q\)</span>. Use cents.</p>
+<p><span class="math display">\[25q+50(20-q)=650\]</span></p>
+<p><span class="math display">\[25q+1000-50q=650\]</span></p>
+<p><span class="math display">\[-25q=-350\]</span></p>
+<p><span class="math display">\[q=14\]</span></p>
+<p>Andy has 14 quarters and 6 half-dollars. Check: <span class="math inline">\(14+6=20\)</span> and <span class="math inline">\(25(14)+50(6)=650\)</span> cents.</p>
+</div>
+</section>
+<section class="worked-example">
+<div class="problem-row"><div class="problem-statement">
+<p>A clerk counts 52 bills, all $1 bills and $10 bills. The total value is $142. How many bills of each denomination are there?</p>
+</div></div>
+<div class="solution-panel" data-solution-panel style="color: #ffffff; background-color: #ffffff;">
+<p>Let <span class="math inline">\(t\)</span> be the number of $10 bills. There are <span class="math inline">\(52-t\)</span> one-dollar bills.</p>
+<p><span class="math display">\[10t+(52-t)=142\]</span></p>
+<p><span class="math display">\[9t+52=142\]</span></p>
+<p><span class="math display">\[9t=90\]</span></p>
+<p><span class="math display">\[t=10\]</span></p>
+<p>There are 10 ten-dollar bills and 42 one-dollar bills. Check: <span class="math inline">\(10+42=52\)</span> and <span class="math inline">\(10(10)+42=142\)</span> dollars.</p>
+</div>
+</section>
+<section class="worked-example">
+<div class="problem-row"><div class="problem-statement">
+<p>A shopper buys eight gifts, each either a video costing $14.95 or a CD costing $16.88. The total is $133.11, with no added tax. How many of each are bought?</p>
+</div></div>
+<div class="solution-panel" data-solution-panel style="color: #ffffff; background-color: #ffffff;">
+<p>Let <span class="math inline">\(v\)</span> be videos; CDs number <span class="math inline">\(8-v\)</span>.</p>
+<p><span class="math display">\[14.95v+16.88(8-v)=133.11\]</span></p>
+<p><span class="math display">\[14.95v+135.04-16.88v=133.11\]</span></p>
+<p><span class="math display">\[-1.93v=-1.93\]</span></p>
+<p><span class="math display">\[v=1\]</span></p>
+<p>The shopper buys 1 video and 7 CDs. Check: <span class="math inline">\(1+7=8\)</span> and <span class="math inline">\(14.95+7(16.88)=133.11\)</span> dollars.</p>
+</div>
+</section>
+<section class="worked-example">
+<div class="problem-row"><div class="problem-statement">
+<p>Student tickets for a play cost $3 each and adult tickets cost $5.50 each. A total of 34 tickets brings in $152. How many of each type are sold?</p>
+</div></div>
+<div class="solution-panel" data-solution-panel style="color: #ffffff; background-color: #ffffff;">
+<p>Let <span class="math inline">\(s\)</span> be student tickets. Adult tickets number <span class="math inline">\(34-s\)</span>.</p>
+<p><span class="math display">\[3s+5.50(34-s)=152\]</span></p>
+<p><span class="math display">\[3s+187-5.50s=152\]</span></p>
+<p><span class="math display">\[-2.50s=-35\]</span></p>
+<p><span class="math display">\[s=14\]</span></p>
+<p>There are 14 student tickets and 20 adult tickets. Check: <span class="math inline">\(14+20=34\)</span> and <span class="math inline">\(3(14)+5.50(20)=152\)</span> dollars.</p>
+</div>
+</section>
+<h2>Systems with two independent value relationships</h2>
+<p>Some situations supply two value equations rather than a count and a value. Define one variable for each unknown, retain both conditions, and use substitution or elimination. In a hypothetical change to a collection, translate every change before writing the second equation.</p>
+<section class="worked-example">
+<div class="problem-row"><div class="problem-statement">
+<p>Joe has nickels and dimes worth $5.15. If he doubled the number of dimes and added 13 nickels, the collection would be worth $8.20. How many nickels and dimes does he have now?</p>
+</div></div>
+<div class="solution-panel" data-solution-panel style="color: #ffffff; background-color: #ffffff;">
+<p>Let <span class="math inline">\(n\)</span> be the original number of nickels and <span class="math inline">\(d\)</span> the original number of dimes. Use cents and require nonnegative integer counts.</p>
+<p><span class="math display">\[\begin{cases}5n+10d=515\\5(n+13)+10(2d)=820\end{cases}\]</span></p>
+<p>Expand the hypothetical value, then subtract 65 from its two sides.</p>
+<p><span class="math display">\[\begin{cases}5n+10d=515\\5n+20d=755\end{cases}\]</span></p>
+<p>Subtract the first equation from the second while retaining the first equation.</p>
+<p><span class="math display">\[\begin{cases}5n+10d=515\\10d=240\end{cases}\]</span></p>
+<p><span class="math display">\[\begin{cases}5n+10(24)=515\\d=24\end{cases}\]</span></p>
+<p>The first equation gives <span class="math inline">\(5n=275\)</span>, so <span class="math inline">\(n=55\)</span>.</p>
+<p><span class="math display">\[\begin{cases}n=55\\d=24\end{cases}\]</span></p>
+<p>Joe has 55 nickels and 24 dimes. Check the original value: <span class="math inline">\(5(55)+10(24)=515\)</span> cents. Check the hypothetical value: <span class="math inline">\(5(55+13)+10(48)=820\)</span> cents.</p>
+</div>
+</section>
+<section class="worked-example">
+<div class="problem-row"><div class="problem-statement">
+<p>Three movie tickets in Japan plus two in Switzerland cost $78.99. Two movie tickets in Japan plus three in Switzerland cost $75.61. Find the price of one ticket in each country. Treat each country's ticket price as constant.</p>
+</div></div>
+<div class="solution-panel" data-solution-panel style="color: #ffffff; background-color: #ffffff;">
+<p>Let <span class="math inline">\(j\)</span> be the ticket price in Japan and <span class="math inline">\(s\)</span> the ticket price in Switzerland, both in dollars.</p>
+<p><span class="math display">\[\begin{cases}3j+2s=78.99\\2j+3s=75.61\end{cases}\]</span></p>
+<p>Multiply the first equation by 3 and the second by 2 to make the coefficients of <span class="math inline">\(s\)</span> equal.</p>
+<p><span class="math display">\[\begin{cases}9j+6s=236.97\\4j+6s=151.22\end{cases}\]</span></p>
+<p>Subtract the second equation from the first while retaining the second.</p>
+<p><span class="math display">\[\begin{cases}5j=85.75\\4j+6s=151.22\end{cases}\]</span></p>
+<p>Divide by 5 to find <span class="math inline">\(j=17.15\)</span>, then substitute into the retained equation.</p>
+<p><span class="math display">\[\begin{cases}j=17.15\\68.60+6s=151.22\end{cases}\]</span></p>
+<p><span class="math display">\[\begin{cases}j=17.15\\s=13.77\end{cases}\]</span></p>
+<p>A ticket costs $17.15 in Japan and $13.77 in Switzerland. Check: <span class="math inline">\(3(17.15)+2(13.77)=78.99\)</span> and <span class="math inline">\(2(17.15)+3(13.77)=75.61\)</span>.</p>
+</div>
+</section>
+<h2>Mixtures priced per pound</h2>
+<p>Write one relationship for total weight and another for total value. Multiply price per pound by pounds to obtain dollars. The mixture's total value is its price per pound times its total weight; the target price alone is not a total value.</p>
+<section class="worked-example">
+<div class="problem-row"><div class="problem-statement">
+<p>A merchant mixes some coffee worth $20 per pound with 70 pounds of coffee worth $50 per pound. The mixture is worth $30 per pound. How many pounds of the $20 coffee are needed?</p>
+</div></div>
+<div class="solution-panel" data-solution-panel style="color: #ffffff; background-color: #ffffff;">
+<p>Let <span class="math inline">\(x\)</span> be pounds of $20 coffee. The mixture weighs <span class="math inline">\(x+70\)</span> pounds. Its component values must add to its total value.</p>
+<p><span class="math display">\[20x+50(70)=30(x+70)\]</span></p>
+<p><span class="math display">\[20x+3500=30x+2100\]</span></p>
+<p><span class="math display">\[1400=10x\]</span></p>
+<p><span class="math display">\[x=140\]</span></p>
+<p>Use 140 pounds of $20 coffee with the 70 pounds of $50 coffee. Check: the 210-pound mixture has value <span class="math inline">\(20(140)+50(70)=6300\)</span> dollars, and <span class="math inline">\(30(210)=6300\)</span> dollars.</p>
+</div>
+</section>
+<section class="worked-example">
+<div class="problem-row"><div class="problem-statement">
+<p>A store mixes red fescue seed worth $12 per pound with chewing fescue seed worth $15 per pound. How many pounds of each are needed to make 492 pounds of mixture worth $13 per pound?</p>
+</div></div>
+<div class="solution-panel" data-solution-panel style="color: #ffffff; background-color: #ffffff;">
+<p>Let <span class="math inline">\(r\)</span> be pounds of red fescue. Chewing fescue weighs <span class="math inline">\(492-r\)</span> pounds. Match the total component value to <span class="math inline">\(13(492)=6396\)</span> dollars.</p>
+<p><span class="math display">\[12r+15(492-r)=13(492)\]</span></p>
+<p><span class="math display">\[12r+7380-15r=6396\]</span></p>
+<p><span class="math display">\[-3r=-984\]</span></p>
+<p><span class="math display">\[r=328\]</span></p>
+<p>Mix 328 pounds of red fescue and 164 pounds of chewing fescue. Check: <span class="math inline">\(328+164=492\)</span> and <span class="math inline">\(12(328)+15(164)=6396=13(492)\)</span>.</p>
+</div>
+</section>
+<section class="worked-example">
+<div class="problem-row"><div class="problem-statement">
+<p>A shop mixes candy worth $1.67 per pound with candy worth $3.72 per pound to make 22 pounds of mixture worth $2.32 per pound. How many pounds of each candy are needed? Round final amounts to the nearest hundredth of a pound.</p>
+</div></div>
+<div class="solution-panel" data-solution-panel style="color: #ffffff; background-color: #ffffff;">
+<p>Let <span class="math inline">\(x\)</span> be pounds of the more expensive candy. The cheaper candy weighs <span class="math inline">\(22-x\)</span> pounds.</p>
+<p><span class="math display">\[3.72x+1.67(22-x)=2.32(22)\]</span></p>
+<p><span class="math display">\[3.72x+36.74-1.67x=51.04\]</span></p>
+<p><span class="math display">\[2.05x=14.30\]</span></p>
+<p><span class="math display">\[x=\frac{14.30}{2.05}=\frac{286}{41}\]</span></p>
+<p>The more expensive candy weighs approximately <span class="math inline">\(6.97561\)</span> pounds, and the cheaper candy weighs <span class="math inline">\(22-286/41=616/41\approx15.02439\)</span> pounds. Use about 6.98 pounds of the more expensive candy and 15.02 pounds of the cheaper candy.</p>
+<p>Check using the exact amounts: <span class="math inline">\(3.72(286/41)+1.67(616/41)=51.04=2.32(22)\)</span> dollars. Rounding the weights can introduce a small difference, so keep exact amounts until the end.</p>
 </div>
 </section>
 
